@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#252b29">
+  <title>Không gian giảng viên · ArchStudio</title>
+  <link rel="icon" href="assets/images/avatars/teacher.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/global.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/teacher.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="assets/css/states.css">
+</head>
+<body data-sidebar="teacher" data-sidebar-title="Không gian giảng dạy">
+  <a class="skip-link" href="#main-content">Bỏ qua điều hướng</a>
+
+  <div class="page-shell">
+    <div data-layout="header"></div>
+
+    <div class="app-layout">
+      <div data-layout="sidebar"></div>
+
+      <main id="main-content" class="container page-main">
+        <div class="dashboard-header">
+          <div>
+            <span class="eyebrow">Không gian giảng dạy</span>
+            <h1>Xin chào, <span data-user-name>Giảng viên</span>.</h1>
+            <p>Theo dõi nội dung môn học, bài nộp và tiến độ chấm đồ án của lớp CSE122.</p>
+          </div>
+          <span class="badge badge--accent">Môn Kiến trúc · CSE122</span>
+        </div>
+
+        <nav class="teacher-quick-links" aria-label="Truy cập nhanh công cụ Giảng viên">
+          <a href="teacher-lesson-manage.html"><strong>Bài giảng</strong><span>Soạn nội dung và liên kết mẫu</span></a>
+          <a href="teacher-project-manage.html"><strong>Công trình</strong><span>Hồ sơ, ảnh và vật liệu</span></a>
+          <a href="teacher-assignment-build.html"><strong>Bài tập</strong><span>Đề bài và tiêu chí động</span></a>
+          <a href="teacher-review.html"><strong>Chấm đồ án</strong><span>Xem Canvas và gửi phản hồi</span></a>
+        </nav>
+
+        <section id="metrics-region" class="dashboard-grid dashboard-grid--four" aria-label="Thống kê giảng dạy" aria-live="polite"></section>
+
+        <div class="teacher-overview-grid">
+          <section class="teacher-panel" aria-labelledby="chart-title">
+            <div class="teacher-panel__head">
+              <div>
+                <span class="eyebrow">Tiến độ trực quan</span>
+                <h2 id="chart-title">Tình trạng nội dung & đánh giá</h2>
+              </div>
+              <span class="badge badge--sage">CSS Chart</span>
+            </div>
+            <div id="teacher-chart" class="teacher-chart" aria-live="polite"></div>
+          </section>
+
+          <section class="teacher-panel" aria-labelledby="queue-title">
+            <div class="teacher-panel__head">
+              <div>
+                <span class="eyebrow">Hàng đợi</span>
+                <h2 id="queue-title">Bài nộp chờ chấm</h2>
+              </div>
+              <a class="button button--outline button--small" href="teacher-review.html">Mở bàn chấm</a>
+            </div>
+            <div id="review-queue" class="teacher-review-queue" aria-live="polite"></div>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <div data-layout="footer"></div>
+  </div>
+
+  <script type="module" src="assets/js/layout.js"></script>
+  <script type="module" src="assets/js/teacher/main.js"></script>
+</body>
+</html>
