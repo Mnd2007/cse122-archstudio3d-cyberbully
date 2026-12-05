@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#252b29">
+  <title>Quản lý bài giảng · ArchStudio</title>
+  <link rel="icon" href="assets/images/avatars/teacher.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/global.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/teacher.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="assets/css/states.css">
+</head>
+<body data-sidebar="teacher" data-sidebar-title="Không gian giảng dạy">
+  <a class="skip-link" href="#main-content">Bỏ qua điều hướng</a>
+  <div class="page-shell">
+    <div data-layout="header"></div>
+    <div class="app-layout">
+      <div data-layout="sidebar"></div>
+      <main id="main-content" class="container page-main">
+        <div class="page-header">
+          <div class="page-header__content">
+            <span class="eyebrow">Nội dung môn học</span>
+            <h1>Quản lý bài giảng</h1>
+            <p>Soạn bài học nguyên lý thiết kế, công bố cho sinh viên và liên kết công trình mẫu để minh họa.</p>
+          </div>
+          <button id="new-lesson" class="button button--primary" type="button">+ Thêm bài giảng</button>
+        </div>
+
+        <div class="teacher-toolbar">
+          <div class="form__field">
+            <label class="form__label" for="lesson-search">Tìm bài giảng</label>
+            <input class="form__control" id="lesson-search" type="search" placeholder="Tiêu đề, chuyên mục…">
+          </div>
+          <div class="form__field">
+            <label class="form__label" for="lesson-status-filter">Trạng thái</label>
+            <select class="form__control" id="lesson-status-filter">
+              <option value="">Tất cả trạng thái</option>
+              <option value="published">Đã công bố</option>
+              <option value="draft">Bản nháp</option>
+              <option value="archived">Đã lưu trữ</option>
+            </select>
+          </div>
+          <span id="lesson-admin-count" class="badge">—</span>
+        </div>
+        <div id="lesson-admin-status" class="alert" role="status" aria-live="polite"></div>
+        <div id="lesson-admin-list" class="teacher-record-list" aria-live="polite"></div>
+      </main>
+    </div>
+    <div data-layout="footer"></div>
+  </div>
+
+  <dialog id="lesson-dialog" class="teacher-dialog" aria-labelledby="lesson-dialog-title">
+    <form id="lesson-form" class="teacher-form" novalidate>
+      <div class="teacher-dialog__head">
+        <div>
+          <span class="eyebrow">Bài giảng nguyên lý</span>
+          <h2 id="lesson-dialog-title">Thêm bài giảng</h2>
+        </div>
+        <button class="icon-button teacher-dialog-close" type="button" data-close-dialog aria-label="Đóng biểu mẫu">×</button>
+      </div>
+      <input id="lesson-id" type="hidden">
+      <div class="form__field">
+        <label class="form__label" for="lesson-title">Tiêu đề bài giảng</label>
+        <input class="form__control" id="lesson-title" type="text" maxlength="120" required>
+      </div>
+      <div class="form__row">
+        <div class="form__field">
+          <label class="form__label" for="lesson-category">Chuyên mục</label>
+          <input class="form__control" id="lesson-category" type="text" maxlength="80" placeholder="Không gian kiến trúc" required>
+        </div>
+        <div class="form__field">
+          <label class="form__label" for="lesson-status">Trạng thái</label>
+          <select class="form__control" id="lesson-status">
+            <option value="published">Công bố</option>
+            <option value="draft">Bản nháp</option>
+            <option value="archived">Lưu trữ</option>
+          </select>
+        </div>
+      </div>
+      <div class="form__field">
+        <label class="form__label" for="lesson-summary">Tóm tắt</label>
+        <textarea class="form__control" id="lesson-summary" rows="3" maxlength="400" required></textarea>
+      </div>
+      <div class="form__field">
+        <label class="form__label" for="lesson-content">Nội dung bài giảng</label>
+        <textarea class="form__control" id="lesson-content" rows="8" maxlength="5000" required></textarea>
+      </div>
+      <div class="form__field">
+        <label class="form__label" for="lesson-project">Công trình mẫu minh họa</label>
+        <select class="form__control" id="lesson-project" required></select>
+      </div>
+      <div id="lesson-form-status" class="alert" role="status" aria-live="polite"></div>
+      <div class="teacher-dialog__actions">
+        <button class="button button--outline" type="button" data-close-dialog>Hủy</button>
+        <button class="button button--primary" type="submit">Lưu bài giảng</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="assets/js/layout.js"></script>
+  <script type="module" src="assets/js/teacher/lessons-manage.js"></script>
+</body>
+</html>
