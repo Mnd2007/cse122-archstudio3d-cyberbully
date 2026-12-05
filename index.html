@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ArchStudio – Hệ thống hỗ trợ giảng dạy và học tập môn Kiến trúc CSE122.">
+  <meta name="theme-color" content="#252b29">
+  <title>ArchStudio – Kiến trúc CSE122</title>
+  <link rel="icon" href="assets/images/avatars/admin.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/global.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="assets/css/states.css">
+</head>
+<body data-layout="public">
+  <a class="skip-link" href="#main-content">Bỏ qua điều hướng</a>
+
+  <div class="page-shell">
+    <div data-layout="header"></div>
+
+    <main id="main-content">
+      <section class="container hero" aria-labelledby="hero-title">
+        <div class="hero__content">
+          <span class="eyebrow">Học kiến trúc bằng trải nghiệm</span>
+          <h1 class="hero__title" id="hero-title">Không gian bắt đầu từ <span>một ý tưởng.</span></h1>
+          <p class="hero__lead">
+            ArchStudio kết nối bài học, công trình tham chiếu, vật liệu và bài tập thiết kế
+            trong một môi trường dành riêng cho môn Kiến trúc CSE122.
+          </p>
+          <div class="hero__actions">
+            <a class="button button--primary" href="visitor-course-overview.html">Khám phá với tư cách Khách</a>
+            <a class="button button--outline" href="login.html">Đăng nhập</a>
+          </div>
+          <div class="hero__meta" aria-label="Thông tin hệ thống">
+            <div>
+              <strong>04</strong>
+              <span>vai trò người dùng</span>
+            </div>
+            <div>
+              <strong>07</strong>
+              <span>nhóm dữ liệu liên kết</span>
+            </div>
+            <div>
+              <strong>CSE122</strong>
+              <span>môn Kiến trúc</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero__visual">
+          <img class="hero__image" src="assets/images/projects/dong-duong.svg" alt="Phối cảnh nhà ở với mái dốc, hiên gỗ và giếng trời theo ngôn ngữ Đông Dương">
+          <div class="hero__caption">
+            <strong>Nhà Hoa Đỏ · Hội An</strong>
+            <span>Đông Dương · 185 m² · Học tập theo công trình</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="container quick-access" aria-labelledby="quick-access-title">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">Trải nghiệm một chạm</span>
+            <h2 id="quick-access-title">Chọn không gian của bạn</h2>
+            <p>Đăng nhập thử nghiệm ngay bằng một trong bốn tài khoản mẫu.</p>
+          </div>
+          <a class="button button--outline button--small" href="register.html">Tạo tài khoản mới</a>
+        </div>
+
+        <div class="quick-access__grid">
+          <button class="role-card" type="button" data-demo-email="visitor@archstudio.vn">
+            <span class="role-card__index">01</span>
+            <span class="role-card__icon" aria-hidden="true">KH</span>
+            <span>
+              <strong>Khách tham quan</strong>
+              <small>Xem trước môn học, công trình và vật liệu công khai.</small>
+            </span>
+            <span class="role-card__action">Vào không gian Khách <span aria-hidden="true">→</span></span>
+          </button>
+          <button class="role-card" type="button" data-demo-email="student@archstudio.vn">
+            <span class="role-card__index">02</span>
+            <span class="role-card__icon" aria-hidden="true">SV</span>
+            <span>
+              <strong>Sinh viên</strong>
+              <small>Theo dõi bài học, ý tưởng và tiến độ bài nộp.</small>
+            </span>
+            <span class="role-card__action">Vào không gian học tập <span aria-hidden="true">→</span></span>
+          </button>
+          <button class="role-card" type="button" data-demo-email="teacher@archstudio.vn">
+            <span class="role-card__index">03</span>
+            <span class="role-card__icon" aria-hidden="true">GV</span>
+            <span>
+              <strong>Giảng viên</strong>
+              <small>Quản lý nội dung môn học và đánh giá bài nộp.</small>
+            </span>
+            <span class="role-card__action">Vào không gian giảng dạy <span aria-hidden="true">→</span></span>
+          </button>
+          <button class="role-card" type="button" data-demo-email="admin@archstudio.vn">
+            <span class="role-card__index">04</span>
+            <span class="role-card__icon" aria-hidden="true">QT</span>
+            <span>
+              <strong>Quản trị viên</strong>
+              <small>Vận hành dữ liệu và phân quyền hệ thống.</small>
+            </span>
+            <span class="role-card__action">Vào trung tâm quản trị <span aria-hidden="true">→</span></span>
+          </button>
+        </div>
+        <p class="quick-access__message" id="quick-access-message" role="alert"></p>
+      </section>
+
+      <section class="container home-data-section" aria-labelledby="featured-title">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">Dữ liệu nổi bật</span>
+            <h2 id="featured-title">Công trình để bắt đầu quan sát</h2>
+            <p>Ba phương án kiến trúc tiêu biểu từ thư viện dự án mẫu.</p>
+          </div>
+          <a class="button button--outline button--small" href="visitor-project-gallery.html">Xem tất cả</a>
+        </div>
+        <div id="featured-projects" class="home-data-grid" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <div data-layout="footer"></div>
+  </div>
+
+  <script type="module" src="assets/js/layout.js"></script>
+  <script type="module" src="assets/js/home.js"></script>
+</body>
+</html>
