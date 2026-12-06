@@ -1,0 +1,98 @@
+========================================================================
+ARCHSTUDIO — LIÊN KẾT THIẾT KẾ GIAO DIỆN (FIGMA / CANVA)
+Môn: CSE122 – Phát triển ứng dụng Web
+Nhóm: cyberbully
+========================================================================
+
+Hướng dẫn: dán link bản thiết kế vào đúng ô bên dưới, sau đó giữ nguyên
+danh sách frame để đối chiếu với docs/screen-list.md.
+Không xóa các dòng tiêu đề, chỉ thay phần sau dấu ":".
+------------------------------------------------------------------------
+
+[1] LINK FIGMA (bản chính)
+    Figma file URL     : https://www.figma.com/design/UX7LfjvwPFbe0W7r7UCE58/ArchStudio---CSE122---Cyberbully?node-id=5-8305&t=YM72XPeNgY9ZT447-0
+    Figma prototype URL:
+
+[2] LINK CANVA (bản dự phòng / thuyết trình)
+    Canva URL          :
+
+[3] THÔNG TIN BẢN THIẾT KẾ
+    Phiên bản          : v1.0
+    Người thực hiện    : Dương Minh Nhật (design system), Nguyễn Việt Hoàng (Sinh viên), Nguyễn Tuấn Phi (Giảng viên & Admin)
+    Ngày cập nhật      : 2026-12-28
+    Phạm vi            : Desktop 1440px + Mobile 390px cho toàn bộ màn hình
+
+[4] DESIGN SYSTEM (frame "00 · Design System")
+    - Bảng màu: nền giấy ấm, mực xanh rêu đậm, accent đất nung; màu trạng thái success/warning/error
+    - Typography: tiêu đề serif học thuật, nội dung sans-serif; thang chữ h1–h6, body, caption
+    - Component: button (primary/outline/ghost/small/loading), form field + label + error,
+      badge (accent/sage), card, table, dialog, drawer, toast, skeleton, empty state, error state
+    - Spacing scale, border-radius, shadow, breakpoint (≤480 / ≤768 / ≤1024 / ≥1280)
+
+========================================================================
+DANH SÁCH FRAME BẮT BUỘC (mã khớp docs/screen-list.md)
+========================================================================
+
+--- NHÓM DÙNG CHUNG & KHÁCH (Dương Minh Nhật) ---
+[G01] Trang chủ                      — hero, 4 role-card, 3 công trình nổi bật
+[G02] Đăng nhập                      — form email/mật khẩu, 4 nút tài khoản mẫu
+[G03] Đăng ký                        — form + chọn vai trò Sinh viên/Khách
+[G04] Hồ sơ cá nhân                  — thẻ hồ sơ, form sửa tên/avatar
+[G05] 403 Không có quyền             — thông báo required/actual, CTA
+[G06] 404 Không tìm thấy trang       — thông báo + đường quay lại
+[V01] Khách · Tổng quan môn học      — lộ trình chương dạng thẻ mở rộng
+[V02] Khách · Công trình mẫu         — bộ lọc + lưới thẻ + dialog Hồ sơ vẽ
+[V03] Khách · Thư viện vật liệu      — mặt cắt 4 hotspot + tooltip + lưới vật liệu
+
+--- NHÓM SINH VIÊN (Nguyễn Việt Hoàng) ---
+[S01] Sinh viên · Tổng quan học tập  — metric, tiến độ, bài gần hạn, điểm
+[S02] Sinh viên · Học bài giảng      — danh sách chương + chi tiết + đánh dấu hoàn thành
+[S03] Sinh viên · Gallery công trình — bộ lọc + lightbox + ghi chú + viewer
+[S04] Sinh viên · Concept Studio     — stepper 3 bước + mặt bằng SVG + trợ lý quy tắc
+[S05] Sinh viên · Bài tập & nộp bài  — chi tiết bài tập, form nộp, lịch sử điểm
+[S06] Sinh viên · Studio 3D & dự toán — khung nhúng 3D, nút toàn màn hình
+
+--- NHÓM GIẢNG VIÊN (Nguyễn Tuấn Phi) ---
+[T01] Giảng viên · Tổng quan giảng dạy — metric, biểu đồ, hàng đợi chấm
+[T02] Giảng viên · Quản lý bài giảng   — toolbar lọc + danh sách + dialog CRUD
+[T03] Giảng viên · Quản lý công trình  — danh sách + dialog + viewer sửa pin
+[T04] Giảng viên · Xây dựng bài tập    — danh sách + dialog tiêu chí động
+[T05] Giảng viên · Chấm đồ án          — danh sách bài nộp + mặt bằng chỉ đọc + form điểm
+[T06] Giảng viên · Studio 3D & dự toán — khung nhúng 3D
+
+--- NHÓM ADMIN (Nguyễn Tuấn Phi) ---
+[A01] Admin · Tổng quan hệ thống       — metric, phân bố vai trò, kiểm kê, Reset DB
+[A02] Admin · Quản lý người dùng       — bộ lọc + danh sách + dialog tài khoản
+[A03] Admin · Quản lý vật liệu         — bộ lọc + danh sách + dialog + nút duyệt
+
+--- THÀNH PHẦN PHỤ (vẽ ở frame "90 · Components") ---
+[M01] Lightbox công trình (thumbnail, counter, ghi chú)
+[M02] Viewer 4 tab: Phối cảnh 3D / Mặt cắt 3D / Mặt bằng CAD / Bảng thông số
+[M03] Material tooltip + 4 hotspot mặt cắt
+[M04] Bảng Trợ lý quy tắc (10 luật) + Inspector khối
+[M05] Dialog bài giảng
+[M06] Dialog công trình + thanh sửa pin
+[M07] Dialog bài tập + dòng tiêu chí động
+[M08] Dialog vật liệu
+[M09] Dialog người dùng
+[M10] Hộp thoại xác nhận xóa
+[M11] Hộp thoại xác nhận Reset DB
+[M12] Evidence Drawer + dialog Xuất/Nhập db.json
+[M13] Developer State Bar (?states=1)
+[M14] Toast (success/info/error)
+[M15] Banner Studio 3D offline
+[M16] Bộ trạng thái skeleton / empty / error
+
+--- ỨNG DỤNG 3D ĐỘC LẬP ---
+[D01] Studio 3D & Bảng dự toán (A/B/C, tách tầng, X-ray, BOQ, biểu đồ chi phí)
+
+========================================================================
+CHECKLIST TRƯỚC KHI NỘP
+========================================================================
+[ ] Đã dán link Figma và bật quyền "Anyone with the link can view"
+[ ] Đủ 25 frame màn hình chính (G, V, S, T, A, D)
+[ ] Đủ 16 frame thành phần phụ (M01–M16)
+[ ] Mỗi frame có cả bản Desktop 1440px và Mobile 390px
+[ ] Màu/typography/component khớp assets/css/global.css và components.css
+[ ] Tên frame trùng mã màn hình để đối chiếu docs/screen-list.md
+========================================================================
