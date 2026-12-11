@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Tạo tài khoản ArchStudio để theo dõi bài học và ý tưởng thiết kế môn Kiến trúc CSE122.">
+  <meta name="theme-color" content="#252b29">
+  <title>Đăng ký · ArchStudio</title>
+  <link rel="icon" href="assets/images/avatars/student.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/global.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="assets/css/states.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Bỏ qua điều hướng</a>
+  <div class="page-shell">
+    <div data-layout="header"></div>
+
+    <main id="main-content">
+      <div class="container">
+        <section class="auth-page" aria-label="Đăng ký ArchStudio">
+          <div class="auth-visual" aria-label="Giới thiệu ArchStudio">
+            <img src="assets/images/projects/ecological.svg" alt="">
+            <div class="auth-visual__content">
+              <span class="eyebrow">ArchStudio · CSE122</span>
+              <h1>Bắt đầu từ<br>một ý tưởng.</h1>
+              <p>Tạo không gian học tập riêng để khám phá bài học, lưu lại ý tưởng kiến trúc và theo dõi tiến độ của bạn.</p>
+            </div>
+          </div>
+
+          <div class="auth-panel">
+            <div class="auth-card">
+              <a class="auth-card__back" href="index.html">← Về trang chủ</a>
+              <div class="auth-card__header">
+                <span class="eyebrow">Không gian mới</span>
+                <h1 id="register-title">Tạo tài khoản</h1>
+                <p>Đăng ký với vai trò khách tham quan hoặc sinh viên để bắt đầu.</p>
+              </div>
+
+              <div id="register-error" class="alert alert--error" role="alert" aria-live="assertive"></div>
+
+              <form id="register-form" class="form" novalidate>
+                <div class="form__field">
+                  <label class="form__label" for="name">Họ và tên</label>
+                  <input class="form__control" id="name" name="name" type="text" autocomplete="name" placeholder="Nguyễn An" minlength="2" maxlength="60" required>
+                </div>
+
+                <div class="form__field">
+                  <label class="form__label" for="email">Email</label>
+                  <input class="form__control" id="email" name="email" type="email" autocomplete="email" placeholder="ban@archstudio.vn" required>
+                </div>
+
+                <div class="form__field">
+                  <label class="form__label" for="role">Vai trò trải nghiệm</label>
+                  <select class="form__control" id="role" name="role" required>
+                    <option value="student">Sinh viên · Theo dõi học tập</option>
+                    <option value="visitor">Khách tham quan · Khám phá nội dung công khai</option>
+                  </select>
+                  <p class="form__hint">Tài khoản giảng viên và quản trị viên do hệ thống cấp sẵn.</p>
+                </div>
+
+                <div class="form__field">
+                  <label class="form__label" for="password">Mật khẩu</label>
+                  <input class="form__control" id="password" name="password" type="password" autocomplete="new-password" placeholder="Ít nhất 8 ký tự" minlength="8" required>
+                  <p class="form__hint">Cần có chữ hoa, chữ thường và ít nhất một chữ số.</p>
+                </div>
+
+                <div class="form__field">
+                  <label class="form__label" for="confirmPassword">Nhập lại mật khẩu</label>
+                  <input class="form__control" id="confirmPassword" name="confirmPassword" type="password" autocomplete="new-password" placeholder="Nhập lại mật khẩu" required>
+                </div>
+
+                <button id="register-submit" class="button button--primary button--block" type="submit">
+                  <span class="spinner" aria-hidden="true"></span>
+                  <span>Tạo tài khoản</span>
+                </button>
+              </form>
+
+              <p class="auth-switch">Bạn đã có tài khoản? <a href="login.html">Đăng nhập</a></p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <div data-layout="footer"></div>
+  </div>
+
+  <script type="module" src="assets/js/layout.js"></script>
+  <script type="module">
+    import { getHomePath, getSafeReturnPath, register, requireGuest } from './assets/js/auth.js';
+    import { bindLiveValidation, registerRules, validateForm } from './assets/js/forms.js';
+    import { hideFormAlert, setButtonLoading, showFormAlert } from './assets/js/ui.js';
+
+    if (await requireGuest()) {
+      const form = document.querySelector('#register-form');
+      const submitButton = document.querySelector('#register-submit');
+      const errorBox = document.querySelector('#register-error');
+
+      bindLiveValidation(form, registerRules);
+
+      form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        hideFormAlert(errorBox);
+
+        if (!validateForm(form, registerRules)) return;
+
+        setButtonLoading(submitButton, true, 'Đang tạo tài khoản…');
+
+        try {
+          const user = await register({
+            name: form.elements.name.value,
+            email: form.elements.email.value,
+            password: form.elements.password.value,
+            role: form.elements.role.value
+          });
+          const returnPath = getSafeReturnPath();
+          window.location.assign(returnPath || getHomePath(user.role));
+        } catch (error) {
+          showFormAlert(errorBox, error.message);
+          setButtonLoading(submitButton, false);
+        }
+      });
+    }
+  </script>
+</body>
+</html>
