@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Thư viện vật liệu đã duyệt của ArchStudio với mặt cắt tương tác và thông tin giá, công dụng, khí hậu.">
+  <meta name="theme-color" content="#252b29">
+  <title>Thư viện vật liệu · ArchStudio</title>
+  <link rel="icon" href="assets/images/avatars/visitor.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/global.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/visitor.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="assets/css/states.css">
+</head>
+<body data-sidebar="visitor" data-sidebar-title="Khám phá môn học">
+  <a class="skip-link" href="#main-content">Bỏ qua điều hướng</a>
+  <div class="page-shell">
+    <div data-layout="header"></div>
+
+    <div class="app-layout">
+      <div data-layout="sidebar"></div>
+
+      <main id="main-content" class="container page-main">
+        <div class="page-header">
+          <div class="page-header__content">
+            <span class="eyebrow">Vật liệu và chi tiết</span>
+            <h1>Thư viện vật liệu</h1>
+            <p>Chỉ hiển thị vật liệu đã được duyệt. Di chuyển hoặc nhấp vào các điểm trên mặt cắt để xem công dụng, giá tham khảo và độ phù hợp khí hậu.</p>
+          </div>
+          <span class="badge badge--sage">Đã duyệt</span>
+        </div>
+
+        <section class="material-lab" aria-labelledby="material-lab-title">
+          <div class="material-stage-wrap">
+            <div class="material-stage-head">
+              <div>
+                <h2 id="material-lab-title">Đọc vật liệu qua mặt cắt</h2>
+                <p>Bốn điểm tương tác · Di chuột để xem, nhấp để ghim thông tin.</p>
+              </div>
+              <span class="badge badge--accent">Mô phỏng 3D</span>
+            </div>
+            <div id="material-stage" class="material-stage" aria-live="polite"></div>
+          </div>
+
+          <aside class="material-guide" aria-label="Hướng dẫn sử dụng">
+            <span class="eyebrow">Cách đọc</span>
+            <h2>Từ bộ phận đến vật liệu</h2>
+            <p>Mỗi điểm đại diện cho một vị trí kiến trúc thường gặp. Thông tin tooltip được lấy trực tiếp từ bản ghi vật liệu đã duyệt.</p>
+            <ol>
+              <li>Chọn mái, tường, sàn hoặc kính.</li>
+              <li>Đối chiếu công dụng và điều kiện khí hậu.</li>
+              <li>Xem giá tham khảo kèm đơn vị tính.</li>
+              <li>Nhấn phím Esc để đóng tooltip.</li>
+            </ol>
+          </aside>
+        </section>
+
+        <section aria-labelledby="material-list-title">
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">Danh mục công khai</span>
+              <h2 id="material-list-title">Vật liệu đã duyệt</h2>
+              <p>Giá mang tính tham khảo cho học tập, chưa gồm vận chuyển và thi công.</p>
+            </div>
+            <span id="material-count" class="section-heading__meta" aria-live="polite">Đang tải…</span>
+          </div>
+
+          <div class="filter-panel">
+            <div class="form__field">
+              <label class="form__label" for="material-search">Tìm vật liệu</label>
+              <input class="form__control" id="material-search" name="search" type="search" placeholder="Tên, công dụng hoặc loại vật liệu…" disabled>
+            </div>
+            <div class="form__field">
+              <label class="form__label" for="material-type">Loại vật liệu</label>
+              <select class="form__control" id="material-type" name="type" disabled>
+                <option value="">Tất cả loại</option>
+              </select>
+            </div>
+          </div>
+          <p id="material-results" class="results-meta" aria-live="polite">Đang tải vật liệu…</p>
+          <div id="material-grid" class="material-grid" aria-live="polite"></div>
+        </section>
+      </main>
+    </div>
+
+    <div data-layout="footer"></div>
+  </div>
+
+  <script type="module" src="assets/js/layout.js"></script>
+  <script type="module" src="assets/js/visitor/materials.js"></script>
+</body>
+</html>
