@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="title">
+  <title id="title">Phối cảnh kiến trúc Đông Dương nhà Hoa Đỏ</title>
+  <rect width="1200" height="800" fill="#eee8dc"/>
+  <circle cx="950" cy="170" r="88" fill="#d8b27c" opacity=".55"/>
+  <path d="M0 610L1200 540V800H0Z" fill="#c7c3ba"/>
+  <path d="M170 640L180 310L720 280L1030 355V650Z" fill="#f7f3ea"/>
+  <path d="M125 345L405 205L745 250L1095 380L1025 405L745 295L400 262Z" fill="#343936"/>
+  <path d="M245 350L430 270L670 300L930 390V414L670 330L430 305L245 390Z" fill="#b56d52"/>
+  <rect x="285" y="402" width="185" height="238" fill="#ad8060"/>
+  <rect x="314" y="432" width="127" height="208" fill="#3b4544"/>
+  <rect x="548" y="386" width="260" height="254" fill="#ad8060"/>
+  <rect x="574" y="412" width="208" height="228" fill="#8ca096"/>
+  <path d="M578 454H778M578 505H778M678 412V640" stroke="#f7f3ea" stroke-width="12"/>
+  <rect x="860" y="424" width="125" height="216" fill="#ad8060"/>
+  <rect x="884" y="452" width="78" height="188" fill="#3b4544"/>
+  <path d="M230 642L1010 642L1070 704H170Z" fill="#a9a49a"/>
+  <path d="M1020 650L1140 610V800H1005Z" fill="#8a9a80"/>
+  <path d="M90 650H170V800H80Z" fill="#82917c"/>
+  <circle cx="127" cy="605" r="70" fill="#7f9077"/>
+  <path d="M127 660V800" stroke="#665b4b" stroke-width="16"/>
+</svg>

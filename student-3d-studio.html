@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#252b29">
+  <title>Studio 3D và Dự toán · ArchStudio</title>
+  <link rel="icon" href="assets/images/avatars/student.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/global.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/student.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="assets/css/states.css">
+  <link rel="stylesheet" href="assets/css/studio3d.css">
+</head>
+<body data-sidebar="student" data-role="student" data-sidebar-title="Không gian học tập">
+  <a class="skip-link" href="#main-content">Bỏ qua điều hướng</a>
+  <div class="page-shell">
+    <div data-layout="header"></div>
+    <div class="app-layout">
+      <div data-layout="sidebar"></div>
+      <main id="main-content" class="container page-main">
+        <div class="page-header">
+          <div class="page-header__content">
+            <span class="eyebrow">Mô hình và dự toán</span>
+            <h1>Studio 3D và Dự toán vật tư</h1>
+            <p>Dựng mô hình nhà 3D, tách từng tầng, bật mặt cắt X-ray và xem dự toán vật tư theo cấu hình. Dùng chuột để xoay, cuộn để phóng to.</p>
+          </div>
+          <span class="badge badge--accent">Mô hình 3D</span>
+        </div>
+        <div id="studio3d-offline" class="studio3d-offline" role="status">
+          Studio 3D cần kết nối Internet để tải thư viện Three.js và Tailwind. Hãy kiểm tra mạng rồi tải lại trang.
+        </div>
+        <div class="studio3d-actions">
+          <button class="button button--outline" type="button" id="studio3d-fullscreen">Toàn màn hình</button>
+          <a class="button button--outline" href="studio3d/index.html" target="_blank" rel="noopener">Mở trong tab mới</a>
+          <p class="studio3d-note">Cấu hình 3D chỉ lưu trong phiên làm việc của Studio.</p>
+        </div>
+        <iframe id="studio3d-frame" class="studio3d-frame" src="studio3d/index.html" title="Studio kiến trúc 3D và dự toán vật tư" loading="lazy" allow="fullscreen"></iframe>
+      </main>
+    </div>
+    <div data-layout="footer"></div>
+  </div>
+  <script type="module" src="assets/js/layout.js"></script>
+  <script type="module" src="assets/js/studio3d/main.js"></script>
+</body>
+</html>

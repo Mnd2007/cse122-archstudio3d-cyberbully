@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#252b29">
+  <title>Concept Studio · ArchStudio</title>
+  <link rel="icon" href="assets/images/avatars/student.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/global.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/student.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="assets/css/states.css">
+  <link rel="stylesheet" href="assets/css/graphics.css">
+</head>
+<body data-sidebar="student" data-sidebar-title="Không gian học tập">
+  <a class="skip-link" href="#main-content">Bỏ qua điều hướng</a>
+  <div class="page-shell">
+    <div data-layout="header"></div>
+
+    <div class="app-layout">
+      <div data-layout="sidebar"></div>
+
+      <main id="main-content" class="container page-main">
+        <div class="page-header">
+          <div class="page-header__content">
+            <span class="eyebrow">Không gian phác thảo</span>
+            <h1>Concept Studio</h1>
+            <p>Phát triển ý tưởng trong 3 bước và bố trí các khối chức năng trên mặt bằng lưới. Concept được lưu trong entity <code>concepts</code>.</p>
+          </div>
+          <span class="badge badge--accent">Canvas tương tác</span>
+        </div>
+
+        <div id="studio-data" aria-live="polite"></div>
+
+        <div id="studio-app" hidden>
+          <div class="studio-toolbar">
+            <div class="form__field">
+              <label class="form__label" for="existing-concept">Mở concept đã lưu</label>
+              <select class="form__control" id="existing-concept">
+                <option value="">Tạo concept mới</option>
+              </select>
+            </div>
+            <button id="new-concept" class="button button--outline" type="button">+ Concept mới</button>
+          </div>
+
+          <ol class="stepper" aria-label="Các bước tạo Concept">
+            <li><button type="button" data-step="1" aria-current="step"><span>01</span><strong>Ý tưởng</strong></button></li>
+            <li><button type="button" data-step="2"><span>02</span><strong>Phong cách & vật liệu</strong></button></li>
+            <li><button type="button" data-step="3"><span>03</span><strong>Mặt bằng Canvas</strong></button></li>
+          </ol>
+
+          <form id="concept-form" class="studio-form" novalidate>
+            <section class="studio-step" data-step-panel="1" aria-labelledby="step-one-title">
+              <div class="studio-step__heading">
+                <span class="eyebrow">Bước 01</span>
+                <h2 id="step-one-title">Đặt nền tảng cho ý tưởng</h2>
+                <p>Mô tả không gian, ánh sáng, thông gió và cảm xúc bạn muốn tạo ra.</p>
+              </div>
+              <div class="form__field">
+                <label class="form__label" for="concept-title">Tên Concept</label>
+                <input class="form__control" id="concept-title" name="title" type="text" maxlength="80" placeholder="Ví dụ: Nhà vườn ba thế hệ" required>
+              </div>
+              <div class="form__field">
+                <label class="form__label" for="concept-idea">Ý tưởng chủ đạo</label>
+                <textarea class="form__control" id="concept-idea" name="idea" rows="7" maxlength="1200" placeholder="Mô tả cách phân vùng không gian, hướng nắng, lối gió, chiều sâu và vật liệu…" required></textarea>
+                <p class="form__hint">Nên nêu ít nhất hai nguyên lý thiết kế cụ thể.</p>
+              </div>
+            </section>
+
+            <section class="studio-step" data-step-panel="2" aria-labelledby="step-two-title" hidden>
+              <div class="studio-step__heading">
+                <span class="eyebrow">Bước 02</span>
+                <h2 id="step-two-title">Chọn ngôn ngữ kiến trúc</h2>
+                <p>Kết hợp phong cách với bảng vật liệu chủ đạo đã được duyệt.</p>
+              </div>
+              <div class="form__field">
+                <label class="form__label" for="concept-style">Phong cách kiến trúc</label>
+                <select class="form__control" id="concept-style" name="style" required>
+                  <option value="">Chọn phong cách</option>
+                  <option value="Đông Dương">Đông Dương</option>
+                  <option value="Hiện đại">Hiện đại</option>
+                  <option value="Sinh thái">Sinh thái</option>
+                  <option value="Tối giản">Tối giản</option>
+                  <option value="Khác">Khác / Thử nghiệm</option>
+                </select>
+              </div>
+              <fieldset class="material-picker">
+                <legend>Bảng vật liệu chủ đạo</legend>
+                <p class="form__hint">Chọn ít nhất một vật liệu. Thông tin lấy từ các bản ghi đã duyệt.</p>
+                <div id="material-options" class="material-picker__grid"></div>
+              </fieldset>
+            </section>
+
+            <section class="studio-step" data-step-panel="3" aria-labelledby="step-three-title" hidden>
+              <div class="studio-step__heading studio-step__heading--canvas">
+                <div>
+                  <span class="eyebrow">Bước 03</span>
+                  <h2 id="step-three-title">Bố trí mặt bằng</h2>
+                  <p>Nhấp nút để thêm khối, kéo khối để di chuyển và kéo ô trắng để đổi kích thước.</p>
+                </div>
+                <span id="block-count" class="badge badge--sage">0 khối</span>
+              </div>
+
+              <div class="canvas-toolbar" aria-label="Thêm khối chức năng">
+                <button type="button" data-add-block="living-room">+ Phòng khách</button>
+                <button type="button" data-add-block="bedroom">+ Phòng ngủ</button>
+                <button type="button" data-add-block="garden">+ Sân vườn</button>
+                <button type="button" data-add-block="courtyard">+ Giếng trời</button>
+                <button type="button" data-add-block="corridor">+ Hành lang</button>
+                <label class="canvas-snap" for="snap-toggle">
+                  <input type="checkbox" id="snap-toggle" checked>
+                  <span>Bám lưới</span>
+                </label>
+              </div>
+
+              <div class="canvas-workspace">
+                <div class="canvas-wrap">
+                  <svg id="concept-plan" tabindex="0" role="group" aria-label="Mặt bằng Concept tương tác" aria-describedby="canvas-help"></svg>
+                  <div id="canvas-empty" class="canvas-empty">Chọn một khối chức năng để bắt đầu mặt bằng.</div>
+                </div>
+                <aside class="block-inspector" aria-label="Thuộc tính khối đang chọn">
+                  <span class="eyebrow">Khối đang chọn</span>
+                  <h3 id="selected-block-name">Chưa chọn khối</h3>
+                  <p id="selected-block-coords">Nhấp vào một khối trên mặt bằng để chỉnh sửa.</p>
+                  <div class="form__field">
+                    <label class="form__label" for="selected-color">Màu khối</label>
+                    <input id="selected-color" type="color" value="#d9b48f" disabled>
+                  </div>
+                  <div class="block-inspector__actions">
+                    <button id="delete-block" class="button button--outline button--small" type="button" disabled>Xóa khối</button>
+                    <button id="clear-canvas" class="button button--outline button--small" type="button">Xóa tất cả</button>
+                  </div>
+                  <p id="snap-hint" class="form__hint"></p>
+                  <p id="canvas-help" class="form__hint">Phím mũi tên: dịch chuyển một bước lưới (giữ Shift để đi 1%). Delete: xóa khối đang chọn.</p>
+                </aside>
+              </div>
+
+              <div id="rule-helper" aria-label="Trợ lý quy tắc mặt bằng"></div>
+            </section>
+
+            <div class="studio-actions">
+              <button id="previous-step" class="button button--outline" type="button" hidden>← Quay lại</button>
+              <span id="step-indicator" class="step-indicator">Bước 1 / 3</span>
+              <button id="next-step" class="button button--primary" type="button">Tiếp →</button>
+              <button id="save-concept" class="button button--accent" type="submit" hidden>Lưu Concept</button>
+            </div>
+          </form>
+          <div id="concept-status" class="alert" role="status" aria-live="polite"></div>
+        </div>
+      </main>
+    </div>
+
+    <div data-layout="footer"></div>
+  </div>
+
+  <script type="module" src="assets/js/layout.js"></script>
+  <script type="module" src="assets/js/student/concept-studio.js"></script>
+</body>
+</html>

@@ -1,0 +1,1213 @@
+@media (max-width: 1024px) {
+  :root {
+    --sidebar-width: 232px;
+  }
+
+  .container {
+    width: min(var(--container-width), calc(100% - 2rem));
+  }
+
+  .page-main {
+    padding-block: 2.75rem;
+  }
+
+  .site-header__inner {
+    gap: 1rem;
+  }
+
+  .site-nav {
+    gap: 0.85rem;
+  }
+
+  .site-nav a {
+    font-size: 0.82rem;
+  }
+
+  .site-header__account {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .badge--role {
+    display: none;
+  }
+
+  .user-chip__name {
+    max-width: 110px;
+  }
+
+  .hero {
+    grid-template-columns: minmax(0, 1fr) minmax(280px, 0.8fr);
+    gap: 2.5rem;
+  }
+
+  .hero__title {
+    font-size: clamp(2.5rem, 6vw, 4rem);
+  }
+
+  .hero__caption {
+    right: -0.5rem;
+  }
+
+  .auth-page {
+    grid-template-columns: minmax(0, 0.85fr) minmax(370px, 1fr);
+  }
+
+  .auth-visual,
+  .auth-panel {
+    min-height: 540px;
+  }
+
+  .auth-visual {
+    padding: 2.25rem;
+  }
+
+  .dashboard-grid,
+  .dashboard-grid--four {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .quick-access__grid,
+  .home-data-grid,
+  .student-quick-links,
+  .teacher-quick-links,
+  .project-grid,
+  .student-project-grid,
+  .material-grid,
+  .course-outcomes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .course-overview__intro {
+    grid-template-columns: minmax(0, 1.1fr) minmax(270px, 0.9fr);
+  }
+
+  .material-lab {
+    grid-template-columns: minmax(0, 1.2fr) minmax(250px, 0.8fr);
+  }
+
+  .filter-panel,
+  .student-filter-panel {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .filter-panel .form__field:first-child,
+  .student-filter-panel .form__field:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .student-dashboard-columns,
+  .teacher-overview-grid,
+  .profile-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-summary {
+    max-width: none;
+  }
+
+  .lesson-workspace,
+  .assignment-workspace,
+  .review-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .lesson-list-panel,
+  .assignment-list-panel,
+  .review-list-panel {
+    position: static;
+  }
+
+  .lesson-list,
+  .assignment-list,
+  .submission-list,
+  .submission-list > .skeleton-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .project-lightbox__layout {
+    grid-template-columns: minmax(0, 1fr) minmax(260px, 0.8fr);
+  }
+
+  .canvas-workspace {
+    grid-template-columns: minmax(0, 1fr) 210px;
+  }
+
+  .criteria-overview__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .review-detail__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .review-form {
+    position: static;
+  }
+
+  .teacher-toolbar {
+    grid-template-columns: minmax(0, 1fr) minmax(180px, 0.45fr) auto;
+  }
+
+  .teacher-toolbar--review {
+    grid-template-columns: minmax(0, 1fr) minmax(200px, 0.45fr);
+  }
+
+  .admin-toolbar {
+    grid-template-columns: minmax(0, 1fr) repeat(2, minmax(150px, 0.5fr));
+  }
+
+  .admin-toolbar .form__field:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .admin-overview-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .admin-entity-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .admin-material-grid > .skeleton-grid,
+  .skeleton-grid--card,
+  .skeleton-grid--project,
+  .skeleton-grid--material {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .site-footer__grid {
+    grid-template-columns: minmax(0, 1.4fr) minmax(150px, 0.7fr) minmax(180px, 0.8fr);
+    gap: 1.75rem;
+  }
+
+  .stepper button {
+    padding-inline: 0.75rem;
+  }
+
+  .stepper button strong {
+    font-size: 0.74rem;
+  }
+}
+
+@media (max-width: 768px) {
+  :root {
+    --header-height: 70px;
+  }
+
+  body {
+    padding-top: var(--header-height);
+  }
+
+  .container {
+    width: calc(100% - 1.5rem);
+  }
+
+  .page-main {
+    padding-block: 2rem;
+  }
+
+  .site-header__inner {
+    gap: 0.75rem;
+  }
+
+  .site-header__controls {
+    gap: 0.5rem;
+  }
+
+  .brand {
+    gap: 0.65rem;
+  }
+
+  .brand__mark {
+    width: 34px;
+    height: 34px;
+  }
+
+  .brand__name {
+    font-size: 1.2rem;
+  }
+
+  .brand__course {
+    font-size: 0.6rem;
+  }
+
+  .nav-toggle,
+  .sidebar-toggle {
+    display: inline-flex;
+  }
+
+  .site-nav {
+    position: absolute;
+    top: calc(100% + 1px);
+    right: 0;
+    left: 0;
+    display: none;
+    align-items: stretch;
+    flex-direction: column;
+    gap: 0;
+    max-height: calc(100vh - var(--header-height));
+    padding: 0.75rem 1rem 1rem;
+    overflow-y: auto;
+    border-bottom: 1px solid var(--color-border);
+    background: var(--surface);
+    box-shadow: var(--shadow-md);
+  }
+
+  .site-nav.is-open {
+    display: flex;
+  }
+
+  .site-nav > a {
+    padding: 0.8rem 0.25rem;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .site-nav__actions,
+  .site-nav__account {
+    justify-content: space-between;
+    padding-top: 1rem;
+  }
+
+  .site-header__account .user-chip {
+    display: none;
+  }
+
+  .app-layout {
+    display: block;
+    min-height: calc(100vh - var(--header-height));
+  }
+
+  body .sidebar {
+    z-index: 130;
+    width: min(310px, calc(100vw - 3rem));
+    transform: translateX(-105%);
+    transition: transform 220ms ease;
+  }
+
+  body .sidebar.is-open {
+    transform: translateX(0);
+  }
+
+  .sidebar-backdrop {
+    position: fixed;
+    inset: var(--header-height) 0 0;
+    z-index: 120;
+    display: block;
+    border: 0;
+    background: rgba(30, 32, 34, 0.46);
+  }
+
+  .sidebar-backdrop[hidden] {
+    display: none !important;
+  }
+
+  body.sidebar-open {
+    overflow: hidden;
+  }
+
+  h1 {
+    font-size: clamp(2.15rem, 9vw, 3.6rem);
+  }
+
+  h2 {
+    font-size: clamp(1.6rem, 6vw, 2.25rem);
+  }
+
+  .hero {
+    min-height: auto;
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    padding-block: 3rem 4.5rem;
+  }
+
+  .hero__lead {
+    font-size: 1rem;
+  }
+
+  .hero__visual {
+    width: min(560px, 100%);
+    margin-inline: auto;
+  }
+
+  .hero__image {
+    aspect-ratio: 4 / 3;
+  }
+
+  .hero__caption {
+    right: 0;
+    bottom: -1rem;
+  }
+
+  .quick-access {
+    padding-block: 3rem;
+  }
+
+  .home-data-section {
+    padding-bottom: 3rem;
+  }
+
+  .section-heading,
+  .page-header,
+  .dashboard-header,
+  .page-header__meta,
+  .student-progress-card__head,
+  .student-panel__head,
+  .teacher-panel__head,
+  .admin-panel__head,
+  .lesson-detail__top,
+  .lesson-project__head,
+  .studio-toolbar,
+  .studio-step__heading--canvas,
+  .submission-form__heading,
+  .review-detail__head,
+  .review-section__head,
+  .admin-material-card__head {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .page-header,
+  .dashboard-header {
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1.35rem;
+  }
+
+  .page-header h1,
+  .dashboard-header h1 {
+    font-size: clamp(2rem, 8vw, 3rem);
+  }
+
+  .page-header__meta {
+    justify-content: flex-start;
+  }
+
+  .auth-page {
+    min-height: auto;
+    grid-template-columns: 1fr;
+    margin-block: 1.5rem;
+  }
+
+  .auth-visual,
+  .auth-panel {
+    min-height: auto;
+  }
+
+  .auth-visual {
+    min-height: 250px;
+    padding: 2rem;
+  }
+
+  .auth-visual__content h1 {
+    font-size: clamp(2.1rem, 8vw, 3rem);
+  }
+
+  .auth-visual__content p {
+    display: none;
+  }
+
+  .auth-panel {
+    padding: 2.25rem 1.5rem;
+  }
+
+  .auth-card {
+    width: min(460px, 100%);
+    margin-inline: auto;
+  }
+
+  .course-overview__intro,
+  .material-lab,
+  .student-dashboard-columns,
+  .teacher-overview-grid,
+  .profile-grid,
+  .project-lightbox__layout,
+  .canvas-workspace,
+  .review-detail__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .course-overview__intro {
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+
+  .course-intro-card,
+  .course-facts {
+    padding: 1.4rem;
+  }
+
+  .course-outcomes {
+    gap: 0.75rem;
+    margin-bottom: 2rem;
+  }
+
+  .outcome-card {
+    padding: 1rem;
+  }
+
+  .filter-panel,
+  .student-filter-panel {
+    padding: 1rem;
+  }
+
+  .material-lab {
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+
+  .material-stage-wrap {
+    padding: 0.85rem;
+  }
+
+  .material-stage-head {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .material-guide {
+    padding: 1.2rem;
+  }
+
+  .dashboard-grid,
+  .dashboard-grid--four,
+  .quick-access__grid,
+  .home-data-grid,
+  .student-quick-links,
+  .teacher-quick-links,
+  .project-grid,
+  .student-project-grid,
+  .material-grid,
+  .course-outcomes {
+    gap: 0.75rem;
+  }
+
+  .student-progress-card,
+  .student-panel,
+  .teacher-panel,
+  .admin-panel,
+  .lesson-list-panel,
+  .assignment-list-panel,
+  .review-list-panel {
+    padding: 1rem;
+  }
+
+  .student-progress-card__head {
+    gap: 0.65rem;
+  }
+
+  .lesson-list,
+  .assignment-list,
+  .submission-list,
+  .submission-list > .skeleton-grid {
+    gap: 0.55rem;
+  }
+
+  .lesson-detail,
+  .assignment-detail {
+    padding: 1.2rem;
+  }
+
+  .lesson-detail__top,
+  .lesson-project__head,
+  .submission-form__heading,
+  .review-section__head {
+    gap: 0.75rem;
+  }
+
+  .lesson-detail__top > .button {
+    width: 100%;
+  }
+
+  .lesson-project__analysis {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+
+  .lesson-navigation {
+    flex-wrap: wrap;
+  }
+
+  .lesson-navigation > span {
+    order: -1;
+    width: 100%;
+    text-align: center;
+  }
+
+  .project-lightbox {
+    width: calc(100vw - 1rem);
+    max-height: calc(100vh - 1rem);
+  }
+
+  .project-lightbox__inner {
+    padding: 1rem;
+  }
+
+  .project-lightbox__top {
+    margin-bottom: 1rem;
+    padding-bottom: 0.85rem;
+  }
+
+  .project-lightbox__layout {
+    gap: 1rem;
+  }
+
+  .lightbox-image-wrap > img {
+    max-height: 48vh;
+    object-fit: contain;
+    background: var(--color-concrete-light);
+  }
+
+  .lightbox-arrow {
+    width: 38px;
+    height: 38px;
+  }
+
+  .lightbox-thumbnails {
+    flex-wrap: nowrap;
+    padding-bottom: 0.25rem;
+    overflow-x: auto;
+  }
+
+  .lightbox-thumbnails button {
+    flex: 0 0 68px;
+  }
+
+  .technical-specs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .studio-toolbar {
+    padding: 1rem;
+  }
+
+  .studio-toolbar .form__field {
+    width: 100%;
+  }
+
+  .stepper {
+    margin-bottom: 1rem;
+  }
+
+  .stepper button {
+    justify-content: center;
+    min-height: 58px;
+    padding: 0.65rem 0.4rem;
+    text-align: center;
+  }
+
+  .stepper button strong {
+    font-size: 0.7rem;
+  }
+
+  .studio-step {
+    min-height: 0;
+    padding: 1.2rem;
+  }
+
+  .material-picker__grid {
+    gap: 0.55rem;
+  }
+
+  .canvas-workspace {
+    gap: 0.65rem;
+  }
+
+  .block-inspector {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.55rem 1rem;
+    padding: 0.9rem;
+  }
+
+  .block-inspector > .eyebrow,
+  .block-inspector > h3,
+  .block-inspector > p,
+  .block-inspector > #canvas-help {
+    grid-column: 1 / -1;
+  }
+
+  .block-inspector__actions {
+    align-content: start;
+  }
+
+  .studio-actions {
+    flex-wrap: wrap;
+    padding: 0.9rem 1.2rem;
+  }
+
+  .step-indicator {
+    order: -1;
+    width: 100%;
+    margin-left: 0;
+    text-align: center;
+  }
+
+  .assignment-list__top,
+  .assignment-list__bottom,
+  .grading-result__head,
+  .submission-history__item,
+  .personal-note__footer,
+  .criteria-builder__footer,
+  .teacher-dialog__actions,
+  .admin-dialog__actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .assignment-list__top .badge {
+    justify-self: start;
+  }
+
+  .submission-history__actions {
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  .teacher-toolbar,
+  .teacher-toolbar--review,
+  .admin-toolbar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 0.9rem;
+  }
+
+  .teacher-toolbar .form__field:first-child,
+  .admin-toolbar .form__field:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .teacher-toolbar > .badge,
+  .admin-toolbar > .badge {
+    justify-self: start;
+  }
+
+  .teacher-record-card,
+  .admin-record-card {
+    grid-template-columns: 1fr;
+    gap: 0.9rem;
+    padding: 1rem;
+  }
+
+  .teacher-record-card__actions,
+  .admin-record-card__actions {
+    justify-content: flex-start;
+  }
+
+  .teacher-project-admin-grid,
+  .admin-material-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .teacher-project-admin-card__body,
+  .admin-material-card {
+    padding: 1rem;
+  }
+
+  .teacher-dialog,
+  .teacher-dialog--wide,
+  .admin-dialog,
+  .admin-dialog--wide {
+    width: calc(100vw - 1rem);
+    max-height: calc(100vh - 1rem);
+  }
+
+  .teacher-form,
+  .admin-form {
+    padding: 1.1rem;
+  }
+
+  .teacher-dialog__actions,
+  .admin-dialog__actions {
+    gap: 0.55rem;
+  }
+
+  .teacher-dialog__actions .button,
+  .admin-dialog__actions .button {
+    width: 100%;
+  }
+
+  .teacher-material-options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .criterion-row {
+    grid-template-columns: minmax(0, 1fr) 90px auto;
+    gap: 0.4rem;
+  }
+
+  .review-list-panel {
+    padding: 0.75rem;
+  }
+
+  .review-detail__head,
+  .review-section,
+  .review-form {
+    padding: 0.95rem;
+  }
+
+  .criterion-score-row__controls {
+    grid-template-columns: 80px minmax(0, 1fr);
+  }
+
+  .concept-block-list {
+    gap: 0.3rem;
+  }
+
+  .admin-overview-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-entity-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .admin-material-grid > .skeleton-grid,
+  .skeleton-grid--card,
+  .skeleton-grid--project,
+  .skeleton-grid--material,
+  .skeleton-grid--chapter {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .admin-material-details > div {
+    grid-template-columns: 96px minmax(0, 1fr);
+  }
+
+  .site-footer {
+    padding-block: 1.4rem;
+  }
+
+  .site-footer__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+    padding-bottom: 1.5rem;
+  }
+
+  .site-footer__brand {
+    grid-column: 1 / -1;
+  }
+
+  .site-footer__bottom {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .error-state {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .error-state .button {
+    margin-left: 0;
+  }
+
+  .table-wrap {
+    border-radius: var(--radius-sm);
+  }
+
+  .data-table {
+    min-width: 640px;
+  }
+}
+
+@media (max-width: 560px) {
+  .container {
+    width: calc(100% - 1.25rem);
+  }
+
+  .page-main {
+    padding-block: 1.5rem;
+  }
+
+  .brand__mark {
+    width: 32px;
+    height: 32px;
+  }
+
+  .brand__name {
+    font-size: 1.08rem;
+  }
+
+  .brand__course {
+    display: none;
+  }
+
+  .site-header__controls {
+    gap: 0.35rem;
+  }
+
+  .icon-button {
+    width: 38px;
+    height: 38px;
+  }
+
+  .site-nav__actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .site-nav__actions .button {
+    width: 100%;
+  }
+
+  .site-nav__account {
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .hero {
+    gap: 2.5rem;
+    padding-block: 2.25rem 3.75rem;
+  }
+
+  .hero__meta {
+    gap: 1rem;
+  }
+
+  .hero__meta strong {
+    font-size: 1.35rem;
+  }
+
+  .hero__actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .hero__actions .button {
+    width: 100%;
+  }
+
+  .hero__caption {
+    width: calc(100% - 0.75rem);
+    padding: 0.95rem;
+  }
+
+  .hero__visual::before {
+    top: -8px;
+    right: 0;
+  }
+
+  .section-heading {
+    gap: 0.75rem;
+  }
+
+  .section-heading__meta {
+    white-space: normal;
+  }
+
+  .auth-page {
+    margin-block: 0.75rem;
+  }
+
+  .auth-visual {
+    min-height: 210px;
+    padding: 1.5rem;
+  }
+
+  .auth-panel {
+    padding: 1.75rem 1.1rem;
+  }
+
+  .demo-accounts__grid,
+  .dashboard-grid,
+  .dashboard-grid--four,
+  .quick-access__grid,
+  .home-data-grid,
+  .student-quick-links,
+  .teacher-quick-links,
+  .project-grid,
+  .student-project-grid,
+  .material-grid,
+  .course-outcomes,
+  .lesson-list,
+  .assignment-list,
+  .submission-list,
+  .submission-list > .skeleton-grid,
+  .teacher-project-admin-grid,
+  .admin-material-grid,
+  .admin-material-grid > .skeleton-grid,
+  .skeleton-grid--card,
+  .skeleton-grid--project,
+  .skeleton-grid--material,
+  .skeleton-grid--chapter,
+  .material-picker__grid,
+  .teacher-material-options,
+  .filter-panel,
+  .student-filter-panel {
+    grid-template-columns: 1fr;
+  }
+
+  .filter-panel .form__field:first-child,
+  .student-filter-panel .form__field:first-child,
+  .teacher-toolbar .form__field:first-child,
+  .admin-toolbar .form__field:first-child {
+    grid-column: auto;
+  }
+
+  .form__row {
+    grid-template-columns: 1fr;
+  }
+
+  .role-card {
+    min-height: 165px;
+  }
+
+  .chapter-card {
+    grid-template-columns: 42px minmax(0, 1fr);
+    gap: 0.85rem;
+    padding: 1rem;
+  }
+
+  .chapter-card__number {
+    width: 40px;
+    height: 40px;
+    font-size: 1rem;
+  }
+
+  .chapter-card__header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .material-stage {
+    aspect-ratio: 4 / 3;
+  }
+
+  .hotspot {
+    width: 30px;
+    height: 30px;
+    font-size: 0.6rem;
+  }
+
+  .material-tooltip {
+    right: 0.5rem;
+    bottom: 0.5rem;
+    width: calc(100% - 1rem);
+    max-height: 82%;
+    padding: 0.85rem;
+  }
+
+  .material-guide ol {
+    grid-template-columns: 1fr;
+  }
+
+  .student-list-item,
+  .student-score-card__head,
+  .grading-result__head,
+  .pending-grade {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .student-list-item__meta {
+    justify-items: start;
+  }
+
+  .lesson-navigation .button,
+  .submission-form > .button {
+    width: 100%;
+  }
+
+  .technical-specs {
+    grid-template-columns: 1fr;
+  }
+
+  .stepper button span {
+    display: none;
+  }
+
+  .stepper button strong {
+    font-size: 0.66rem;
+  }
+
+  .canvas-toolbar button {
+    flex: 1 1 45%;
+  }
+
+  .block-inspector {
+    display: block;
+  }
+
+  .block-inspector .form__field {
+    margin-top: 0.75rem;
+  }
+
+  .criteria-overview__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .teacher-toolbar,
+  .teacher-toolbar--review,
+  .admin-toolbar {
+    grid-template-columns: 1fr;
+  }
+
+  .teacher-record-card__actions,
+  .admin-record-card__actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .teacher-record-card__actions .button,
+  .admin-record-card__actions .button {
+    width: 100%;
+  }
+
+  .teacher-material-option {
+    padding: 0.65rem;
+  }
+
+  .criterion-row {
+    grid-template-columns: minmax(0, 1fr) 78px auto;
+    gap: 0.3rem;
+  }
+
+  .criteria-builder__footer > span {
+    text-align: right;
+  }
+
+  .teacher-queue-item {
+    grid-template-columns: 34px minmax(0, 1fr);
+  }
+
+  .teacher-queue-item > .badge {
+    grid-column: 2;
+    justify-self: start;
+  }
+
+  .review-concept__head {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .criterion-score-row__head {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .criterion-score-row__controls {
+    grid-template-columns: 70px minmax(0, 1fr);
+  }
+
+  .review-total {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .concept-block-list {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-entity-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .admin-user-identity {
+    grid-template-columns: 46px minmax(0, 1fr);
+    gap: 0.65rem;
+  }
+
+  .admin-user-identity > img {
+    width: 46px;
+    height: 46px;
+  }
+
+  .admin-material-details > div {
+    grid-template-columns: 1fr;
+    gap: 0.2rem;
+  }
+
+  .profile-avatar {
+    width: 96px;
+    height: 96px;
+  }
+
+  .profile-details li {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+
+  .profile-details strong {
+    text-align: left;
+  }
+
+  .profile-card__actions,
+  .forbidden-card__actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .profile-card__actions .button,
+  .forbidden-card__actions .button {
+    width: 100%;
+  }
+
+  .site-footer__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .site-footer__brand {
+    grid-column: auto;
+  }
+
+  .empty-state,
+  .error-state {
+    min-height: 220px;
+    padding: 1.75rem 1rem;
+  }
+
+  .skeleton-card {
+    min-height: 165px;
+    padding: 1rem;
+  }
+
+  .skeleton--image {
+    min-height: 105px;
+  }
+
+  .data-table th,
+  .data-table td {
+    padding: 0.75rem 0.85rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .brand__name {
+    font-size: 1rem;
+  }
+
+  .site-header__controls {
+    gap: 0.25rem;
+  }
+
+  .hero__meta {
+    gap: 0.75rem;
+  }
+
+  .hero__meta span {
+    font-size: 0.68rem;
+  }
+
+  .stepper button {
+    padding-inline: 0.25rem;
+  }
+
+  .stepper button strong {
+    font-size: 0.6rem;
+  }
+
+  .criterion-row {
+    grid-template-columns: minmax(0, 1fr) 68px auto;
+  }
+
+  .technical-specs {
+    grid-template-columns: 1fr;
+  }
+}

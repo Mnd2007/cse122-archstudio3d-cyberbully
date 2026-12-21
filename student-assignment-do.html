@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#252b29">
+  <title>Bài tập và nộp bài · ArchStudio</title>
+  <link rel="icon" href="assets/images/avatars/student.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/global.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/student.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="assets/css/states.css">
+</head>
+<body data-sidebar="student" data-sidebar-title="Không gian học tập">
+  <a class="skip-link" href="#main-content">Bỏ qua điều hướng</a>
+  <div class="page-shell">
+    <div data-layout="header"></div>
+
+    <div class="app-layout">
+      <div data-layout="sidebar"></div>
+
+      <main id="main-content" class="container page-main">
+        <div class="page-header">
+          <div class="page-header__content">
+            <span class="eyebrow">Đồ án môn học</span>
+            <h1>Bài tập & nộp bài</h1>
+            <p>Chọn bài tập, liên kết Concept đã phác thảo và gửi thuyết minh. Kết quả chấm theo từng tiêu chí sẽ hiển thị ngay trên màn hình.</p>
+          </div>
+          <span class="badge badge--accent">CSE122</span>
+        </div>
+
+        <div class="assignment-workspace">
+          <aside class="assignment-list-panel" aria-labelledby="assignment-list-title">
+            <div class="student-panel__head">
+              <div>
+                <span class="eyebrow">Danh sách</span>
+                <h2 id="assignment-list-title">Bài tập môn học</h2>
+              </div>
+              <span id="assignment-count" class="badge">—</span>
+            </div>
+            <div id="assignment-list" class="assignment-list" aria-live="polite"></div>
+          </aside>
+
+          <div class="assignment-main">
+            <section id="assignment-detail" class="assignment-detail" aria-live="polite"></section>
+
+            <section class="student-panel submission-history" aria-labelledby="submission-history-title">
+              <div class="student-panel__head">
+                <div>
+                  <span class="eyebrow">Lịch sử cá nhân</span>
+                  <h2 id="submission-history-title">Bài đã nộp & kết quả</h2>
+                </div>
+              </div>
+              <div id="submission-history" class="submission-history__list" aria-live="polite"></div>
+            </section>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <div data-layout="footer"></div>
+  </div>
+
+  <script type="module" src="assets/js/layout.js"></script>
+  <script type="module" src="assets/js/student/assignments.js"></script>
+</body>
+</html>

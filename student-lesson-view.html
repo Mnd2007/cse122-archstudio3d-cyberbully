@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#252b29">
+  <title>Học bài giảng · ArchStudio</title>
+  <link rel="icon" href="assets/images/avatars/student.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/global.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/student.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="assets/css/states.css">
+</head>
+<body data-sidebar="student" data-sidebar-title="Không gian học tập">
+  <a class="skip-link" href="#main-content">Bỏ qua điều hướng</a>
+  <div class="page-shell">
+    <div data-layout="header"></div>
+
+    <div class="app-layout">
+      <div data-layout="sidebar"></div>
+
+      <main id="main-content" class="container page-main">
+        <div class="page-header">
+          <div class="page-header__content">
+            <span class="eyebrow">CSE122 · Học liệu</span>
+            <h1>Học bài nguyên lý thiết kế</h1>
+            <p>Chọn bài học, đọc nội dung và phân tích công trình mẫu đính kèm. Trạng thái hoàn thành được lưu trên thiết bị này.</p>
+          </div>
+          <span id="lesson-progress-label" class="badge badge--sage">Đang tải tiến độ…</span>
+        </div>
+
+        <div class="lesson-workspace">
+          <aside class="lesson-list-panel" aria-label="Danh sách bài học">
+            <div class="lesson-list-panel__head">
+              <span class="eyebrow">Nội dung môn học</span>
+              <h2>Bài học đã công bố</h2>
+            </div>
+            <div id="lesson-list" class="lesson-list" aria-live="polite"></div>
+          </aside>
+
+          <article id="lesson-detail" class="lesson-detail" aria-live="polite"></article>
+        </div>
+      </main>
+    </div>
+
+    <div data-layout="footer"></div>
+  </div>
+
+  <script type="module" src="assets/js/layout.js"></script>
+  <script type="module" src="assets/js/student/lessons.js"></script>
+</body>
+</html>

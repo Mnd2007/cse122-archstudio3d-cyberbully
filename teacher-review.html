@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#252b29">
+  <title>Chấm đồ án · ArchStudio</title>
+  <link rel="icon" href="assets/images/avatars/teacher.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/global.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/teacher.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="assets/css/states.css">
+  <link rel="stylesheet" href="assets/css/graphics.css">
+</head>
+<body data-sidebar="teacher" data-sidebar-title="Không gian giảng dạy">
+  <a class="skip-link" href="#main-content">Bỏ qua điều hướng</a>
+  <div class="page-shell">
+    <div data-layout="header"></div>
+    <div class="app-layout">
+      <div data-layout="sidebar"></div>
+      <main id="main-content" class="container page-main">
+        <div class="page-header">
+          <div class="page-header__content">
+            <span class="eyebrow">Phản hồi và đánh giá</span>
+            <h1>Chấm đồ án</h1>
+            <p>Xem bản phác thảo mặt bằng chỉ đọc, cho điểm từng tiêu chí và lưu nhận xét vào hồ sơ bài nộp.</p>
+          </div>
+          <span id="review-count" class="badge">—</span>
+        </div>
+
+        <div class="teacher-toolbar teacher-toolbar--review">
+          <div class="form__field">
+            <label class="form__label" for="review-search">Tìm bài nộp</label>
+            <input class="form__control" id="review-search" type="search" placeholder="Tên sinh viên, bài tập hoặc concept…">
+          </div>
+          <div class="form__field">
+            <label class="form__label" for="review-status-filter">Trạng thái</label>
+            <select class="form__control" id="review-status-filter">
+              <option value="all">Tất cả bài nộp</option>
+              <option value="pending">Chờ chấm</option>
+              <option value="graded">Đã chấm</option>
+            </select>
+          </div>
+        </div>
+        <div id="review-status" class="alert" role="status" aria-live="polite"></div>
+
+        <div class="review-layout">
+          <section class="review-list-panel" aria-labelledby="submission-list-title">
+            <div class="review-list-panel__head">
+              <h2 id="submission-list-title">Danh sách bài nộp</h2>
+              <span>Chọn một bài để chấm</span>
+            </div>
+            <div id="submission-list" class="submission-list" aria-live="polite"></div>
+          </section>
+          <section id="review-detail" class="review-detail" aria-live="polite"></section>
+        </div>
+      </main>
+    </div>
+    <div data-layout="footer"></div>
+  </div>
+
+  <script type="module" src="assets/js/layout.js"></script>
+  <script type="module" src="assets/js/teacher/review.js"></script>
+</body>
+</html>

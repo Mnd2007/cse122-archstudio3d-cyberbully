@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Tổng quan môn Nguyên lý Thiết kế Kiến trúc CSE122 và lộ trình học theo chương của ArchStudio.">
+  <meta name="theme-color" content="#252b29">
+  <title>Tổng quan môn học · ArchStudio</title>
+  <link rel="icon" href="assets/images/avatars/visitor.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/global.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/visitor.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="assets/css/states.css">
+</head>
+<body data-sidebar="visitor" data-sidebar-title="Khám phá môn học">
+  <a class="skip-link" href="#main-content">Bỏ qua điều hướng</a>
+  <div class="page-shell">
+    <div data-layout="header"></div>
+
+    <div class="app-layout">
+      <div data-layout="sidebar"></div>
+
+      <main id="main-content" class="container page-main">
+        <div class="page-header">
+          <div class="page-header__content">
+            <span class="eyebrow">CSE122 · Kiến trúc</span>
+            <h1>Nguyên lý Thiết kế Kiến trúc</h1>
+            <p>Hành trình từ quan sát không gian, đọc bối cảnh đến hình thành ý tưởng thiết kế có logic và phản hồi đúng nhu cầu con người.</p>
+          </div>
+          <div class="page-header__meta">
+            <span class="badge badge--accent">Nội dung xem trước</span>
+            <span class="badge badge--sage">Không cần đăng nhập</span>
+          </div>
+        </div>
+
+        <section class="course-overview__intro" aria-label="Giới thiệu môn học">
+          <article class="course-intro-card">
+            <span class="eyebrow">Môn học trọng tâm</span>
+            <h2>Thiết kế bắt đầu từ việc hiểu không gian.</h2>
+            <p>Mỗi chương kết hợp nguyên lý kiến trúc với công trình thực tế, giúp bạn rèn luyện cách quan sát ánh sáng, khí hậu, lưu thông và vật liệu trước khi đưa ra phương án.</p>
+            <p>Đây là bản xem trước dành cho khách tham quan. Bài học đã công bố được sắp xếp theo lộ trình học tập; nội dung chi tiết có thể mở ngay tại từng chương.</p>
+          </article>
+
+          <aside class="course-facts" aria-label="Thông tin môn học">
+            <div class="course-facts__title">
+              <span>Học phần</span>
+              <strong>Nguyên lý Thiết kế</strong>
+            </div>
+            <dl>
+              <div><dt>Mã môn</dt><dd>CSE122</dd></div>
+              <div><dt>Lĩnh vực</dt><dd>Kiến trúc</dd></div>
+              <div><dt>Hình thức</dt><dd>Lý thuyết · Quan sát · Thực hành</dd></div>
+              <div><dt>Chương đã mở</dt><dd id="published-lesson-count">Đang tải…</dd></div>
+            </dl>
+          </aside>
+        </section>
+
+        <section class="course-outcomes" aria-label="Kết quả học tập">
+          <article class="outcome-card">
+            <strong>Đọc bối cảnh</strong>
+            <p>Nhận diện hướng nắng, gió, địa hình và nhu cầu người sử dụng làm căn cứ cho thiết kế.</p>
+          </article>
+          <article class="outcome-card">
+            <strong>Tổ chức không gian</strong>
+            <p>Phân vùng công năng, lưu thông và chiều sâu bằng bố cục, cấu trúc cùng vật liệu.</p>
+          </article>
+          <article class="outcome-card">
+            <strong>Diễn đạt ý tưởng</strong>
+            <p>Thể hiện nhất quán phương án qua mặt bằng, mặt đứng, mặt cắt và mô tả nguyên lý.</p>
+          </article>
+        </section>
+
+        <section aria-labelledby="roadmap-title">
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">Lộ trình học tập</span>
+              <h2 id="roadmap-title">Các chương đã công bố</h2>
+              <p>Mở từng chương để đọc nội dung xem trước và công trình tham chiếu liên quan.</p>
+            </div>
+            <span id="roadmap-meta" class="section-heading__meta" aria-live="polite">Đang tải lộ trình…</span>
+          </div>
+          <div id="lesson-roadmap" class="roadmap-list" aria-live="polite"></div>
+        </section>
+      </main>
+    </div>
+
+    <div data-layout="footer"></div>
+  </div>
+
+  <script type="module" src="assets/js/layout.js"></script>
+  <script type="module" src="assets/js/visitor/course.js"></script>
+</body>
+</html>

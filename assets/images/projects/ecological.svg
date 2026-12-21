@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="title">
+  <title id="title">Phối cảnh sinh thái Mộc House Mộc Châu</title>
+  <rect width="1200" height="800" fill="#dfe7de"/>
+  <path d="M0 455L210 350L390 410L580 320L800 390L1040 300L1200 355V800H0Z" fill="#9dab93"/>
+  <path d="M0 590L240 500L500 560L760 480L1030 540L1200 485V800H0Z" fill="#7e9078"/>
+  <path d="M170 620L195 330L760 300L1040 420V665Z" fill="#ad8060"/>
+  <path d="M135 365L330 245L815 280L1090 415L1020 438L785 322L345 288Z" fill="#343936"/>
+  <rect x="260" y="400" width="260" height="215" fill="#8ca096"/>
+  <path d="M300 400V615M390 400V615M480 400V615" stroke="#f7f3ea" stroke-width="10"/>
+  <rect x="610" y="372" width="230" height="255" fill="#c8c2b8"/>
+  <rect x="645" y="410" width="160" height="217" fill="#394542"/>
+  <path d="M210 615L970 615L1080 720H120Z" fill="#a9a49a"/>
+  <path d="M210 690H975M280 650H1030" stroke="#d8b48f" stroke-width="14"/>
+  <path d="M1100 620L1160 575V800H1060Z" fill="#b8c2aa"/>
+  <circle cx="90" cy="440" r="105" fill="#738769"/>
+  <path d="M90 515V800" stroke="#665b4b" stroke-width="20"/>
+</svg>

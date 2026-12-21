@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#252b29">
+  <title>Tổng quan hệ thống · ArchStudio</title>
+  <link rel="icon" href="assets/images/avatars/admin.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/global.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/admin.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="assets/css/states.css">
+</head>
+<body data-sidebar="admin" data-sidebar-title="Trung tâm vận hành">
+  <a class="skip-link" href="#main-content">Bỏ qua điều hướng</a>
+  <div class="page-shell">
+    <div data-layout="header"></div>
+    <div class="app-layout">
+      <div data-layout="sidebar"></div>
+      <main id="main-content" class="container page-main">
+        <div class="dashboard-header">
+          <div>
+            <span class="eyebrow">Trung tâm vận hành</span>
+            <h1>Xin chào, <span data-user-name>Quản trị viên</span>.</h1>
+            <p>Giám sát toàn bộ tài khoản, nội dung môn học và dữ liệu nghiệp vụ của ArchStudio.</p>
+          </div>
+          <button id="reset-database" class="button button--outline button--danger" type="button">Khôi phục dữ liệu gốc (Reset DB)</button>
+        </div>
+
+        <div id="admin-status" class="alert" role="status" aria-live="polite"></div>
+        <section id="metrics-region" class="dashboard-grid dashboard-grid--four admin-metrics" aria-label="Tổng quan hệ thống" aria-live="polite"></section>
+
+        <div class="admin-overview-grid">
+          <section class="admin-panel" aria-labelledby="role-distribution-title">
+            <div class="admin-panel__head">
+              <div>
+                <span class="eyebrow">Phân quyền</span>
+                <h2 id="role-distribution-title">Người dùng theo vai trò</h2>
+              </div>
+              <a class="button button--outline button--small" href="admin-user-management.html">Quản lý tài khoản</a>
+            </div>
+            <div id="role-breakdown" class="admin-role-list" aria-live="polite"></div>
+          </section>
+
+          <section class="admin-panel" aria-labelledby="system-health-title">
+            <div class="admin-panel__head">
+              <div>
+                <span class="eyebrow">Tình trạng dữ liệu</span>
+                <h2 id="system-health-title">Việc cần xử lý</h2>
+              </div>
+              <a class="button button--outline button--small" href="admin-material-management.html">Duyệt vật liệu</a>
+            </div>
+            <div id="system-health" class="admin-health-list" aria-live="polite"></div>
+          </section>
+        </div>
+
+        <section class="admin-panel" aria-labelledby="entity-counts-title">
+          <div class="admin-panel__head">
+            <div>
+              <span class="eyebrow">Bảy thực thể</span>
+              <h2 id="entity-counts-title">Kiểm kê dữ liệu</h2>
+            </div>
+            <span class="badge">localStorage</span>
+          </div>
+          <div id="entity-counts" class="admin-entity-grid" aria-live="polite"></div>
+          <p class="admin-reset-note">Reset DB sẽ đọc lại <code>data/db.json</code> và ghi đè toàn bộ thay đổi trong localStorage. Phiên đăng nhập được giữ lại nếu tài khoản vẫn tồn tại và đang hoạt động trong dữ liệu gốc.</p>
+        </section>
+      </main>
+    </div>
+    <div data-layout="footer"></div>
+  </div>
+
+  <script type="module" src="assets/js/layout.js"></script>
+  <script type="module" src="assets/js/admin/main.js"></script>
+</body>
+</html>

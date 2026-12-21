@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Đăng nhập vào hệ thống ArchStudio môn Kiến trúc CSE122.">
+  <meta name="theme-color" content="#252b29">
+  <title>Đăng nhập · ArchStudio</title>
+  <link rel="icon" href="assets/images/avatars/admin.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/global.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="assets/css/states.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Bỏ qua điều hướng</a>
+  <div class="page-shell">
+    <div data-layout="header"></div>
+
+    <main id="main-content">
+      <div class="container">
+        <section class="auth-page" aria-label="Đăng nhập ArchStudio">
+    <section class="auth-visual" aria-label="Giới thiệu ArchStudio">
+      <img src="assets/images/projects/ecological.svg" alt="">
+      <div class="auth-visual__content">
+        <span class="eyebrow">ArchStudio · CSE122</span>
+        <h1>Kiến tạo<br>không gian tri thức.</h1>
+        <p>Khám phá bài học, công trình, vật liệu và ý tưởng thiết kế trong một hệ thống dành cho môn Kiến trúc.</p>
+      </div>
+    </section>
+
+    <section class="auth-panel" aria-labelledby="login-title">
+      <div class="auth-card">
+        <a class="auth-card__back" href="index.html">← Về trang chủ</a>
+
+        <div class="auth-card__header">
+          <span class="eyebrow">Chào mừng trở lại</span>
+          <h1 id="login-title">Đăng nhập</h1>
+          <p>Chọn tài khoản mẫu hoặc nhập thông tin của bạn để tiếp tục.</p>
+        </div>
+
+        <div id="login-error" class="alert alert--error" role="alert" aria-live="assertive"></div>
+
+        <form id="login-form" class="form" novalidate>
+          <div class="form__field">
+            <label class="form__label" for="email">Email</label>
+            <input class="form__control" id="email" name="email" type="email" autocomplete="username" placeholder="ban@archstudio.vn" required>
+          </div>
+
+          <div class="form__field">
+            <label class="form__label" for="password">Mật khẩu</label>
+            <input class="form__control" id="password" name="password" type="password" autocomplete="current-password" placeholder="Nhập mật khẩu" minlength="6" required>
+            <p class="form__hint">Phiên đăng nhập được lưu trong tab trình duyệt này.</p>
+          </div>
+
+          <button id="login-submit" class="button button--primary button--block" type="submit">
+            <span class="spinner" aria-hidden="true"></span>
+            <span data-button-label>Đăng nhập</span>
+          </button>
+        </form>
+
+        <div class="demo-accounts" aria-labelledby="demo-title">
+          <p class="demo-accounts__title" id="demo-title">Tài khoản trải nghiệm nhanh</p>
+          <div class="demo-accounts__grid">
+            <button class="demo-account" type="button" data-email="visitor@archstudio.vn">
+              <strong>Khách tham quan</strong>
+              <span>visitor@archstudio.vn</span>
+            </button>
+            <button class="demo-account" type="button" data-email="student@archstudio.vn">
+              <strong>Sinh viên</strong>
+              <span>student@archstudio.vn</span>
+            </button>
+            <button class="demo-account" type="button" data-email="teacher@archstudio.vn">
+              <strong>Giảng viên</strong>
+              <span>teacher@archstudio.vn</span>
+            </button>
+            <button class="demo-account" type="button" data-email="admin@archstudio.vn">
+              <strong>Quản trị viên</strong>
+              <span>admin@archstudio.vn</span>
+            </button>
+          </div>
+          <p class="demo-password">Mật khẩu dùng chung: <strong>Arch@123</strong></p>
+        </div>
+      </div>
+    </section>
+        </section>
+      </div>
+    </main>
+
+    <div data-layout="footer"></div>
+  </div>
+
+  <script type="module" src="assets/js/layout.js"></script>
+  <script type="module">
+    import { getHomePath, getSafeReturnPath, login, requireGuest } from './assets/js/auth.js';
+    import { bindLiveValidation, loginRules, validateForm } from './assets/js/forms.js';
+    import { hideFormAlert, setButtonLoading, showFormAlert } from './assets/js/ui.js';
+
+    if (await requireGuest()) {
+      const form = document.querySelector('#login-form');
+      const emailInput = document.querySelector('#email');
+      const submitButton = document.querySelector('#login-submit');
+      const errorBox = document.querySelector('#login-error');
+
+      bindLiveValidation(form, loginRules);
+
+      form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        hideFormAlert(errorBox);
+
+        if (!validateForm(form, loginRules)) return;
+
+        setButtonLoading(submitButton, true, 'Đang đăng nhập…');
+
+        try {
+          const user = await login(emailInput.value, form.elements.password.value);
+          const returnPath = getSafeReturnPath();
+          window.location.assign(returnPath || getHomePath(user.role));
+        } catch (error) {
+          showFormAlert(errorBox, error.message);
+          setButtonLoading(submitButton, false);
+        }
+      });
+
+      document.querySelectorAll('[data-email]').forEach((button) => {
+        button.addEventListener('click', () => {
+          emailInput.value = button.dataset.email;
+          form.elements.password.value = 'Arch@123';
+          form.requestSubmit();
+        });
+      });
+    }
+  </script>
+</body>
+</html>

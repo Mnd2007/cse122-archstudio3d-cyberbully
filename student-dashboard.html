@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#252b29">
+  <title>Không gian sinh viên · ArchStudio</title>
+  <link rel="icon" href="assets/images/avatars/student.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/global.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/student.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="assets/css/states.css">
+</head>
+<body data-sidebar="student" data-sidebar-title="Không gian học tập">
+  <a class="skip-link" href="#main-content">Bỏ qua điều hướng</a>
+  <div class="page-shell">
+    <div data-layout="header"></div>
+
+    <div class="app-layout">
+      <div data-layout="sidebar"></div>
+
+      <main id="main-content" class="container page-main">
+        <div class="dashboard-header">
+          <div>
+            <span class="eyebrow">Không gian học tập</span>
+            <h1>Xin chào, <span data-user-name>Sinh viên</span>.</h1>
+            <p>Theo dõi tiến độ học tập, ý tưởng thiết kế, bài tập sắp đến hạn và kết quả đánh giá.</p>
+          </div>
+          <span class="badge badge--accent">Môn Kiến trúc · CSE122</span>
+        </div>
+
+        <nav class="student-quick-links" aria-label="Truy cập nhanh công cụ Sinh viên">
+          <a href="student-lesson-view.html"><strong>Học bài</strong><span>Nội dung và công trình tham chiếu</span></a>
+          <a href="student-project-gallery.html"><strong>Gallery</strong><span>Lightbox và ghi chú riêng</span></a>
+          <a href="student-concept-studio.html"><strong>Concept Studio</strong><span>Phác thảo mặt bằng tương tác</span></a>
+          <a href="student-assignment-do.html"><strong>Nộp bài</strong><span>Chọn Concept và gửi thuyết minh</span></a>
+        </nav>
+
+        <section id="metrics-region" class="dashboard-grid dashboard-grid--four" aria-label="Thống kê học tập" aria-live="polite"></section>
+
+        <section id="progress-region" class="student-progress-card" aria-label="Tiến độ bài học" aria-live="polite"></section>
+
+        <div class="student-dashboard-columns">
+          <section class="student-panel" aria-labelledby="upcoming-title">
+            <div class="student-panel__head">
+              <div>
+                <span class="eyebrow">Kế hoạch học tập</span>
+                <h2 id="upcoming-title">Bài tập sắp đến hạn</h2>
+              </div>
+              <a class="button button--outline button--small" href="student-assignment-do.html">Xem tất cả</a>
+            </div>
+            <div id="upcoming-assignments" class="student-list" aria-live="polite"></div>
+          </section>
+
+          <section class="student-panel" aria-labelledby="scores-title">
+            <div class="student-panel__head">
+              <div>
+                <span class="eyebrow">Kết quả</span>
+                <h2 id="scores-title">Điểm các đồ án đã nộp</h2>
+              </div>
+              <span class="badge badge--sage">Có nhận xét</span>
+            </div>
+            <div id="graded-submissions" class="student-list" aria-live="polite"></div>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <div data-layout="footer"></div>
+  </div>
+
+  <script type="module" src="assets/js/layout.js"></script>
+  <script type="module" src="assets/js/student/main.js"></script>
+</body>
+</html>

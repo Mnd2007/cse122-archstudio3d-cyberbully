@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#252b29">
+  <title>Xây dựng bài tập · ArchStudio</title>
+  <link rel="icon" href="assets/images/avatars/teacher.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/global.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/teacher.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="assets/css/states.css">
+</head>
+<body data-sidebar="teacher" data-sidebar-title="Không gian giảng dạy">
+  <a class="skip-link" href="#main-content">Bỏ qua điều hướng</a>
+  <div class="page-shell">
+    <div data-layout="header"></div>
+    <div class="app-layout">
+      <div data-layout="sidebar"></div>
+      <main id="main-content" class="container page-main">
+        <div class="page-header">
+          <div class="page-header__content">
+            <span class="eyebrow">Thiết kế đánh giá</span>
+            <h1>Xây dựng bài tập</h1>
+            <p>Tạo đề bài, hạn nộp và bộ tiêu chí đánh giá động. Mảng criteria sẽ được dùng trực tiếp khi chấm đồ án.</p>
+          </div>
+          <button id="new-assignment" class="button button--primary" type="button">+ Tạo bài tập</button>
+        </div>
+
+        <div class="teacher-toolbar">
+          <div class="form__field">
+            <label class="form__label" for="assignment-admin-search">Tìm bài tập</label>
+            <input class="form__control" id="assignment-admin-search" type="search" placeholder="Tiêu đề hoặc nội dung đề bài…">
+          </div>
+          <span id="assignment-admin-count" class="badge">—</span>
+        </div>
+        <div id="assignment-admin-status" class="alert" role="status" aria-live="polite"></div>
+        <div id="assignment-admin-list" class="teacher-record-list" aria-live="polite"></div>
+      </main>
+    </div>
+    <div data-layout="footer"></div>
+  </div>
+
+  <dialog id="assignment-dialog" class="teacher-dialog teacher-dialog--wide" aria-labelledby="assignment-dialog-title">
+    <form id="assignment-form" class="teacher-form" novalidate>
+      <div class="teacher-dialog__head">
+        <div>
+          <span class="eyebrow">Đề bài thiết kế</span>
+          <h2 id="assignment-dialog-title">Tạo bài tập mới</h2>
+        </div>
+        <button class="icon-button teacher-dialog-close" type="button" data-close-dialog aria-label="Đóng biểu mẫu">×</button>
+      </div>
+      <input id="assignment-id" type="hidden">
+      <div class="form__field">
+        <label class="form__label" for="assignment-title">Tiêu đề bài tập</label>
+        <input class="form__control" id="assignment-title" type="text" maxlength="160" required>
+      </div>
+      <div class="form__field">
+        <label class="form__label" for="assignment-description">Đề bài và yêu cầu</label>
+        <textarea class="form__control" id="assignment-description" rows="6" maxlength="5000" required></textarea>
+      </div>
+      <div class="form__field">
+        <label class="form__label" for="assignment-deadline">Hạn nộp</label>
+        <input class="form__control" id="assignment-deadline" type="datetime-local" required>
+      </div>
+
+      <fieldset class="teacher-fieldset">
+        <legend>Tiêu chí đánh giá</legend>
+        <p class="form__hint">Thêm hoặc xóa dòng tùy ý. Điểm tối đa có thể dùng số thập phân; tổng rubric phải đúng bằng thang điểm chuẩn.</p>
+        <div id="criteria-rows" class="criteria-builder"></div>
+        <div class="criteria-builder__footer">
+          <button id="add-criterion" class="button button--outline button--small" type="button">+ Thêm tiêu chí</button>
+          <span>Tổng điểm tối đa: <strong id="criteria-total">0</strong></span>
+        </div>
+      </fieldset>
+
+      <div id="assignment-form-status" class="alert" role="status" aria-live="polite"></div>
+      <div class="teacher-dialog__actions">
+        <button class="button button--outline" type="button" data-close-dialog>Hủy</button>
+        <button class="button button--primary" type="submit">Lưu bài tập</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="assets/js/layout.js"></script>
+  <script type="module" src="assets/js/teacher/assignments-build.js"></script>
+</body>
+</html>

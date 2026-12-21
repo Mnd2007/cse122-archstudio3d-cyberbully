@@ -1,0 +1,553 @@
+{
+  "meta": {
+    "app": "ArchStudio",
+    "course": "CSE122 · Nguyên lý Thiết kế Kiến trúc",
+    "version": "2.0.0",
+    "schemaVersion": 4
+  },
+  "systemConfig": {
+    "canvasGridSizePx": 20,
+    "rubricTotalPoints": 100,
+    "allowGuestGallery": true,
+    "allowGuestXray": false,
+    "requireMaterialApproval": true
+  },
+  "auditLogs": [
+    {
+      "id": "seed-0001",
+      "actor": "Hệ thống",
+      "role": "admin",
+      "action": "Khởi tạo dữ liệu mẫu",
+      "entity": "database",
+      "target": "data/db.json",
+      "time": "2026-11-29T08:00:00.000Z",
+      "stamp": "29/11/2026 08:00",
+      "diff": null
+    }
+  ],
+  "users": [
+    {
+      "id": "usr-001",
+      "role": "visitor",
+      "name": "Lê Minh Anh",
+      "email": "visitor@archstudio.vn",
+      "password": "Arch@123",
+      "avatar": "assets/images/avatars/visitor.svg",
+      "status": "active"
+    },
+    {
+      "id": "usr-002",
+      "role": "student",
+      "name": "Trần Quốc Bảo",
+      "email": "student@archstudio.vn",
+      "password": "Arch@123",
+      "avatar": "assets/images/avatars/student.svg",
+      "status": "active"
+    },
+    {
+      "id": "usr-003",
+      "role": "teacher",
+      "name": "TS. Ngô Thanh Hải",
+      "email": "teacher@archstudio.vn",
+      "password": "Arch@123",
+      "avatar": "assets/images/avatars/teacher.svg",
+      "status": "active"
+    },
+    {
+      "id": "usr-004",
+      "role": "admin",
+      "name": "Phạm Thu Hà",
+      "email": "admin@archstudio.vn",
+      "password": "Arch@123",
+      "avatar": "assets/images/avatars/admin.svg",
+      "status": "active"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "les-001",
+      "title": "Chương 1 · Khái niệm và lịch sử kiến trúc",
+      "category": "Lịch sử và lý luận",
+      "summary": "Giới thiệu chương trình học, khái niệm kiến trúc, vai trò của kiến trúc sĩ và tiến trình vận động của kiến trúc qua các thời kỳ.",
+      "content": "Tài liệu mở đầu của môn học, gồm phần giới thiệu chương trình và lộ trình chín module. Nội dung chính chia làm hai phần: 1.1. Khái niệm về kiến trúc — kiến trúc là gì (như nghệ thuật, như ngành nghệ thuật, như ngành kỹ thuật, sự kết hợp giữa nghệ thuật và kỹ thuật) và kiến trúc sĩ là ai; 1.2. Tiến trình vận động của kiến trúc — nguồn gốc của kiến trúc, kiến trúc cổ đại, kiến trúc hiện đại và kiến trúc hậu hiện đại. Cuối tài liệu là danh mục tài liệu tham khảo.",
+      "documentUrl": "assets/docs/lectures/module-1.pdf",
+      "projectRefId": "prj-001",
+      "createdBy": "usr-003",
+      "status": "published"
+    },
+    {
+      "id": "les-002",
+      "title": "Chương 2 · Đặc điểm và nền tảng kiến trúc",
+      "category": "Lý luận kiến trúc",
+      "summary": "Các yếu tố tự nhiên, con người và công nghệ tác động lên kiến trúc; những nền tảng bền vững, thích dụng, thẩm mỹ, kinh tế và tinh thần địa điểm.",
+      "content": "Module trình bày bốn nội dung: 2.1. Các yếu tố tác động lên kiến trúc, chia thành yếu tố tự nhiên (khí hậu; địa lý, địa điểm, địa hình, địa mạo, địa chất; hệ sinh thái; vật liệu có sẵn), yếu tố con người (quan điểm xã hội, phong tục văn hóa, tôn giáo) và yếu tố công nghệ (tiến bộ văn minh và trí tuệ, tiến bộ khoa học – kỹ thuật, công nghệ và vật liệu xây dựng). 2.2. Các nền tảng của kiến trúc, gồm nền tảng nguyên gốc (bền vững, thích dụng, thẩm mỹ) và nền tảng bổ sung (kinh tế, tinh thần địa điểm). 2.3. Đặc điểm của kiến trúc. 2.4. Những ý nghĩa của công trình kiến trúc.",
+      "documentUrl": "assets/docs/lectures/module-2.pdf",
+      "projectRefId": "prj-003",
+      "createdBy": "usr-003",
+      "status": "published"
+    },
+    {
+      "id": "les-003",
+      "title": "Chương 3 · Thiết kế và hành nghề kiến trúc",
+      "category": "Hành nghề",
+      "summary": "Khái niệm thiết kế kiến trúc, các cơ sở của thiết kế, quá trình thiết kế và những vấn đề của hành nghề kiến trúc.",
+      "content": "Module gồm bốn phần: 3.1. Khái niệm về thiết kế kiến trúc — các định nghĩa và bản chất của thiết kế kiến trúc. 3.2. Các cơ sở của thiết kế kiến trúc — nhiệm vụ thiết kế (tên công trình, quy mô, phân cấp; thành phần nội dung và yêu cầu công năng; yêu cầu về đặc điểm kiến trúc và quy hoạch; yêu cầu kỹ thuật công trình), địa điểm xây dựng, kinh phí dự kiến và cơ sở pháp lý. 3.3. Quá trình thiết kế kiến trúc, đi từ phác thảo ý tưởng, thiết kế cơ sở, thiết kế kỹ thuật tới thiết kế thi công. 3.4. Hành nghề kiến trúc.",
+      "documentUrl": "assets/docs/lectures/module-3.pdf",
+      "projectRefId": "prj-005",
+      "createdBy": "usr-003",
+      "status": "published"
+    },
+    {
+      "id": "les-004",
+      "title": "Chương 4 · Phân loại và phân cấp công trình kiến trúc",
+      "category": "Phân loại công trình",
+      "summary": "Khái niệm nhà và công trình, phân loại công trình kiến trúc theo chức năng và theo các tiêu chí khác, phân cấp công trình tại Việt Nam.",
+      "content": "Module gồm bốn phần: 4.1. Các khái niệm — nhà, công trình, công trình dân dụng, công trình kiến trúc; loại và phân loại, cấp và phân cấp. 4.2. Phân loại công trình kiến trúc theo chức năng — nhà dân dụng (nhà ở và nhà công cộng), nhà công nghiệp, công trình giao thông, công trình thủy lợi, công trình hạ tầng kỹ thuật, kiến trúc đô thị và các cấp quy hoạch. 4.3. Phân loại công trình kiến trúc theo các tiêu chí khác. 4.4. Phân cấp công trình.",
+      "documentUrl": "assets/docs/lectures/module-4.pdf",
+      "projectRefId": "prj-002",
+      "createdBy": "usr-003",
+      "status": "published"
+    },
+    {
+      "id": "les-005",
+      "title": "Chương 5 · Hồ sơ và quy cách bản vẽ kiến trúc",
+      "category": "Bản vẽ kỹ thuật",
+      "summary": "Hồ sơ thiết kế qua các bước sơ bộ, cơ sở, kỹ thuật và bản vẽ thi công, cùng quy cách trình bày bản vẽ kiến trúc.",
+      "content": "Module gồm hai phần: 5.1. Hồ sơ thiết kế kiến trúc — quy định chung về hồ sơ thiết kế, vai trò của hồ sơ đối với chủ đầu tư và đội thi công, các loại hồ sơ theo bước thiết kế (sơ bộ, cơ sở, kỹ thuật, bản vẽ thi công) và hồ sơ điều chỉnh. 5.2. Bản vẽ thiết kế kiến trúc — quy cách trình bày, tỷ lệ, khung tên, hệ trục, chuỗi kích thước, cao độ và ký hiệu trên bản vẽ.",
+      "documentUrl": "assets/docs/lectures/module-5.pdf",
+      "projectRefId": "prj-004",
+      "createdBy": "usr-003",
+      "status": "published"
+    },
+    {
+      "id": "les-006",
+      "title": "Chương 6 · Công năng và không gian trong công trình kiến trúc",
+      "category": "Tổ chức không gian",
+      "summary": "Luồng tuyến công năng, phân loại nội dung không gian và cách tổ chức, tổ hợp không gian trong mặt bằng.",
+      "content": "Module gồm ba phần: 6.1. Luồng tuyến công năng — khái niệm lưu tuyến, đơn tuyến và đa tuyến; luồng giao thông trong và ngoài công trình vừa kết nối các không gian vừa quyết định cách trải nghiệm công trình. 6.2. Phân loại nội dung không gian — không gian chính, không gian phụ, không gian giao thông và không gian kỹ thuật (tầng kỹ thuật, phòng kỹ thuật), kèm ví dụ cụ thể trong nhà ở. 6.3. Tổ chức và tổ hợp không gian — tổ hợp mặt bằng và tổ chức, kết nối các hạng mục công trình trong tổng mặt bằng.",
+      "documentUrl": "assets/docs/lectures/module-6.pdf",
+      "projectRefId": "prj-001",
+      "createdBy": "usr-003",
+      "status": "published"
+    },
+    {
+      "id": "les-007",
+      "title": "Chương 7 · Thành phần và cấu trúc của công trình kiến trúc",
+      "category": "Kết cấu và cấu tạo",
+      "summary": "Các bộ phận và cấu kiện cơ bản của ngôi nhà, các hệ kết cấu từ tường chịu lực tới kết cấu không gian, và những cấu trúc khác.",
+      "content": "Module gồm ba phần: 7.1. Các bộ phận và cấu kiện cơ bản của ngôi nhà — nền móng, móng và phần ngầm, tường và các bộ phận của tường, cột, dầm, sàn và nền, mái, thang, cửa đi và cửa sổ; phân biệt cấu kiện truyền lực thẳng đứng, cấu kiện truyền lực nằm ngang và các thành phần phụ trợ (ban công, lô gia, ô văng, máng nước, sênô). 7.2. Các hệ kết cấu cơ bản — hệ tường chịu lực, hệ kết cấu khung, hệ kết cấu vách, hệ kết cấu lõi khung và lõi vách, hệ kết cấu hộp và hệ kết cấu không gian. 7.3. Các cấu trúc khác.",
+      "documentUrl": "assets/docs/lectures/module-7.pdf",
+      "projectRefId": "prj-006",
+      "createdBy": "usr-003",
+      "status": "published"
+    }
+  ],
+  "projects": [
+    {
+      "id": "prj-001",
+      "name": "Nhà Hoa Đỏ",
+      "style": "Đông Dương",
+      "area": 185,
+      "location": "Hội An, Quảng Nam",
+      "photos": [
+        "assets/images/projects/dong-duong.svg",
+        "assets/images/projects/dong-duong-detail.svg"
+      ],
+      "materialsUsed": ["mat-001", "mat-005", "mat-007"],
+      "note": "Nhà ở hai tầng với hiên gỗ rộng, giếng trời và khoảng sân mở giúp đón gió đông nam. Cấu trúc bê tông giữ khung ổn định, còn gỗ và đá tạo cảm giác gần gũi với phố cổ.",
+      "status": "published"
+    },
+    {
+      "id": "prj-002",
+      "name": "Nhà văn hóa Tân Lập",
+      "style": "Hiện đại",
+      "area": 720,
+      "location": "Tân Lập, Đồng Nai",
+      "photos": [
+        "assets/images/projects/modern.svg",
+        "assets/images/projects/modern-detail.svg"
+      ],
+      "materialsUsed": ["mat-002", "mat-003", "mat-004"],
+      "note": "Khối hội trường, thư viện và sân hoạt động được nối bằng hiên che. Mái kín lỗ thoát nắng giảm nhiệt mà vẫn cho phép nhìn ra vườn cây.",
+      "status": "published"
+    },
+    {
+      "id": "prj-003",
+      "name": "Mộc House Mộc Châu",
+      "style": "Sinh thái",
+      "area": 240,
+      "location": "Mộc Châu, Sơn La",
+      "photos": [
+        "assets/images/projects/ecological.svg",
+        "assets/images/projects/ecological-detail.svg"
+      ],
+      "materialsUsed": ["mat-001", "mat-008", "mat-006"],
+      "note": "Chỗ ở du lịch sinh thái được nâng nhẹ trên địa hình dốc, hạn chế đào đắp. Các phòng mở ra ban công gỗ và tận dụng khung cảnh đồi thông.",
+      "status": "published"
+    },
+    {
+      "id": "prj-004",
+      "name": "Studio Tĩnh Lặng",
+      "style": "Tối giản",
+      "area": 96,
+      "location": "Đà Lạt, Lâm Đồng",
+      "photos": [
+        "assets/images/projects/minimal.svg",
+        "assets/images/projects/minimal-detail.svg"
+      ],
+      "materialsUsed": ["mat-005", "mat-006", "mat-003"],
+      "note": "Một khối chữ L gọn ghép không gian làm việc với phòng trưng bày. Kính lớn hướng vườn được che bởi lam gỗ để điều chỉnh ánh sáng theo mùa.",
+      "status": "published"
+    },
+    {
+      "id": "prj-005",
+      "name": "Trụ sở khởi nghiệp An Cựu",
+      "style": "Hiện đại",
+      "area": 1180,
+      "location": "Huế, Thừa Thiên Huế",
+      "photos": [
+        "assets/images/projects/modern.svg",
+        "assets/images/projects/minimal-detail.svg"
+      ],
+      "materialsUsed": ["mat-002", "mat-004", "mat-005"],
+      "note": "Văn phòng nhỏ và không gian làm việc chung được bố trí quanh sân trong có cây xanh. Nhịp khung bê tông thuận tiện cho thay đổi vách ngăn sau này.",
+      "status": "published"
+    },
+    {
+      "id": "prj-006",
+      "name": "Nhà mái dốc Cần Thơ",
+      "style": "Sinh thái",
+      "area": 155,
+      "location": "Cần Thơ",
+      "photos": [
+        "assets/images/projects/ecological.svg",
+        "assets/images/projects/dong-duong-detail.svg"
+      ],
+      "materialsUsed": ["mat-001", "mat-005", "mat-008"],
+      "note": "Mái dốc hướng nước mưa về hệ thống lọc đơn giản. Sàn lệch tầng tạo vùng sinh hoạt và thông gió chéo cho nhà ba thế hệ.",
+      "status": "published"
+    }
+  ],
+  "concepts": [
+    {
+      "id": "con-001",
+      "userId": "usr-002",
+      "title": "Ý tưởng nhà vườn nhiều thế hệ",
+      "style": "Sinh thái",
+      "idea": "Tách riêng ba vùng sinh hoạt quanh giếng trời, dùng hiên ngoài làm không gian trung gian giữa phòng và vườn.",
+      "blocks": [
+        { "type": "living-room", "x": 8, "y": 55, "w": 40, "h": 30, "label": "Khách chung", "color": "#d9b48f" },
+        { "type": "kitchen", "x": 8, "y": 25, "w": 28, "h": 25, "label": "Bếp", "color": "#c8d3ce" },
+        { "type": "bedroom", "x": 43, "y": 12, "w": 22, "h": 27, "label": "Phòng ông bà", "color": "#d9c7a7" },
+        { "type": "bedroom", "x": 69, "y": 12, "w": 22, "h": 27, "label": "Phòng con", "color": "#d9c7a7" },
+        { "type": "garden", "x": 51, "y": 46, "w": 28, "h": 31, "label": "Giếng trời", "color": "#879d82" },
+        { "type": "terrace", "x": 8, "y": 87, "w": 58, "h": 9, "label": "Hiên & sân", "color": "#b8b4ad" }
+      ],
+      "status": "submitted"
+    },
+    {
+      "id": "con-002",
+      "userId": "usr-002",
+      "title": "Nhà văn hóa làng nghề",
+      "style": "Hiện đại",
+      "idea": "Tạo một dải hiên thấp kết nối sân trưng bày, xưởng và hội trường, lấy ý tưởng từ mái nhà liên kế.",
+      "blocks": [
+        { "type": "exhibition", "x": 10, "y": 18, "w": 35, "h": 42, "label": "Trưng bày", "color": "#d9b48f" },
+        { "type": "workshop", "x": 52, "y": 18, "w": 38, "h": 42, "label": "Xưởng", "color": "#b7c4ca" },
+        { "type": "hall", "x": 25, "y": 65, "w": 50, "h": 18, "label": "Hội trường", "color": "#c8d3ce" },
+        { "type": "courtyard", "x": 42, "y": 34, "w": 10, "h": 20, "label": "Sân nhỏ", "color": "#879d82" }
+      ],
+      "status": "submitted"
+    },
+    {
+      "id": "con-003",
+      "userId": "usr-002",
+      "title": "Studio kính và gỗ",
+      "style": "Tối giản",
+      "idea": "Khối chữ L có một mảng tường gỗ xuyên tầng; hệ lam kính mở linh hoạt giữa không gian làm việc và khu trưng bày.",
+      "blocks": [
+        { "type": "studio", "x": 10, "y": 15, "w": 52, "h": 34, "label": "Làm việc", "color": "#b7c4ca" },
+        { "type": "gallery", "x": 67, "y": 15, "w": 23, "h": 68, "label": "Trưng bày", "color": "#d9c7a7" },
+        { "type": "courtyard", "x": 10, "y": 55, "w": 50, "h": 28, "label": "Vườn trong", "color": "#879d82" },
+        { "type": "service", "x": 10, "y": 87, "w": 50, "h": 9, "label": "Dịch vụ", "color": "#b8b4ad" }
+      ],
+      "status": "submitted"
+    },
+    {
+      "id": "con-004",
+      "userId": "usr-002",
+      "title": "Khách sạn đồi thông",
+      "style": "Sinh thái",
+      "idea": "Các cabin gỗ rải rác theo địa hình, nối bằng lối đi nhẹ và giữ lại tán cây lớn giữa các khối.",
+      "blocks": [
+        { "type": "reception", "x": 8, "y": 10, "w": 30, "h": 20, "label": "Sảnh", "color": "#d9b48f" },
+        { "type": "cabin", "x": 46, "y": 10, "w": 20, "h": 20, "label": "Cabin 1", "color": "#d9c7a7" },
+        { "type": "cabin", "x": 72, "y": 10, "w": 20, "h": 20, "label": "Cabin 2", "color": "#d9c7a7" },
+        { "type": "garden", "x": 8, "y": 40, "w": 84, "h": 45, "label": "Rừng & lối đi", "color": "#879d82" }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "con-005",
+      "userId": "usr-002",
+      "title": "Nhà ống Đà Nẵng",
+      "style": "Tối giản",
+      "idea": "Giải phóng mặt tiền bằng bậc thang và giếng trời dọc; các khoang chức năng gọn được xếp quanh cầu thang trung tâm.",
+      "blocks": [
+        { "type": "stair", "x": 43, "y": 8, "w": 16, "h": 84, "label": "Cầu thang", "color": "#b8b4ad" },
+        { "type": "living-room", "x": 8, "y": 66, "w": 29, "h": 26, "label": "Khách", "color": "#d9b48f" },
+        { "type": "bedroom", "x": 65, "y": 66, "w": 27, "h": 26, "label": "Ngủ", "color": "#d9c7a7" },
+        { "type": "kitchen", "x": 8, "y": 10, "w": 29, "h": 18, "label": "Bếp", "color": "#c8d3ce" },
+        { "type": "bathroom", "x": 65, "y": 10, "w": 27, "h": 18, "label": "Vệ sinh", "color": "#b7c4ca" }
+      ],
+      "status": "submitted"
+    },
+    {
+      "id": "con-006",
+      "userId": "usr-002",
+      "title": "Thư viện khu phố mưa",
+      "style": "Đông Dương",
+      "idea": "Hiên dày và mái xếp lớp tạo không gian đọc ngoài trời có mái che, phù hợp với mùa mưa kéo dài.",
+      "blocks": [
+        { "type": "reading", "x": 8, "y": 18, "w": 50, "h": 48, "label": "Đọc sách", "color": "#d9c7a7" },
+        { "type": "terrace", "x": 64, "y": 18, "w": 28, "h": 72, "label": "Hiên mưa", "color": "#b8b4ad" },
+        { "type": "garden", "x": 8, "y": 72, "w": 50, "h": 18, "label": "Vườn nhỏ", "color": "#879d82" }
+      ],
+      "status": "draft"
+    }
+  ],
+  "materials": [
+    {
+      "id": "mat-001",
+      "name": "Gỗ thông nguyên khối xử lý cao áp",
+      "type": "Gỗ",
+      "use": "Kết cấu khung, lam chắn nắng, sàn ban công và nội thất",
+      "price": 12500000,
+      "unit": "m³",
+      "climateSuitability": "Phù hợp vùng nóng ẩm khi được xử lý và có chi tiết thoát nước tốt",
+      "note": "Cần bảo dưỡng định kỳ; ưu tiên nguồn gỗ có chứng nhận quản lý rừng.",
+      "status": "approved"
+    },
+    {
+      "id": "mat-002",
+      "name": "Bê tông tươi C30",
+      "type": "Bê tông",
+      "use": "Cột, dầm, sàn và móng nhà ở",
+      "price": 1650000,
+      "unit": "m³",
+      "climateSuitability": "Ổn định ở hầu hết vùng khí hậu; cần kiểm soát nứt và độ bền trong môi trường xâm thực",
+      "note": "Thi công theo thiết kế kết cấu, kiểm tra độ sụt trước khi đổ.",
+      "status": "approved"
+    },
+    {
+      "id": "mat-003",
+      "name": "Kính cường lực low-E 10 mm",
+      "type": "Kính",
+      "use": "Vách kính, cửa sổ và vách ngăn không gian",
+      "price": 1850000,
+      "unit": "m²",
+      "climateSuitability": "Giảm bức xạ nhiệt và bảo vệ nội thất khỏi tia UV; cần ghép mái che nắng",
+      "note": "Không sử dụng trực tiếp làm kết cấu chịu lực trừ khi thiết kế kết cấu kính riêng.",
+      "status": "approved"
+    },
+    {
+      "id": "mat-004",
+      "name": "Thép hộp mạ kẽm 100x100x4 mm",
+      "type": "Thép",
+      "use": "Khung mái, hiên kim loại và kết cấu nhẹ",
+      "price": 780000,
+      "unit": "cây",
+      "climateSuitability": "Phù hợp khu vực ven biển nếu lớp mạ đủ và có xử lý bề mặt",
+      "note": "Kiểm tra mối hàn, lớp chống gỉ và khả năng thoát nước tại các ống thép.",
+      "status": "approved"
+    },
+    {
+      "id": "mat-005",
+      "name": "Đá xanh Thanh Hóa",
+      "type": "Đá",
+      "use": "Ốp sân, bậc tam cấp và chi tiết mặt tiền",
+      "price": 950000,
+      "unit": "m²",
+      "climateSuitability": "Bền với nắng mưa; bề mặt trơn cần xử lý chống trượt tại khu vực ướt",
+      "note": "Nên dùng chỗ tiếp giáp sàn gỗ, chú ý độ nhám và khả năng thấm nước.",
+      "status": "approved"
+    },
+    {
+      "id": "mat-006",
+      "name": "Kính nhôm kính hộp cách nhiệt",
+      "type": "Kính",
+      "use": "Hệ vách kính ngoài và cửa sổ nhà văn phòng",
+      "price": 2450000,
+      "unit": "m²",
+      "climateSuitability": "Giảm truyền nhiệt, phù hợp công trình có điều hòa; cần gioăng và thoát nước tốt",
+      "note": "Bảng giá tham khảo chưa gồm phụ kiện, cước vận chuyển và lắp đặt.",
+      "status": "approved"
+    },
+    {
+      "id": "mat-007",
+      "name": "Đá chẻ xây tường tự nhiên",
+      "type": "Đá",
+      "use": "Tường trang trí, chân tường và sân trong",
+      "price": 620000,
+      "unit": "m²",
+      "climateSuitability": "Phù hợp khu vực che mưa và nắng; cần khe thoát nước tại chân tường",
+      "note": "Ưu tiên đá khai thác trong khu vực để giảm chi phí vận chuyển và giá trị carbon.",
+      "status": "approved"
+    },
+    {
+      "id": "mat-008",
+      "name": "Tấm panel gỗ công nghiệp phủ resin",
+      "type": "Gỗ",
+      "use": "Vách hoàn thiện, tủ âm tường và bề mặt nội thất",
+      "price": 680000,
+      "unit": "tấm",
+      "climateSuitability": "Không phù hợp khu vực thường xâm ngập; cần cách ly ẩm và chống nấm",
+      "note": "Dữ liệu đang chờ giảng viên duyệt thành phần keo và chứng nhận phát thải.",
+      "status": "pending"
+    }
+  ],
+  "assignments": [
+    {
+      "id": "asg-001",
+      "title": "Thiết kế nhà vườn cho gia đình ba thế hệ",
+      "description": "Đề xuất mặt bằng tầng 1 trên lô đất 8x12 m tại khu đô thị phía nam Hà Nội. Phải có giếng trời, hiên và ba phòng ngủ. Nộp bản vẽ khối cùng mô tả chiến lược thông gió.",
+      "deadline": "2026-12-05T23:59:00+07:00",
+      "criteria": [
+        { "name": "Công năng và lưu thông", "maxScore": 30 },
+        { "name": "Phản ứng với khí hậu", "maxScore": 25 },
+        { "name": "Ngôn ngữ kiến trúc", "maxScore": 25 },
+        { "name": "Kỹ năng trình bày", "maxScore": 20 }
+      ],
+      "createdBy": "usr-003"
+    },
+    {
+      "id": "asg-002",
+      "title": "Thiết kế nhà văn hóa làng nghề",
+      "description": "Lựa chọn một làng nghề miền Trung và đề xuất công trình văn hóa quy mô 500-700 m². Làm rõ mối quan hệ giữa không gian trưng bày, không gian sản xuất và khu hội họa.",
+      "deadline": "2026-12-12T23:59:00+07:00",
+      "criteria": [
+        { "name": "Hiểu ngữ cảnh", "maxScore": 30 },
+        { "name": "Tổ chức không gian", "maxScore": 30 },
+        { "name": "Vật liệu phù hợp", "maxScore": 20 },
+        { "name": "Trình bày bản vẽ", "maxScore": 20 }
+      ],
+      "createdBy": "usr-003"
+    },
+    {
+      "id": "asg-003",
+      "title": "Nghiên cứu vật liệu bền vững",
+      "description": "Chọn ít nhất ba vật liệu từ thư viện ArchStudio và lập bảng so sánh chi phí, độ bền, khí hậu phù hợp. Đề xuất một chi tiết kiến trúc sử dụng các vật liệu đã chọn.",
+      "deadline": "2026-11-28T23:59:00+07:00",
+      "criteria": [
+        { "name": "Độ chính xác dữ liệu", "maxScore": 30 },
+        { "name": "So sánh và lý luận", "maxScore": 35 },
+        { "name": "Chi tiết đề xuất", "maxScore": 25 },
+        { "name": "Nguồn tham khảo", "maxScore": 10 }
+      ],
+      "createdBy": "usr-003"
+    },
+    {
+      "id": "asg-004",
+      "title": "Phân tích ánh sáng nhà ở phố cổ",
+      "description": "Phân tích một công trình có thật tại Hội An hoặc Huế. Vẽ sơ đồ hướng gió, nắng và đoạt chiều sâu ánh sáng; nêu ít nhất hai cải tiến không làm thay đổi diện mạo di sản.",
+      "deadline": "2026-12-19T23:59:00+07:00",
+      "criteria": [
+        { "name": "Quan sát thực tế", "maxScore": 30 },
+        { "name": "Phân tích ánh sáng", "maxScore": 30 },
+        { "name": "Tính khả thi", "maxScore": 25 },
+        { "name": "Hình ảnh minh họa", "maxScore": 15 }
+      ],
+      "createdBy": "usr-003"
+    },
+    {
+      "id": "asg-005",
+      "title": "Khối kiến trúc studio cá nhân",
+      "description": "Thiết kế studio làm việc và trưng bày trên địa hình dốc tại Đà Lạt, diện tích sàn không quá 120 m². Hạn chế san phẳng đất, ưu tiên kết cấu nhẹ và vật liệu địa phương.",
+      "deadline": "2027-01-08T23:59:00+07:00",
+      "criteria": [
+        { "name": "Hòa nhập địa hình", "maxScore": 30 },
+        { "name": "Không gian và công năng", "maxScore": 30 },
+        { "name": "Kết cấu vật liệu", "maxScore": 25 },
+        { "name": "Biểu diễn ý tưởng", "maxScore": 15 }
+      ],
+      "createdBy": "usr-003"
+    }
+  ],
+  "submissions": [
+    {
+      "id": "sub-001",
+      "userId": "usr-002",
+      "assignmentId": "asg-001",
+      "conceptRef": "con-001",
+      "fileUrl": "assets/images/projects/ecological.svg",
+      "note": "Em bố trí ba phòng ngủ quanh giếng trời và dành phần hiên phía nam làm bộ đệm nhiệt.",
+      "criteriaScores": [
+        { "criterion": "Công năng và lưu thông", "score": 27, "comment": "Lưu thông rõ, phòng ông bà cần thêm đường thoát hiểm phụ." },
+        { "criterion": "Phản ứng với khí hậu", "score": 22, "comment": "Thông gió chéo tốt; bổ sung chiều cao mở cửa." },
+        { "criterion": "Ngôn ngữ kiến trúc", "score": 21, "comment": "Khối và mái có nhịp điệu, chi tiết hiên cần đơn giản hơn." },
+        { "criterion": "Kỹ năng trình bày", "score": 17, "comment": "Bản vẽ dễ đọc, cần bổ sung mặt cắt giếng trời." }
+      ],
+      "totalScore": 87,
+      "feedback": "Phương án có cấu trúc không gian chặt chẽ. Rà soát lối thoát hiểm và chi tiết thoát nước mái trước bản vẽ tiếp theo.",
+      "status": "graded"
+    },
+    {
+      "id": "sub-002",
+      "userId": "usr-002",
+      "assignmentId": "asg-002",
+      "conceptRef": "con-002",
+      "fileUrl": "assets/images/projects/modern.svg",
+      "note": "Ý tưởng lấy từ dãy mái nhà của làng nghề gốm, kết hợp sân trưng bày giữa.",
+      "criteriaScores": [
+        { "criterion": "Hiểu ngữ cảnh", "score": 26, "comment": "Có phân tích đường đi, cần làm rõ hơn nhịp sống buổi chợ." },
+        { "criterion": "Tổ chức không gian", "score": 25, "comment": "Dải hiên hoạt động tốt; phân cách xưởng và triển lãm cần rõ hơn." },
+        { "criterion": "Vật liệu phù hợp", "score": 17, "comment": "Bê tông và thép phù hợp, nên thử nghiệm thêm vật liệu địa phương." },
+        { "criterion": "Trình bày bản vẽ", "score": 16, "comment": "Thiếu bảng kích thước và chú thích chức năng." }
+      ],
+      "totalScore": 84,
+      "feedback": "Ý tưởng dải hiên có tiềm năng. Cần bổ sung mối quan hệ giữa hoạt động sản xuất và công chúng.",
+      "status": "graded"
+    },
+    {
+      "id": "sub-003",
+      "userId": "usr-002",
+      "assignmentId": "asg-003",
+      "conceptRef": "con-003",
+      "fileUrl": "assets/images/projects/minimal-detail.svg",
+      "note": "Bảng so sánh gỗ thông, kính low-E và thép mạ kẽm kèm chi tiết cửa sổ lam gỗ.",
+      "criteriaScores": [],
+      "totalScore": 0,
+      "feedback": "Chưa chấm điểm.",
+      "status": "pending"
+    },
+    {
+      "id": "sub-004",
+      "userId": "usr-002",
+      "assignmentId": "asg-004",
+      "conceptRef": "con-006",
+      "fileUrl": "assets/images/projects/dong-duong-detail.svg",
+      "note": "Bản phân tích nhà vườn Hội An, tập trung vào hiên sâu và chiếu sáng gián tiếp.",
+      "criteriaScores": [
+        { "criterion": "Quan sát thực tế", "score": 28, "comment": "Hình ảnh tốt, bổ sung số đo chiều cao cửa." },
+        { "criterion": "Phân tích ánh sáng", "score": 27, "comment": "Phân tích đúng hướng nắng chính." },
+        { "criterion": "Tính khả thi", "score": 22, "comment": "Giải pháp rèm trong có thể triển khai, cần chi phí bảo trì." },
+        { "criterion": "Hình ảnh minh họa", "score": 12, "comment": "Sơ đồ có chú thích đầy đủ." }
+      ],
+      "totalScore": 89,
+      "feedback": "Bài phân tích có quan sát tốt và giải pháp tôn trọng giá trị di sản.",
+      "status": "graded"
+    },
+    {
+      "id": "sub-005",
+      "userId": "usr-002",
+      "assignmentId": "asg-005",
+      "conceptRef": "con-003",
+      "fileUrl": "assets/images/projects/minimal.svg",
+      "note": "Bản nháp mặt bằng studio với khu trưng bày phía đông và sân cây phía sau.",
+      "criteriaScores": [],
+      "totalScore": 0,
+      "feedback": "Chưa chấm điểm.",
+      "status": "pending"
+    }
+  ]
+}

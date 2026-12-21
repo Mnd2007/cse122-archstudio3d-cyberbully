@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="Ảnh đại diện giảng viên">
+  <rect width="160" height="160" rx="80" fill="#343936"/>
+  <circle cx="80" cy="60" r="28" fill="#f3efe6"/>
+  <path d="M32 145C34 106 52 92 80 92S126 106 128 145Z" fill="#f3efe6"/>
+</svg>

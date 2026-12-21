@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#252b29">
+  <title>Gallery công trình Sinh viên · ArchStudio</title>
+  <link rel="icon" href="assets/images/avatars/student.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/global.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/student.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="assets/css/states.css">
+  <link rel="stylesheet" href="assets/css/graphics.css">
+</head>
+<body data-sidebar="student" data-sidebar-title="Không gian học tập">
+  <a class="skip-link" href="#main-content">Bỏ qua điều hướng</a>
+  <div class="page-shell">
+    <div data-layout="header"></div>
+
+    <div class="app-layout">
+      <div data-layout="sidebar"></div>
+
+      <main id="main-content" class="container page-main">
+        <div class="page-header">
+          <div class="page-header__content">
+            <span class="eyebrow">Quan sát và ghi chú</span>
+            <h1>Gallery công trình Sinh viên</h1>
+            <p>Mở Lightbox để xem nhiều góc nhìn, đối chiếu thông số kỹ thuật và lưu ghi chú cá nhân cho từng phương án.</p>
+          </div>
+          <span class="badge badge--accent">Công trình công khai</span>
+        </div>
+
+        <div class="filter-panel student-filter-panel">
+          <div class="form__field">
+            <label class="form__label" for="student-project-search">Tìm công trình</label>
+            <input class="form__control" id="student-project-search" type="search" placeholder="Tên, địa điểm hoặc phong cách…" disabled>
+          </div>
+          <div class="form__field">
+            <label class="form__label" for="student-project-style">Phong cách</label>
+            <select class="form__control" id="student-project-style" disabled>
+              <option value="">Tất cả phong cách</option>
+            </select>
+          </div>
+          <div class="form__field">
+            <label class="form__label" for="student-project-area">Diện tích</label>
+            <select class="form__control" id="student-project-area" disabled>
+              <option value="">Tất cả diện tích</option>
+              <option value="small">Dưới 150 m²</option>
+              <option value="medium">150–500 m²</option>
+              <option value="large">Trên 500 m²</option>
+            </select>
+          </div>
+        </div>
+        <p id="student-project-results" class="results-meta" aria-live="polite">Đang tải công trình…</p>
+        <div id="student-project-grid" class="student-project-grid" aria-live="polite"></div>
+      </main>
+    </div>
+
+    <div data-layout="footer"></div>
+  </div>
+
+  <dialog id="project-lightbox" class="project-lightbox" aria-labelledby="lightbox-title">
+    <div class="project-lightbox__inner">
+      <div class="project-lightbox__top">
+        <div>
+          <span class="eyebrow">Lightbox công trình</span>
+          <h2 id="lightbox-title">Công trình</h2>
+        </div>
+        <button class="icon-button lightbox-close" type="button" data-lightbox-close aria-label="Đóng Lightbox">×</button>
+      </div>
+
+      <div class="project-lightbox__layout">
+        <div class="lightbox-visual">
+          <div class="lightbox-image-wrap">
+            <img id="lightbox-image" alt="">
+            <button class="lightbox-arrow lightbox-arrow--prev" type="button" data-photo="previous" aria-label="Ảnh trước">←</button>
+            <button class="lightbox-arrow lightbox-arrow--next" type="button" data-photo="next" aria-label="Ảnh sau">→</button>
+            <span id="lightbox-counter" class="lightbox-counter" aria-live="polite"></span>
+          </div>
+          <div id="lightbox-thumbnails" class="lightbox-thumbnails" aria-label="Các góc nhìn"></div>
+        </div>
+
+        <div class="lightbox-info">
+          <p id="lightbox-location" class="lightbox-location"></p>
+          <dl class="technical-specs">
+            <div><dt>Diện tích</dt><dd id="lightbox-area"></dd></div>
+            <div><dt>Phong cách</dt><dd id="lightbox-style"></dd></div>
+            <div><dt>Số góc nhìn</dt><dd id="lightbox-photo-count"></dd></div>
+          </dl>
+          <h3>Vật liệu sử dụng</h3>
+          <div id="lightbox-materials" class="lightbox-materials"></div>
+          <p id="lightbox-note-description" class="lightbox-description"></p>
+
+          <div class="personal-note">
+            <label class="form__label" for="project-note">Ghi chú cá nhân</label>
+            <textarea class="form__control" id="project-note" rows="6" maxlength="2000" placeholder="Ghi lại ý tưởng, chi tiết bạn muốn học hỏi hoặc câu hỏi cần trao đổi…"></textarea>
+            <div class="personal-note__footer">
+              <span id="note-status" role="status" aria-live="polite"></span>
+              <button id="save-project-note" class="button button--primary button--small" type="button">Lưu ghi chú</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <section class="lightbox-drawing" aria-labelledby="lightbox-drawing-title">
+        <div class="lightbox-drawing__head">
+          <h3 id="lightbox-drawing-title">Hồ sơ vẽ công trình</h3>
+          <p>Phối cảnh 3D · Mặt cắt · Mặt bằng CAD · Bảng thông số. Kéo để xoay, lăn để zoom.</p>
+        </div>
+        <div id="lightbox-viewer" class="project-viewer-host"></div>
+      </section>
+    </div>
+  </dialog>
+
+  <script type="module" src="assets/js/layout.js"></script>
+  <script type="module" src="assets/js/student/gallery.js"></script>
+</body>
+</html>

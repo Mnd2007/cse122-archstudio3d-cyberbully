@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="title">
+  <title id="title">Chi tiết lam gỗ và kính studio tối giản</title>
+  <rect width="1200" height="800" fill="#ede9df"/>
+  <rect x="0" y="0" width="1200" height="480" fill="#d1d9d5"/>
+  <path d="M0 650L1200 610V800H0Z" fill="#bfc0b9"/>
+  <rect x="80" y="95" width="1040" height="585" fill="#f7f3ea"/>
+  <rect x="145" y="155" width="910" height="525" fill="#9daaa5"/>
+  <path d="M225 155V680M380 155V680M535 155V680M690 155V680M845 155V680M1000 155V680" stroke="#ad8060" stroke-width="26"/>
+  <path d="M60 100L1150 55V125L60 170Z" fill="#343936"/>
+  <path d="M100 680H1100L1160 800H40Z" fill="#d5d0c6"/>
+  <rect x="970" y="260" width="85" height="420" fill="#b56d52"/>
+  <path d="M1060 650L1140 610V800H1040Z" fill="#82917c"/>
+</svg>

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#252b29">
+  <title>Hồ sơ cá nhân · ArchStudio</title>
+  <link rel="icon" href="assets/images/avatars/student.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/global.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="assets/css/states.css">
+</head>
+<body data-sidebar="visitor" data-sidebar-title="Hồ sơ cá nhân">
+  <a class="skip-link" href="#main-content">Bỏ qua điều hướng</a>
+  <div class="page-shell">
+    <div data-layout="header"></div>
+
+    <div class="app-layout">
+      <div data-layout="sidebar"></div>
+
+      <main id="main-content" class="container page-main">
+        <div class="page-header">
+          <div class="page-header__content">
+            <span class="eyebrow">Tài khoản ArchStudio</span>
+            <h1>Hồ sơ cá nhân</h1>
+            <p>Cập nhật tên hiển thị và ảnh đại diện của bạn. Thông tin được lưu trong dữ liệu mô phỏng của môn CSE122.</p>
+          </div>
+          <span class="badge badge--accent">Phiên đăng nhập hiện tại</span>
+        </div>
+
+        <div id="profile-content" aria-live="polite"></div>
+      </main>
+    </div>
+
+    <div data-layout="footer"></div>
+  </div>
+
+  <script type="module" src="assets/js/layout.js"></script>
+  <script type="module">
+    import { getById, update } from './assets/js/api.js';
+    import { logout, requireAuth, updateSessionUser } from './assets/js/auth.js';
+    import { bindLiveValidation, profileRules, validateForm } from './assets/js/forms.js';
+    import { clearRegion, hideFormAlert, renderEmpty, renderError, renderSkeleton, setButtonLoading, showFormAlert } from './assets/js/ui.js';
+    import { escapeHtml } from './assets/js/utils.js';
+
+    const content = document.querySelector('#profile-content');
+    const roleLabels = {
+      visitor: 'Khách tham quan',
+      student: 'Sinh viên',
+      teacher: 'Giảng viên',
+      admin: 'Quản trị viên'
+    };
+    const avatarOptions = [
+      { value: 'assets/images/avatars/visitor.svg', label: 'Khách tham quan' },
+      { value: 'assets/images/avatars/student.svg', label: 'Sinh viên' },
+      { value: 'assets/images/avatars/teacher.svg', label: 'Giảng viên' },
+      { value: 'assets/images/avatars/admin.svg', label: 'Quản trị viên' }
+    ];
+
+    function avatarPath(user) {
+      return user.avatar?.startsWith('/') ? user.avatar.slice(1) : user.avatar || 'assets/images/avatars/visitor.svg';
+    }
+
+    function renderProfile(user) {
+      content.innerHTML = `
+        <div class="profile-grid">
+          <aside class="profile-summary" aria-label="Tóm tắt tài khoản">
+            <img class="profile-avatar" src="${escapeHtml(avatarPath(user))}" alt="Ảnh đại diện của ${escapeHtml(user.name)}">
+            <h2>${escapeHtml(user.name)}</h2>
+            <p>${escapeHtml(user.email)}</p>
+            <span class="badge badge--role">${escapeHtml(roleLabels[user.role] || user.role)}</span>
+            <ul class="profile-details">
+              <li><span>Mã tài khoản</span><strong>${escapeHtml(user.id)}</strong></li>
+              <li><span>Vai trò</span><strong>${escapeHtml(roleLabels[user.role] || user.role)}</strong></li>
+              <li><span>Trạng thái</span><strong>${user.status === 'active' ? 'Đang hoạt động' : escapeHtml(user.status || 'Không xác định')}</strong></li>
+            </ul>
+          </aside>
+
+          <section class="profile-card" aria-labelledby="profile-form-title">
+            <h2 id="profile-form-title">Thông tin hiển thị</h2>
+            <p>Email và vai trò được quản lý bởi hệ thống nên không thể chỉnh sửa tại đây.</p>
+            <div id="profile-alert" class="alert" role="status" aria-live="polite"></div>
+
+            <form id="profile-form" class="form" novalidate>
+              <div class="form__field">
+                <label class="form__label" for="profile-name">Họ và tên</label>
+                <input class="form__control" id="profile-name" name="name" type="text" autocomplete="name" value="${escapeHtml(user.name)}" minlength="2" maxlength="60" required>
+              </div>
+
+              <div class="form__field">
+                <label class="form__label" for="profile-email">Email</label>
+                <input class="form__control" id="profile-email" name="email" type="email" value="${escapeHtml(user.email)}" readonly>
+              </div>
+
+              <div class="form__field">
+                <label class="form__label" for="profile-role">Vai trò</label>
+                <input class="form__control" id="profile-role" name="role" type="text" value="${escapeHtml(roleLabels[user.role] || user.role)}" readonly>
+              </div>
+
+              <div class="form__field">
+                <label class="form__label" for="profile-avatar">Ảnh đại diện</label>
+                <select class="form__control" id="profile-avatar" name="avatar">
+                  ${avatarOptions.map((option) => `<option value="${option.value}" ${avatarPath(user) === option.value ? 'selected' : ''}>${option.label}</option>`).join('')}
+                </select>
+              </div>
+
+              <div class="profile-card__actions">
+                <button id="profile-submit" class="button button--primary" type="submit">Lưu thay đổi</button>
+                <button id="profile-reset" class="button button--outline" type="reset">Khôi phục</button>
+              </div>
+              <p id="profile-status" class="form__status" role="status" aria-live="polite"></p>
+            </form>
+          </section>
+        </div>
+      `;
+
+      const form = document.querySelector('#profile-form');
+      const submitButton = document.querySelector('#profile-submit');
+      const alertBox = document.querySelector('#profile-alert');
+      const status = document.querySelector('#profile-status');
+
+      bindLiveValidation(form, profileRules);
+
+      form.addEventListener('reset', () => {
+        hideFormAlert(alertBox);
+        status.textContent = '';
+      });
+
+      form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        hideFormAlert(alertBox);
+        status.textContent = '';
+
+        if (!validateForm(form, profileRules)) return;
+
+        setButtonLoading(submitButton, true, 'Đang lưu…');
+
+        try {
+          const saved = await update('users', user.id, {
+            name: form.elements.name.value.trim(),
+            avatar: form.elements.avatar.value
+          });
+
+          if (!saved) {
+            throw new Error('Không tìm thấy tài khoản để cập nhật. Vui lòng tải lại hồ sơ.');
+          }
+
+          updateSessionUser(saved);
+          clearRegion(content);
+          renderProfile(saved);
+          document.querySelector('#profile-status').textContent = 'Đã lưu thông tin hồ sơ.';
+        } catch (error) {
+          showFormAlert(alertBox, error.message);
+          document.querySelector('#profile-status').textContent = 'Chưa thể lưu thay đổi. Vui lòng thử lại.';
+          setButtonLoading(submitButton, false);
+        }
+      });
+    }
+
+    async function loadProfile() {
+      renderSkeleton(content, 2, 'card');
+
+      try {
+        const record = await getById('users', user.id);
+
+        if (!record) {
+          renderEmpty(content, {
+            title: 'Không tìm thấy tài khoản',
+            message: 'Phiên đăng nhập đã lỗi thời. Hãy đăng nhập lại để tiếp tục.',
+            actionLabel: 'Đăng nhập lại',
+            onAction: () => logout()
+          });
+          return;
+        }
+
+        renderProfile(record);
+      } catch (error) {
+        renderError(content, error, { onRetry: loadProfile });
+      }
+    }
+
+    const user = await requireAuth();
+    if (user) await loadProfile();
+  </script>
+</body>
+</html>

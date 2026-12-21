@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#252b29">
+  <title>Quản lý công trình mẫu · ArchStudio</title>
+  <link rel="icon" href="assets/images/avatars/teacher.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/global.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/teacher.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="assets/css/states.css">
+  <link rel="stylesheet" href="assets/css/graphics.css">
+</head>
+<body data-sidebar="teacher" data-sidebar-title="Không gian giảng dạy">
+  <a class="skip-link" href="#main-content">Bỏ qua điều hướng</a>
+  <div class="page-shell">
+    <div data-layout="header"></div>
+    <div class="app-layout">
+      <div data-layout="sidebar"></div>
+      <main id="main-content" class="container page-main">
+        <div class="page-header">
+          <div class="page-header__content">
+            <span class="eyebrow">Thư viện tham chiếu</span>
+            <h1>Quản lý công trình mẫu</h1>
+            <p>Tạo hồ sơ công trình với nhiều góc nhìn, phong cách, vật liệu và ghi chú chuyên môn phục vụ bài giảng.</p>
+          </div>
+          <button id="new-project" class="button button--primary" type="button">+ Thêm công trình</button>
+        </div>
+
+        <div class="teacher-toolbar">
+          <div class="form__field">
+            <label class="form__label" for="project-admin-search">Tìm công trình</label>
+            <input class="form__control" id="project-admin-search" type="search" placeholder="Tên, địa điểm, phong cách…">
+          </div>
+          <div class="form__field">
+            <label class="form__label" for="project-admin-style">Phong cách</label>
+            <select class="form__control" id="project-admin-style">
+              <option value="">Tất cả phong cách</option>
+              <option value="Đông Dương">Đông Dương</option>
+              <option value="Hiện đại">Hiện đại</option>
+              <option value="Sinh thái">Sinh thái</option>
+              <option value="Tối giản">Tối giản</option>
+            </select>
+          </div>
+          <span id="project-admin-count" class="badge">—</span>
+        </div>
+        <div id="project-admin-status" class="alert" role="status" aria-live="polite"></div>
+        <div id="project-admin-list" class="teacher-project-admin-grid" aria-live="polite"></div>
+      </main>
+    </div>
+    <div data-layout="footer"></div>
+  </div>
+
+  <dialog id="project-dialog" class="teacher-dialog teacher-dialog--wide" aria-labelledby="project-dialog-title">
+    <form id="project-form" class="teacher-form" novalidate>
+      <div class="teacher-dialog__head">
+        <div>
+          <span class="eyebrow">Hồ sơ công trình</span>
+          <h2 id="project-dialog-title">Thêm công trình mẫu</h2>
+        </div>
+        <button class="icon-button teacher-dialog-close" type="button" data-close-dialog aria-label="Đóng biểu mẫu">×</button>
+      </div>
+      <input id="project-id" type="hidden">
+      <div class="form__row">
+        <div class="form__field">
+          <label class="form__label" for="project-name">Tên công trình</label>
+          <input class="form__control" id="project-name" type="text" maxlength="120" required>
+        </div>
+        <div class="form__field">
+          <label class="form__label" for="project-style">Phong cách kiến trúc</label>
+          <select class="form__control" id="project-style" required>
+            <option value="">Chọn phong cách</option>
+            <option value="Đông Dương">Đông Dương</option>
+            <option value="Hiện đại">Hiện đại</option>
+            <option value="Sinh thái">Sinh thái</option>
+            <option value="Tối giản">Tối giản</option>
+          </select>
+        </div>
+      </div>
+      <div class="form__row">
+        <div class="form__field">
+          <label class="form__label" for="project-area">Diện tích (m²)</label>
+          <input class="form__control" id="project-area" type="number" min="1" max="1000000" step="0.1" required>
+        </div>
+        <div class="form__field">
+          <label class="form__label" for="project-location">Địa điểm</label>
+          <input class="form__control" id="project-location" type="text" maxlength="160" required>
+        </div>
+      </div>
+      <fieldset class="teacher-fieldset">
+        <legend>URL ảnh phối cảnh</legend>
+        <p class="form__hint">Mỗi dòng là một ảnh. Chấp nhận URL HTTPS hoặc đường dẫn tài nguyên cục bộ.</p>
+        <div id="photo-url-list" class="photo-url-list"></div>
+        <button id="add-photo-url" class="button button--outline button--small" type="button">+ Thêm URL ảnh</button>
+      </fieldset>
+      <fieldset class="teacher-fieldset">
+        <legend>Vật liệu sử dụng</legend>
+        <div id="project-material-options" class="teacher-material-options"></div>
+      </fieldset>
+      <div class="form__field">
+        <label class="form__label" for="project-note">Ghi chú chuyên môn</label>
+        <textarea class="form__control" id="project-note" rows="5" maxlength="3000" required></textarea>
+      </div>
+      <div class="form__field">
+        <label class="form__label" for="project-status">Trạng thái</label>
+        <select class="form__control" id="project-status">
+          <option value="published">Công bố</option>
+          <option value="draft">Bản nháp</option>
+          <option value="archived">Lưu trữ</option>
+        </select>
+      </div>
+      <div id="project-form-status" class="alert" role="status" aria-live="polite"></div>
+      <div class="teacher-dialog__actions">
+        <button class="button button--outline" type="button" data-close-dialog>Hủy</button>
+        <button class="button button--primary" type="submit">Lưu công trình</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="project-drawing-dialog" class="drawing-dialog" aria-labelledby="drawing-dialog-title">
+    <div class="drawing-dialog__inner">
+      <div class="drawing-dialog__top">
+        <div>
+          <span class="eyebrow">Hồ sơ vẽ công trình mẫu</span>
+          <h2 id="drawing-dialog-title">Công trình</h2>
+        </div>
+        <button class="icon-button lightbox-close" type="button" data-close-drawing aria-label="Đóng hồ sơ vẽ">×</button>
+      </div>
+      <div id="teacher-project-viewer" class="project-viewer-host"></div>
+      <p class="form__hint">Bật “Chế độ gắn pin” để nhấp lên mặt bằng hoặc phối cảnh thêm ghi chú; kéo pin để dời, phím Delete để xóa. Pin được lưu vào hồ sơ công trình.</p>
+      <div id="drawing-pin-status" class="alert" role="status" aria-live="polite"></div>
+    </div>
+  </dialog>
+
+  <script type="module" src="assets/js/layout.js"></script>
+  <script type="module" src="assets/js/teacher/projects-manage.js"></script>
+</body>
+</html>
