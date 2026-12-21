@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # ArchStudio · CSE122
 
 ArchStudio là website mô phỏng hệ thống hỗ trợ giảng dạy và học tập môn **Nguyên lý Thiết kế Kiến trúc (CSE122)**. Dự án có đủ bốn vai trò: **Khách tham quan, Sinh viên, Giảng viên và Quản trị viên**.
@@ -558,3 +559,6 @@ Dự án đã được kiểm tra chéo theo các nhóm sau:
 ---
 
 **Phạm vi:** Đây là ứng dụng frontend mô phỏng cho môn học. Chưa có backend, xác thực phía máy chủ, mã hóa mật khẩu, kiểm soát quyền phía server, cơ chế realtime giữa nhiều tab hoặc lưu trữ đám mây.
+=======
+# cse122-archstudio3d-cyberbully
+>>>>>>> 777d3320f150034b5c7ba682b0649075c576ba84
