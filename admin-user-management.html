@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#252b29">
+  <title>Quản lý người dùng · ArchStudio</title>
+  <link rel="icon" href="assets/images/avatars/admin.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/global.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/admin.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="assets/css/states.css">
+</head>
+<body data-sidebar="admin" data-sidebar-title="Trung tâm vận hành">
+  <a class="skip-link" href="#main-content">Bỏ qua điều hướng</a>
+  <div class="page-shell">
+    <div data-layout="header"></div>
+    <div class="app-layout">
+      <div data-layout="sidebar"></div>
+      <main id="main-content" class="container page-main">
+        <div class="page-header">
+          <div class="page-header__content">
+            <span class="eyebrow">Danh tính và phân quyền</span>
+            <h1>Quản lý người dùng</h1>
+            <p>Thêm tài khoản, đổi vai trò, khóa hoặc xóa tài khoản. Tài khoản đang đăng nhập được bảo vệ khỏi thay đổi vai trò và trạng thái.</p>
+          </div>
+          <button id="new-user" class="button button--primary" type="button">+ Thêm tài khoản</button>
+        </div>
+
+        <div class="admin-toolbar">
+          <div class="form__field">
+            <label class="form__label" for="user-search">Tìm tài khoản</label>
+            <input class="form__control" id="user-search" type="search" placeholder="Tên, email hoặc mã người dùng…">
+          </div>
+          <div class="form__field">
+            <label class="form__label" for="user-role-filter">Vai trò</label>
+            <select class="form__control" id="user-role-filter">
+              <option value="">Tất cả vai trò</option>
+              <option value="visitor">Khách tham quan</option>
+              <option value="student">Sinh viên</option>
+              <option value="teacher">Giảng viên</option>
+              <option value="admin">Quản trị viên</option>
+            </select>
+          </div>
+          <div class="form__field">
+            <label class="form__label" for="user-status-filter">Trạng thái</label>
+            <select class="form__control" id="user-status-filter">
+              <option value="">Tất cả trạng thái</option>
+              <option value="active">Đang hoạt động</option>
+              <option value="disabled">Đã khóa</option>
+            </select>
+          </div>
+          <span id="user-admin-count" class="badge">—</span>
+        </div>
+        <div id="user-admin-status" class="alert" role="status" aria-live="polite"></div>
+        <div id="user-admin-list" class="admin-record-list" aria-live="polite"></div>
+      </main>
+    </div>
+    <div data-layout="footer"></div>
+  </div>
+
+  <dialog id="user-dialog" class="admin-dialog" aria-labelledby="user-dialog-title">
+    <form id="user-form" class="admin-form" novalidate>
+      <div class="admin-dialog__head">
+        <div>
+          <span class="eyebrow">Tài khoản hệ thống</span>
+          <h2 id="user-dialog-title">Thêm tài khoản</h2>
+        </div>
+        <button class="icon-button admin-dialog-close" type="button" data-close-dialog aria-label="Đóng biểu mẫu">×</button>
+      </div>
+      <input id="user-id" type="hidden">
+      <div class="form__row">
+        <div class="form__field">
+          <label class="form__label" for="user-name">Họ và tên</label>
+          <input class="form__control" id="user-name" type="text" maxlength="60" autocomplete="name" required>
+        </div>
+        <div class="form__field">
+          <label class="form__label" for="user-email">Email</label>
+          <input class="form__control" id="user-email" type="email" maxlength="120" autocomplete="email" required>
+        </div>
+      </div>
+      <div class="form__row">
+        <div class="form__field">
+          <label class="form__label" for="user-role">Vai trò</label>
+          <select class="form__control" id="user-role" required>
+            <option value="visitor">Khách tham quan</option>
+            <option value="student">Sinh viên</option>
+            <option value="teacher">Giảng viên</option>
+            <option value="admin">Quản trị viên</option>
+          </select>
+        </div>
+        <div class="form__field">
+          <label class="form__label" for="user-status">Trạng thái</label>
+          <select class="form__control" id="user-status">
+            <option value="active">Đang hoạt động</option>
+            <option value="disabled">Đã khóa</option>
+          </select>
+        </div>
+      </div>
+      <div class="form__field">
+        <label class="form__label" for="user-password">Mật khẩu</label>
+        <input class="form__control" id="user-password" type="password" maxlength="80" autocomplete="new-password" required>
+        <span id="user-password-hint" class="form__hint">Ít nhất 8 ký tự, gồm chữ hoa, chữ thường và số.</span>
+      </div>
+      <div class="form__field">
+        <label class="form__label" for="user-avatar">Ảnh đại diện</label>
+        <select class="form__control" id="user-avatar">
+          <option value="assets/images/avatars/visitor.svg">Khách tham quan</option>
+          <option value="assets/images/avatars/student.svg">Sinh viên</option>
+          <option value="assets/images/avatars/teacher.svg">Giảng viên</option>
+          <option value="assets/images/avatars/admin.svg">Quản trị viên</option>
+        </select>
+      </div>
+      <div id="user-form-status" class="alert" role="status" aria-live="polite"></div>
+      <div class="admin-dialog__actions">
+        <button class="button button--outline" type="button" data-close-dialog>Hủy</button>
+        <button class="button button--primary" type="submit">Lưu tài khoản</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="assets/js/layout.js"></script>
+  <script type="module" src="assets/js/admin/users-manage.js"></script>
+</body>
+</html>
