@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#252b29">
+  <title>Quản lý vật liệu · ArchStudio</title>
+  <link rel="icon" href="assets/images/avatars/admin.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/global.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/admin.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="assets/css/states.css">
+</head>
+<body data-sidebar="admin" data-sidebar-title="Trung tâm vận hành">
+  <a class="skip-link" href="#main-content">Bỏ qua điều hướng</a>
+  <div class="page-shell">
+    <div data-layout="header"></div>
+    <div class="app-layout">
+      <div data-layout="sidebar"></div>
+      <main id="main-content" class="container page-main">
+        <div class="page-header">
+          <div class="page-header__content">
+            <span class="eyebrow">Thư viện và phê duyệt</span>
+            <h1>Quản lý vật liệu</h1>
+            <p>Duyệt vật liệu chờ xác nhận, cập nhật đơn giá, công dụng, đơn vị và điều kiện khí hậu trước khi hiển thị công khai.</p>
+          </div>
+          <button id="new-material" class="button button--primary" type="button">+ Thêm vật liệu</button>
+        </div>
+
+        <div class="admin-toolbar">
+          <div class="form__field">
+            <label class="form__label" for="material-admin-search">Tìm vật liệu</label>
+            <input class="form__control" id="material-admin-search" type="search" placeholder="Tên, loại, công dụng…">
+          </div>
+          <div class="form__field">
+            <label class="form__label" for="material-admin-type">Loại vật liệu</label>
+            <select class="form__control" id="material-admin-type">
+              <option value="">Tất cả loại</option>
+            </select>
+          </div>
+          <div class="form__field">
+            <label class="form__label" for="material-admin-status">Trạng thái</label>
+            <select class="form__control" id="material-admin-status">
+              <option value="">Tất cả trạng thái</option>
+              <option value="pending">Chờ duyệt</option>
+              <option value="approved">Đã duyệt</option>
+              <option value="archived">Đã lưu trữ</option>
+            </select>
+          </div>
+          <span id="material-admin-count" class="badge">—</span>
+        </div>
+        <div id="material-admin-status-message" class="alert" role="status" aria-live="polite"></div>
+        <div id="material-admin-list" class="admin-material-grid" aria-live="polite"></div>
+      </main>
+    </div>
+    <div data-layout="footer"></div>
+  </div>
+
+  <dialog id="material-dialog" class="admin-dialog admin-dialog--wide" aria-labelledby="material-dialog-title">
+    <form id="material-form" class="admin-form" novalidate>
+      <div class="admin-dialog__head">
+        <div>
+          <span class="eyebrow">Hồ sơ vật liệu</span>
+          <h2 id="material-dialog-title">Thêm vật liệu</h2>
+        </div>
+        <button class="icon-button admin-dialog-close" type="button" data-close-dialog aria-label="Đóng biểu mẫu">×</button>
+      </div>
+      <input id="material-id" type="hidden">
+      <div class="form__row">
+        <div class="form__field">
+          <label class="form__label" for="material-name">Tên vật liệu</label>
+          <input class="form__control" id="material-name" type="text" maxlength="140" required>
+        </div>
+        <div class="form__field">
+          <label class="form__label" for="material-type">Loại</label>
+          <input class="form__control" id="material-type" type="text" maxlength="60" list="material-type-options" placeholder="Gỗ, Kính, Đá…" required>
+        </div>
+      </div>
+      <div class="form__row">
+        <div class="form__field">
+          <label class="form__label" for="material-price">Đơn giá (VND)</label>
+          <input class="form__control" id="material-price" type="number" min="1" max="1000000000" step="100" required>
+        </div>
+        <div class="form__field">
+          <label class="form__label" for="material-unit">Đơn vị tính</label>
+          <input class="form__control" id="material-unit" type="text" maxlength="20" placeholder="m², m³, cây, tấm…" required>
+        </div>
+      </div>
+      <div class="form__field">
+        <label class="form__label" for="material-use">Công dụng</label>
+        <textarea class="form__control" id="material-use" rows="3" maxlength="500" required></textarea>
+      </div>
+      <div class="form__field">
+        <label class="form__label" for="material-climate">Độ phù hợp khí hậu</label>
+        <textarea class="form__control" id="material-climate" rows="3" maxlength="500" required></textarea>
+      </div>
+      <div class="form__field">
+        <label class="form__label" for="material-note">Lưu ý chuyên môn</label>
+        <textarea class="form__control" id="material-note" rows="3" maxlength="800"></textarea>
+      </div>
+      <div class="form__field">
+        <label class="form__label" for="material-status">Trạng thái</label>
+        <select class="form__control" id="material-status">
+          <option value="pending">Chờ duyệt</option>
+          <option value="approved">Đã duyệt</option>
+          <option value="archived">Đã lưu trữ</option>
+        </select>
+      </div>
+      <datalist id="material-type-options">
+        <option value="Gỗ"></option>
+        <option value="Bê tông"></option>
+        <option value="Kính"></option>
+        <option value="Thép"></option>
+        <option value="Đá"></option>
+      </datalist>
+      <div id="material-form-status" class="alert" role="status" aria-live="polite"></div>
+      <div class="admin-dialog__actions">
+        <button class="button button--outline" type="button" data-close-dialog>Hủy</button>
+        <button class="button button--primary" type="submit">Lưu vật liệu</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="assets/js/layout.js"></script>
+  <script type="module" src="assets/js/admin/materials-manage.js"></script>
+</body>
+</html>
