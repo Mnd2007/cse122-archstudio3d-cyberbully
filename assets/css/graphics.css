@@ -1,0 +1,836 @@
+/* Hồ sơ vẽ 3D/CAD: bảng màu giấy – mực – terracotta – sage – ochre của ArchStudio. */
+
+.project-viewer-host {
+  --ink: #22333d;
+  --ink-soft: #6d7f88;
+  --paper: #fdfbf7;
+  --blueprint: #2f4858;
+  --line: #d8d3c6;
+  display: block;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--paper);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.project-viewer__head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(120deg, #f4efe4 0%, #eef1ea 55%, #f7ece5 100%);
+}
+
+.project-viewer__tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.viewer-tab {
+  padding: 7px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--ink);
+  font: 600 13px/1.2 var(--font-sans);
+  cursor: pointer;
+  transition: background var(--transition), color var(--transition), border-color var(--transition), transform var(--transition);
+}
+
+.viewer-tab:hover {
+  border-color: var(--color-terracotta);
+  transform: translateY(-1px);
+}
+
+.viewer-tab.is-active {
+  border-color: var(--blueprint);
+  background: var(--blueprint);
+  color: #fdfbf7;
+  box-shadow: 0 6px 16px rgba(47, 72, 88, 0.28);
+}
+
+.viewer-tab:focus-visible,
+.viewer-svg:focus-visible,
+.map-pin:focus-visible {
+  outline: 2px solid var(--color-ochre);
+  outline-offset: 2px;
+}
+
+.project-viewer__title {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 12.5px;
+  letter-spacing: 0.02em;
+}
+
+.project-viewer__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 268px;
+  gap: 0;
+  min-height: 420px;
+}
+
+.project-viewer__stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+  min-width: 0;
+  background:
+    radial-gradient(120% 90% at 50% 0%, #f2f5f1 0%, #e7ebe6 45%, #dfe3dd 100%);
+}
+
+.viewer-svg {
+  display: block;
+  width: 100%;
+  max-width: 860px;
+  height: auto;
+  border-radius: var(--radius-sm);
+}
+
+.viewer-svg--3d {
+  background:
+    linear-gradient(180deg, #cfd9dd 0%, #e6e2d6 52%, #d9d2c2 100%);
+  cursor: grab;
+  touch-action: none;
+  box-shadow: inset 0 0 0 1px rgba(34, 51, 61, 0.12), 0 14px 34px rgba(34, 51, 61, 0.16);
+}
+
+.viewer-svg--3d.is-grabbing {
+  cursor: grabbing;
+}
+
+.viewer-svg--cad {
+  background:
+    linear-gradient(rgba(47, 72, 88, 0.05) 1px, transparent 1px) 0 0 / 20px 20px,
+    linear-gradient(90deg, rgba(47, 72, 88, 0.05) 1px, transparent 1px) 0 0 / 20px 20px,
+    var(--paper);
+  box-shadow: inset 0 0 0 1px rgba(34, 51, 61, 0.14);
+}
+
+.viewer-hint {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 11.5px;
+  text-align: center;
+}
+
+.project-viewer.is-locked .viewer-svg--3d {
+  cursor: not-allowed;
+  filter: saturate(0.7);
+}
+
+/* --- Khối 3D --- */
+.scene-face {
+  transition: opacity 140ms ease;
+}
+
+.scene-face--site { opacity: 0.95; }
+.scene-face--partition { pointer-events: none; }
+.scene-face--furniture { pointer-events: none; }
+
+.scene-face--room {
+  cursor: pointer;
+}
+
+.scene-face--room:hover {
+  filter: brightness(1.06);
+}
+
+.scene-face.is-flagged {
+  stroke: var(--color-danger);
+  stroke-width: 2.2;
+  stroke-dasharray: 5 3;
+}
+
+.scene-label {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  paint-order: stroke;
+  stroke: rgba(253, 251, 247, 0.85);
+  stroke-width: 3px;
+  pointer-events: none;
+}
+
+/* --- Mặt bằng CAD --- */
+.cad-axis__line {
+  stroke: #9aa7ad;
+  stroke-width: 0.7;
+  stroke-dasharray: 8 4 2 4;
+}
+
+.cad-room {
+  transition: fill 140ms ease, stroke 140ms ease;
+}
+
+.cad-room.is-selected {
+  stroke: var(--color-terracotta);
+  stroke-width: 2.4;
+}
+
+.cad-room.is-flagged {
+  fill: #f6ded8;
+  stroke: var(--color-danger);
+  stroke-width: 2.2;
+  stroke-dasharray: 6 3;
+}
+
+.cad-room__name,
+.cad-room__area,
+.cad-dim__label {
+  font-family: var(--font-sans);
+  pointer-events: none;
+}
+
+.cad-titleblock text {
+  font-family: var(--font-sans);
+}
+
+/* --- Pin chú thích --- */
+.map-pin {
+  cursor: pointer;
+}
+
+.map-pin__halo {
+  fill: rgba(200, 109, 81, 0.18);
+  stroke: none;
+}
+
+.map-pin__dot {
+  fill: var(--color-terracotta);
+  stroke: #fdfbf7;
+  stroke-width: 1.6;
+}
+
+.map-pin--deduction .map-pin__dot { fill: var(--color-danger); }
+.map-pin--deduction .map-pin__halo { fill: rgba(164, 63, 54, 0.2); }
+.map-pin--info .map-pin__dot { fill: var(--blueprint, #2f4858); }
+.map-pin--info .map-pin__halo { fill: rgba(47, 72, 88, 0.18); }
+
+.map-pin__order {
+  fill: #fdfbf7;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  pointer-events: none;
+}
+
+.map-pin.is-active .map-pin__halo {
+  fill: rgba(170, 130, 72, 0.35);
+}
+
+.map-pin.is-active .map-pin__dot {
+  stroke: var(--color-ochre);
+  stroke-width: 2.4;
+}
+
+.pin-tooltip {
+  position: absolute;
+  z-index: 6;
+  max-width: 260px;
+  padding: 8px 11px;
+  border: 1px solid var(--line, #d8d3c6);
+  border-left: 3px solid var(--color-terracotta);
+  border-radius: var(--radius-sm);
+  background: rgba(253, 251, 247, 0.97);
+  box-shadow: var(--shadow-sm);
+  transform: translate(-50%, -100%);
+  pointer-events: none;
+}
+
+.pin-tooltip strong {
+  display: block;
+  color: var(--ink, #22333d);
+  font-size: 12px;
+}
+
+.pin-tooltip span {
+  display: block;
+  color: var(--ink-soft, #6d7f88);
+  font-size: 11.5px;
+  line-height: 1.45;
+}
+
+/* --- Vùng điều khiển luôn hiển thị --- */
+.project-viewer__controls {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px;
+  border-left: 1px solid var(--line);
+  background: linear-gradient(180deg, #fbf8f2 0%, #f3efe6 100%);
+  max-height: 620px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-terracotta) #ece7dc;
+}
+
+.project-viewer__controls::-webkit-scrollbar,
+.viewer-specs::-webkit-scrollbar,
+.drawing-dialog__inner::-webkit-scrollbar {
+  width: 9px;
+}
+
+.project-viewer__controls::-webkit-scrollbar-track,
+.viewer-specs::-webkit-scrollbar-track,
+.drawing-dialog__inner::-webkit-scrollbar-track {
+  background: #ece7dc;
+  border-radius: 999px;
+}
+
+.project-viewer__controls::-webkit-scrollbar-thumb,
+.viewer-specs::-webkit-scrollbar-thumb,
+.drawing-dialog__inner::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--color-terracotta), var(--color-ochre));
+  border-radius: 999px;
+  border: 2px solid #ece7dc;
+}
+
+.project-viewer__controls::-webkit-scrollbar-thumb:hover,
+.viewer-specs::-webkit-scrollbar-thumb:hover,
+.drawing-dialog__inner::-webkit-scrollbar-thumb:hover {
+  background: var(--color-terracotta-dark);
+}
+
+.project-viewer__controls.is-locked {
+  opacity: 0.72;
+}
+
+.viewer-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.viewer-field__label {
+  color: var(--ink);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.viewer-field__hint {
+  color: var(--ink-soft);
+  font-size: 10.5px;
+  line-height: 1.4;
+}
+
+.viewer-input {
+  padding: 7px 9px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: #fff;
+  color: var(--ink);
+  font: 500 13px/1.3 var(--font-sans);
+}
+
+.viewer-input:focus-visible {
+  border-color: var(--color-terracotta);
+  outline: 2px solid rgba(200, 109, 81, 0.25);
+}
+
+.viewer-range {
+  width: 100%;
+  accent-color: var(--color-terracotta);
+  cursor: pointer;
+}
+
+.viewer-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px;
+  border: 1px dashed var(--line);
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.6);
+}
+
+.viewer-group--toggles {
+  gap: 7px;
+}
+
+.viewer-toggle {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  color: var(--ink);
+  font-size: 12.5px;
+  cursor: pointer;
+}
+
+.viewer-toggle input {
+  width: 15px;
+  height: 15px;
+  accent-color: var(--color-sage);
+}
+
+.viewer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.viewer-input:disabled,
+.viewer-range:disabled,
+.viewer-toggle input:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* --- Bảng thông số --- */
+.viewer-specs {
+  width: 100%;
+  max-height: 560px;
+  overflow-y: auto;
+  padding: 4px 8px 4px 4px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-ochre) #ece7dc;
+}
+
+.viewer-specs__summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.viewer-specs__chip {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 9px 11px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--color-sage);
+  border-radius: var(--radius-sm);
+  background: #fff;
+}
+
+.viewer-specs__chip span {
+  color: var(--ink-soft);
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.viewer-specs__chip strong {
+  color: var(--ink);
+  font-size: 14px;
+}
+
+.viewer-specs__notice {
+  margin: 0 0 12px;
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--color-ochre-light);
+  color: #6b5326;
+  font-size: 12.5px;
+}
+
+.viewer-specs__block {
+  margin-bottom: 16px;
+}
+
+.viewer-specs__block h4 {
+  margin: 0 0 7px;
+  color: var(--ink);
+  font: 700 13px/1.3 var(--font-sans);
+}
+
+.viewer-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  font-size: 12.5px;
+}
+
+.viewer-table th,
+.viewer-table td {
+  padding: 7px 9px;
+  border: 1px solid var(--line);
+  text-align: left;
+}
+
+.viewer-table th {
+  background: #f1ede3;
+  color: var(--ink);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.viewer-table tbody tr:nth-child(even) {
+  background: #faf7f1;
+}
+
+.viewer-specs__palette {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.viewer-swatch {
+  padding: 16px 10px 6px;
+  border: 1px solid rgba(34, 51, 61, 0.2);
+  border-radius: var(--radius-sm);
+  color: #fdfbf7;
+  font-size: 10.5px;
+  font-weight: 700;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55);
+}
+
+/* --- Khung chứa trong dialog / lightbox --- */
+.lightbox-drawing {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px dashed var(--line);
+}
+
+.lightbox-drawing__head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.lightbox-drawing__head h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 19px;
+}
+
+.lightbox-drawing__head p {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 12.5px;
+}
+
+.drawing-dialog {
+  width: min(1120px, 94vw);
+  max-height: 92vh;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--paper);
+  box-shadow: var(--shadow-md);
+}
+
+.drawing-dialog::backdrop {
+  background: rgba(24, 30, 33, 0.55);
+  backdrop-filter: blur(3px);
+}
+
+.drawing-dialog__inner {
+  max-height: 92vh;
+  overflow-y: auto;
+  padding: 18px 20px 22px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-terracotta) #ece7dc;
+}
+
+.drawing-dialog__top {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.drawing-dialog__top h2 {
+  margin: 2px 0 0;
+  font-family: var(--font-display);
+  font-size: 23px;
+}
+
+@media (max-width: 900px) {
+  .project-viewer__body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .project-viewer__controls {
+    border-left: none;
+    border-top: 1px solid var(--line);
+    max-height: none;
+  }
+
+  .viewer-group {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  }
+}
+
+/* --- Mặt bằng Concept Studio: SVG nhiều lớp, snap lưới, khối vi phạm --- */
+.concept-plan {
+  --plan-ink: #252b29;
+  --plan-line: #e1ddd3;
+  --plan-paper: #f8f6f0;
+  display: block;
+  width: 100%;
+  background: var(--plan-paper);
+}
+
+.concept-plan__grid-line {
+  fill: none;
+  stroke: var(--plan-line);
+  stroke-width: 1;
+}
+
+.concept-plan__block {
+  cursor: default;
+}
+
+.concept-plan--edit .concept-plan__block {
+  cursor: grab;
+}
+
+.concept-plan.is-grabbing,
+.concept-plan.is-grabbing .concept-plan__block {
+  cursor: grabbing;
+}
+
+.concept-plan__shape {
+  stroke: rgba(37, 43, 41, 0.42);
+  stroke-width: 1.5;
+}
+
+.concept-plan__block.is-selected .concept-plan__shape {
+  stroke: var(--plan-ink);
+  stroke-width: 3;
+}
+
+.concept-plan__block.is-flagged .concept-plan__shape {
+  stroke: var(--color-danger);
+  stroke-width: 2.4;
+  stroke-dasharray: 7 4;
+}
+
+.concept-plan__block:focus {
+  outline: none;
+}
+
+.concept-plan__block:focus-visible .concept-plan__shape {
+  stroke: var(--color-terracotta);
+  stroke-width: 3;
+}
+
+.concept-plan__label {
+  fill: var(--plan-ink);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  pointer-events: none;
+}
+
+.concept-plan__handle {
+  fill: #ffffff;
+  stroke: var(--plan-ink);
+  stroke-width: 2;
+  cursor: nwse-resize;
+}
+
+.canvas-snap {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-left: auto;
+  font-size: 0.74rem;
+  color: var(--color-text-muted);
+  cursor: pointer;
+}
+
+.canvas-snap input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--color-terracotta);
+}
+
+/* --- Trợ lý quy tắc / Chuẩn kỹ thuật --- */
+.rule-helper {
+  margin-top: 0.9rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-ivory);
+}
+
+.rule-helper__head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 0.8rem;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.rule-helper__head h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.rule-helper__head > strong {
+  font-size: 0.72rem;
+  color: var(--color-text-muted);
+}
+
+.rule-helper__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 0.4rem;
+  margin: 0.7rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rule-item {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr);
+  gap: 0.45rem;
+  align-items: start;
+  padding: 0.45rem 0.55rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: #ffffff;
+}
+
+.rule-item.has-keys {
+  cursor: pointer;
+}
+
+.rule-item.has-keys:hover {
+  border-color: var(--color-concrete);
+}
+
+.rule-item__mark {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--color-concrete-dark);
+  color: #ffffff;
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+.rule-item.is-pass .rule-item__mark { background: var(--color-success); }
+.rule-item.is-warn .rule-item__mark { background: var(--color-ochre); }
+.rule-item.is-fail .rule-item__mark { background: var(--color-danger); }
+
+.rule-item.is-fail {
+  border-color: var(--color-danger-light);
+  background: var(--color-danger-light);
+}
+
+.rule-item.is-warn {
+  background: var(--color-ochre-light);
+}
+
+.rule-item__body strong {
+  display: block;
+  font-size: 0.74rem;
+}
+
+.rule-item__body small {
+  display: block;
+  font-size: 0.66rem;
+  color: var(--color-text-muted);
+  overflow-wrap: anywhere;
+}
+
+.rule-helper__note {
+  margin: 0.6rem 0 0;
+  font-size: 0.7rem;
+  color: var(--color-text-muted);
+}
+
+/* --- Pin chú thích của giảng viên trên bàn chấm --- */
+.review-pins {
+  margin-top: 0.8rem;
+  padding-top: 0.7rem;
+  border-top: 1px dashed var(--color-concrete);
+}
+
+.review-pins__head strong {
+  display: block;
+  font-size: 0.82rem;
+}
+
+.review-pins__head span {
+  display: block;
+  font-size: 0.66rem;
+  color: var(--color-text-muted);
+}
+
+.review-pins__list {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.review-pins__list li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.4rem;
+  align-items: center;
+  padding: 0.35rem 0.45rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: var(--color-ivory);
+}
+
+.review-pins__list li.is-active {
+  border-color: var(--color-terracotta);
+  background: #ffffff;
+}
+
+.review-pins__select {
+  display: flex;
+  gap: 0.45rem;
+  align-items: center;
+  min-width: 0;
+  padding: 0;
+  border: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.review-pins__select > span:last-child {
+  font-size: 0.7rem;
+  overflow-wrap: anywhere;
+}
+
+.review-pins__editor {
+  display: grid;
+  gap: 0.4rem;
+  margin-top: 0.5rem;
+}
+
+.review-pins__empty,
+.review-pins__status {
+  margin: 0.45rem 0 0;
+  font-size: 0.7rem;
+  color: var(--color-text-muted);
+}
+
+@media (max-width: 700px) {
+  .rule-helper__list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .canvas-snap {
+    margin-left: 0;
+  }
+}
