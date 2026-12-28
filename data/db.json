@@ -1076,7 +1076,8 @@
             "x": 5,
             "y": 5,
             "w": 30,
-            "h": 25
+            "h": 25,
+            "color": "#d9b48f"
           },
           {
             "type": "bedroom",
@@ -1084,7 +1085,8 @@
             "x": 40,
             "y": 5,
             "w": 25,
-            "h": 25
+            "h": 25,
+            "color": "#d9c7a7"
           },
           {
             "type": "garden",
@@ -1092,7 +1094,8 @@
             "x": 70,
             "y": 5,
             "w": 25,
-            "h": 45
+            "h": 45,
+            "color": "#879d82"
           },
           {
             "type": "corridor",
@@ -1100,7 +1103,8 @@
             "x": 5,
             "y": 35,
             "w": 60,
-            "h": 10
+            "h": 10,
+            "color": "#b8b4ad"
           },
           {
             "type": "bedroom",
@@ -1108,28 +1112,30 @@
             "x": 5,
             "y": 50,
             "w": 30,
-            "h": 25
+            "h": 25,
+            "color": "#d9c7a7"
           },
           {
-            "type": "sky-well",
+            "type": "courtyard",
             "label": "Giếng trời",
             "x": 40,
             "y": 50,
             "w": 25,
-            "h": 25
+            "h": 25,
+            "color": "#9bb7a4"
           }
         ],
         "metrics": {
           "count": 6,
-          "area": 56.3,
-          "greenRatio": 35.7,
-          "pass": 9,
-          "warn": 1,
+          "area": 44.8,
+          "greenRatio": 39.1,
+          "pass": 10,
+          "warn": 0,
           "fail": 0,
           "ready": true
         }
       },
-      "explanation": "Bố trí phòng khách làm trung tâm, tách phòng ngủ hai thế hệ về hai cạnh, dành sân vườn và giếng trời chiếm 35,7% diện tích khối để đạt luật cây xanh ≥ 15%, hành lang nối các khối.",
+      "explanation": "Bố trí phòng khách làm trung tâm, tách phòng ngủ hai thế hệ về hai cạnh, dành sân vườn và giếng trời để đạt luật cây xanh ≥ 15%, hành lang nối các khối.",
       "decision": "accepted",
       "editedFields": [],
       "createdAt": "2026-12-16T08:30:00.000Z"
@@ -1151,15 +1157,17 @@
             "x": 5,
             "y": 5,
             "w": 40,
-            "h": 35
+            "h": 35,
+            "color": "#d9b48f"
           },
           {
-            "type": "sky-well",
+            "type": "courtyard",
             "label": "Giếng trời",
             "x": 50,
             "y": 5,
             "w": 20,
-            "h": 35
+            "h": 35,
+            "color": "#9bb7a4"
           },
           {
             "type": "bedroom",
@@ -1167,7 +1175,8 @@
             "x": 75,
             "y": 5,
             "w": 20,
-            "h": 35
+            "h": 35,
+            "color": "#d9c7a7"
           },
           {
             "type": "corridor",
@@ -1175,7 +1184,8 @@
             "x": 5,
             "y": 45,
             "w": 90,
-            "h": 10
+            "h": 10,
+            "color": "#b8b4ad"
           },
           {
             "type": "garden",
@@ -1183,7 +1193,8 @@
             "x": 5,
             "y": 60,
             "w": 45,
-            "h": 30
+            "h": 30,
+            "color": "#879d82"
           },
           {
             "type": "bedroom",
@@ -1191,13 +1202,14 @@
             "x": 55,
             "y": 60,
             "w": 40,
-            "h": 30
+            "h": 30,
+            "color": "#d9c7a7"
           }
         ],
         "metrics": {
           "count": 6,
-          "area": 65.5,
-          "greenRatio": 24.4,
+          "area": 62.5,
+          "greenRatio": 32.8,
           "pass": 9,
           "warn": 1,
           "fail": 0,
@@ -1207,7 +1219,7 @@
       "explanation": "Đặt giếng trời ở vị trí trung tâm nhà ống để bổ sung ánh sáng và thông gió; sân sau cân bằng tỉ lệ cây xanh.",
       "decision": "edited",
       "editedFields": [
-        "garden.w"
+        "corridor.w"
       ],
       "createdAt": "2026-12-18T15:45:00.000Z"
     }
