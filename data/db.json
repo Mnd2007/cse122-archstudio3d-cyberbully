@@ -2,8 +2,8 @@
   "meta": {
     "app": "ArchStudio",
     "course": "CSE122 · Nguyên lý Thiết kế Kiến trúc",
-    "version": "2.0.0",
-    "schemaVersion": 4
+    "version": "2.1.0",
+    "schemaVersion": 5
   },
   "systemConfig": {
     "canvasGridSizePx": 20,
@@ -153,7 +153,11 @@
         "assets/images/projects/dong-duong.svg",
         "assets/images/projects/dong-duong-detail.svg"
       ],
-      "materialsUsed": ["mat-001", "mat-005", "mat-007"],
+      "materialsUsed": [
+        "mat-001",
+        "mat-005",
+        "mat-007"
+      ],
       "note": "Nhà ở hai tầng với hiên gỗ rộng, giếng trời và khoảng sân mở giúp đón gió đông nam. Cấu trúc bê tông giữ khung ổn định, còn gỗ và đá tạo cảm giác gần gũi với phố cổ.",
       "status": "published"
     },
@@ -167,7 +171,11 @@
         "assets/images/projects/modern.svg",
         "assets/images/projects/modern-detail.svg"
       ],
-      "materialsUsed": ["mat-002", "mat-003", "mat-004"],
+      "materialsUsed": [
+        "mat-002",
+        "mat-003",
+        "mat-004"
+      ],
       "note": "Khối hội trường, thư viện và sân hoạt động được nối bằng hiên che. Mái kín lỗ thoát nắng giảm nhiệt mà vẫn cho phép nhìn ra vườn cây.",
       "status": "published"
     },
@@ -181,7 +189,11 @@
         "assets/images/projects/ecological.svg",
         "assets/images/projects/ecological-detail.svg"
       ],
-      "materialsUsed": ["mat-001", "mat-008", "mat-006"],
+      "materialsUsed": [
+        "mat-001",
+        "mat-008",
+        "mat-006"
+      ],
       "note": "Chỗ ở du lịch sinh thái được nâng nhẹ trên địa hình dốc, hạn chế đào đắp. Các phòng mở ra ban công gỗ và tận dụng khung cảnh đồi thông.",
       "status": "published"
     },
@@ -195,7 +207,11 @@
         "assets/images/projects/minimal.svg",
         "assets/images/projects/minimal-detail.svg"
       ],
-      "materialsUsed": ["mat-005", "mat-006", "mat-003"],
+      "materialsUsed": [
+        "mat-005",
+        "mat-006",
+        "mat-003"
+      ],
       "note": "Một khối chữ L gọn ghép không gian làm việc với phòng trưng bày. Kính lớn hướng vườn được che bởi lam gỗ để điều chỉnh ánh sáng theo mùa.",
       "status": "published"
     },
@@ -209,7 +225,11 @@
         "assets/images/projects/modern.svg",
         "assets/images/projects/minimal-detail.svg"
       ],
-      "materialsUsed": ["mat-002", "mat-004", "mat-005"],
+      "materialsUsed": [
+        "mat-002",
+        "mat-004",
+        "mat-005"
+      ],
       "note": "Văn phòng nhỏ và không gian làm việc chung được bố trí quanh sân trong có cây xanh. Nhịp khung bê tông thuận tiện cho thay đổi vách ngăn sau này.",
       "status": "published"
     },
@@ -223,7 +243,11 @@
         "assets/images/projects/ecological.svg",
         "assets/images/projects/dong-duong-detail.svg"
       ],
-      "materialsUsed": ["mat-001", "mat-005", "mat-008"],
+      "materialsUsed": [
+        "mat-001",
+        "mat-005",
+        "mat-008"
+      ],
       "note": "Mái dốc hướng nước mưa về hệ thống lọc đơn giản. Sàn lệch tầng tạo vùng sinh hoạt và thông gió chéo cho nhà ba thế hệ.",
       "status": "published"
     }
@@ -236,12 +260,60 @@
       "style": "Sinh thái",
       "idea": "Tách riêng ba vùng sinh hoạt quanh giếng trời, dùng hiên ngoài làm không gian trung gian giữa phòng và vườn.",
       "blocks": [
-        { "type": "living-room", "x": 8, "y": 55, "w": 40, "h": 30, "label": "Khách chung", "color": "#d9b48f" },
-        { "type": "kitchen", "x": 8, "y": 25, "w": 28, "h": 25, "label": "Bếp", "color": "#c8d3ce" },
-        { "type": "bedroom", "x": 43, "y": 12, "w": 22, "h": 27, "label": "Phòng ông bà", "color": "#d9c7a7" },
-        { "type": "bedroom", "x": 69, "y": 12, "w": 22, "h": 27, "label": "Phòng con", "color": "#d9c7a7" },
-        { "type": "garden", "x": 51, "y": 46, "w": 28, "h": 31, "label": "Giếng trời", "color": "#879d82" },
-        { "type": "terrace", "x": 8, "y": 87, "w": 58, "h": 9, "label": "Hiên & sân", "color": "#b8b4ad" }
+        {
+          "type": "living-room",
+          "x": 8,
+          "y": 55,
+          "w": 40,
+          "h": 30,
+          "label": "Khách chung",
+          "color": "#d9b48f"
+        },
+        {
+          "type": "kitchen",
+          "x": 8,
+          "y": 25,
+          "w": 28,
+          "h": 25,
+          "label": "Bếp",
+          "color": "#c8d3ce"
+        },
+        {
+          "type": "bedroom",
+          "x": 43,
+          "y": 12,
+          "w": 22,
+          "h": 27,
+          "label": "Phòng ông bà",
+          "color": "#d9c7a7"
+        },
+        {
+          "type": "bedroom",
+          "x": 69,
+          "y": 12,
+          "w": 22,
+          "h": 27,
+          "label": "Phòng con",
+          "color": "#d9c7a7"
+        },
+        {
+          "type": "garden",
+          "x": 51,
+          "y": 46,
+          "w": 28,
+          "h": 31,
+          "label": "Giếng trời",
+          "color": "#879d82"
+        },
+        {
+          "type": "terrace",
+          "x": 8,
+          "y": 87,
+          "w": 58,
+          "h": 9,
+          "label": "Hiên & sân",
+          "color": "#b8b4ad"
+        }
       ],
       "status": "submitted"
     },
@@ -252,10 +324,42 @@
       "style": "Hiện đại",
       "idea": "Tạo một dải hiên thấp kết nối sân trưng bày, xưởng và hội trường, lấy ý tưởng từ mái nhà liên kế.",
       "blocks": [
-        { "type": "exhibition", "x": 10, "y": 18, "w": 35, "h": 42, "label": "Trưng bày", "color": "#d9b48f" },
-        { "type": "workshop", "x": 52, "y": 18, "w": 38, "h": 42, "label": "Xưởng", "color": "#b7c4ca" },
-        { "type": "hall", "x": 25, "y": 65, "w": 50, "h": 18, "label": "Hội trường", "color": "#c8d3ce" },
-        { "type": "courtyard", "x": 42, "y": 34, "w": 10, "h": 20, "label": "Sân nhỏ", "color": "#879d82" }
+        {
+          "type": "exhibition",
+          "x": 10,
+          "y": 18,
+          "w": 35,
+          "h": 42,
+          "label": "Trưng bày",
+          "color": "#d9b48f"
+        },
+        {
+          "type": "workshop",
+          "x": 52,
+          "y": 18,
+          "w": 38,
+          "h": 42,
+          "label": "Xưởng",
+          "color": "#b7c4ca"
+        },
+        {
+          "type": "hall",
+          "x": 25,
+          "y": 65,
+          "w": 50,
+          "h": 18,
+          "label": "Hội trường",
+          "color": "#c8d3ce"
+        },
+        {
+          "type": "courtyard",
+          "x": 42,
+          "y": 34,
+          "w": 10,
+          "h": 20,
+          "label": "Sân nhỏ",
+          "color": "#879d82"
+        }
       ],
       "status": "submitted"
     },
@@ -266,10 +370,42 @@
       "style": "Tối giản",
       "idea": "Khối chữ L có một mảng tường gỗ xuyên tầng; hệ lam kính mở linh hoạt giữa không gian làm việc và khu trưng bày.",
       "blocks": [
-        { "type": "studio", "x": 10, "y": 15, "w": 52, "h": 34, "label": "Làm việc", "color": "#b7c4ca" },
-        { "type": "gallery", "x": 67, "y": 15, "w": 23, "h": 68, "label": "Trưng bày", "color": "#d9c7a7" },
-        { "type": "courtyard", "x": 10, "y": 55, "w": 50, "h": 28, "label": "Vườn trong", "color": "#879d82" },
-        { "type": "service", "x": 10, "y": 87, "w": 50, "h": 9, "label": "Dịch vụ", "color": "#b8b4ad" }
+        {
+          "type": "studio",
+          "x": 10,
+          "y": 15,
+          "w": 52,
+          "h": 34,
+          "label": "Làm việc",
+          "color": "#b7c4ca"
+        },
+        {
+          "type": "gallery",
+          "x": 67,
+          "y": 15,
+          "w": 23,
+          "h": 68,
+          "label": "Trưng bày",
+          "color": "#d9c7a7"
+        },
+        {
+          "type": "courtyard",
+          "x": 10,
+          "y": 55,
+          "w": 50,
+          "h": 28,
+          "label": "Vườn trong",
+          "color": "#879d82"
+        },
+        {
+          "type": "service",
+          "x": 10,
+          "y": 87,
+          "w": 50,
+          "h": 9,
+          "label": "Dịch vụ",
+          "color": "#b8b4ad"
+        }
       ],
       "status": "submitted"
     },
@@ -280,10 +416,42 @@
       "style": "Sinh thái",
       "idea": "Các cabin gỗ rải rác theo địa hình, nối bằng lối đi nhẹ và giữ lại tán cây lớn giữa các khối.",
       "blocks": [
-        { "type": "reception", "x": 8, "y": 10, "w": 30, "h": 20, "label": "Sảnh", "color": "#d9b48f" },
-        { "type": "cabin", "x": 46, "y": 10, "w": 20, "h": 20, "label": "Cabin 1", "color": "#d9c7a7" },
-        { "type": "cabin", "x": 72, "y": 10, "w": 20, "h": 20, "label": "Cabin 2", "color": "#d9c7a7" },
-        { "type": "garden", "x": 8, "y": 40, "w": 84, "h": 45, "label": "Rừng & lối đi", "color": "#879d82" }
+        {
+          "type": "reception",
+          "x": 8,
+          "y": 10,
+          "w": 30,
+          "h": 20,
+          "label": "Sảnh",
+          "color": "#d9b48f"
+        },
+        {
+          "type": "cabin",
+          "x": 46,
+          "y": 10,
+          "w": 20,
+          "h": 20,
+          "label": "Cabin 1",
+          "color": "#d9c7a7"
+        },
+        {
+          "type": "cabin",
+          "x": 72,
+          "y": 10,
+          "w": 20,
+          "h": 20,
+          "label": "Cabin 2",
+          "color": "#d9c7a7"
+        },
+        {
+          "type": "garden",
+          "x": 8,
+          "y": 40,
+          "w": 84,
+          "h": 45,
+          "label": "Rừng & lối đi",
+          "color": "#879d82"
+        }
       ],
       "status": "draft"
     },
@@ -294,11 +462,51 @@
       "style": "Tối giản",
       "idea": "Giải phóng mặt tiền bằng bậc thang và giếng trời dọc; các khoang chức năng gọn được xếp quanh cầu thang trung tâm.",
       "blocks": [
-        { "type": "stair", "x": 43, "y": 8, "w": 16, "h": 84, "label": "Cầu thang", "color": "#b8b4ad" },
-        { "type": "living-room", "x": 8, "y": 66, "w": 29, "h": 26, "label": "Khách", "color": "#d9b48f" },
-        { "type": "bedroom", "x": 65, "y": 66, "w": 27, "h": 26, "label": "Ngủ", "color": "#d9c7a7" },
-        { "type": "kitchen", "x": 8, "y": 10, "w": 29, "h": 18, "label": "Bếp", "color": "#c8d3ce" },
-        { "type": "bathroom", "x": 65, "y": 10, "w": 27, "h": 18, "label": "Vệ sinh", "color": "#b7c4ca" }
+        {
+          "type": "stair",
+          "x": 43,
+          "y": 8,
+          "w": 16,
+          "h": 84,
+          "label": "Cầu thang",
+          "color": "#b8b4ad"
+        },
+        {
+          "type": "living-room",
+          "x": 8,
+          "y": 66,
+          "w": 29,
+          "h": 26,
+          "label": "Khách",
+          "color": "#d9b48f"
+        },
+        {
+          "type": "bedroom",
+          "x": 65,
+          "y": 66,
+          "w": 27,
+          "h": 26,
+          "label": "Ngủ",
+          "color": "#d9c7a7"
+        },
+        {
+          "type": "kitchen",
+          "x": 8,
+          "y": 10,
+          "w": 29,
+          "h": 18,
+          "label": "Bếp",
+          "color": "#c8d3ce"
+        },
+        {
+          "type": "bathroom",
+          "x": 65,
+          "y": 10,
+          "w": 27,
+          "h": 18,
+          "label": "Vệ sinh",
+          "color": "#b7c4ca"
+        }
       ],
       "status": "submitted"
     },
@@ -309,9 +517,33 @@
       "style": "Đông Dương",
       "idea": "Hiên dày và mái xếp lớp tạo không gian đọc ngoài trời có mái che, phù hợp với mùa mưa kéo dài.",
       "blocks": [
-        { "type": "reading", "x": 8, "y": 18, "w": 50, "h": 48, "label": "Đọc sách", "color": "#d9c7a7" },
-        { "type": "terrace", "x": 64, "y": 18, "w": 28, "h": 72, "label": "Hiên mưa", "color": "#b8b4ad" },
-        { "type": "garden", "x": 8, "y": 72, "w": 50, "h": 18, "label": "Vườn nhỏ", "color": "#879d82" }
+        {
+          "type": "reading",
+          "x": 8,
+          "y": 18,
+          "w": 50,
+          "h": 48,
+          "label": "Đọc sách",
+          "color": "#d9c7a7"
+        },
+        {
+          "type": "terrace",
+          "x": 64,
+          "y": 18,
+          "w": 28,
+          "h": 72,
+          "label": "Hiên mưa",
+          "color": "#b8b4ad"
+        },
+        {
+          "type": "garden",
+          "x": 8,
+          "y": 72,
+          "w": 50,
+          "h": 18,
+          "label": "Vườn nhỏ",
+          "color": "#879d82"
+        }
       ],
       "status": "draft"
     }
@@ -413,10 +645,22 @@
       "description": "Đề xuất mặt bằng tầng 1 trên lô đất 8x12 m tại khu đô thị phía nam Hà Nội. Phải có giếng trời, hiên và ba phòng ngủ. Nộp bản vẽ khối cùng mô tả chiến lược thông gió.",
       "deadline": "2026-12-05T23:59:00+07:00",
       "criteria": [
-        { "name": "Công năng và lưu thông", "maxScore": 30 },
-        { "name": "Phản ứng với khí hậu", "maxScore": 25 },
-        { "name": "Ngôn ngữ kiến trúc", "maxScore": 25 },
-        { "name": "Kỹ năng trình bày", "maxScore": 20 }
+        {
+          "name": "Công năng và lưu thông",
+          "maxScore": 30
+        },
+        {
+          "name": "Phản ứng với khí hậu",
+          "maxScore": 25
+        },
+        {
+          "name": "Ngôn ngữ kiến trúc",
+          "maxScore": 25
+        },
+        {
+          "name": "Kỹ năng trình bày",
+          "maxScore": 20
+        }
       ],
       "createdBy": "usr-003"
     },
@@ -426,10 +670,22 @@
       "description": "Lựa chọn một làng nghề miền Trung và đề xuất công trình văn hóa quy mô 500-700 m². Làm rõ mối quan hệ giữa không gian trưng bày, không gian sản xuất và khu hội họa.",
       "deadline": "2026-12-12T23:59:00+07:00",
       "criteria": [
-        { "name": "Hiểu ngữ cảnh", "maxScore": 30 },
-        { "name": "Tổ chức không gian", "maxScore": 30 },
-        { "name": "Vật liệu phù hợp", "maxScore": 20 },
-        { "name": "Trình bày bản vẽ", "maxScore": 20 }
+        {
+          "name": "Hiểu ngữ cảnh",
+          "maxScore": 30
+        },
+        {
+          "name": "Tổ chức không gian",
+          "maxScore": 30
+        },
+        {
+          "name": "Vật liệu phù hợp",
+          "maxScore": 20
+        },
+        {
+          "name": "Trình bày bản vẽ",
+          "maxScore": 20
+        }
       ],
       "createdBy": "usr-003"
     },
@@ -439,10 +695,22 @@
       "description": "Chọn ít nhất ba vật liệu từ thư viện ArchStudio và lập bảng so sánh chi phí, độ bền, khí hậu phù hợp. Đề xuất một chi tiết kiến trúc sử dụng các vật liệu đã chọn.",
       "deadline": "2026-11-28T23:59:00+07:00",
       "criteria": [
-        { "name": "Độ chính xác dữ liệu", "maxScore": 30 },
-        { "name": "So sánh và lý luận", "maxScore": 35 },
-        { "name": "Chi tiết đề xuất", "maxScore": 25 },
-        { "name": "Nguồn tham khảo", "maxScore": 10 }
+        {
+          "name": "Độ chính xác dữ liệu",
+          "maxScore": 30
+        },
+        {
+          "name": "So sánh và lý luận",
+          "maxScore": 35
+        },
+        {
+          "name": "Chi tiết đề xuất",
+          "maxScore": 25
+        },
+        {
+          "name": "Nguồn tham khảo",
+          "maxScore": 10
+        }
       ],
       "createdBy": "usr-003"
     },
@@ -452,10 +720,22 @@
       "description": "Phân tích một công trình có thật tại Hội An hoặc Huế. Vẽ sơ đồ hướng gió, nắng và đoạt chiều sâu ánh sáng; nêu ít nhất hai cải tiến không làm thay đổi diện mạo di sản.",
       "deadline": "2026-12-19T23:59:00+07:00",
       "criteria": [
-        { "name": "Quan sát thực tế", "maxScore": 30 },
-        { "name": "Phân tích ánh sáng", "maxScore": 30 },
-        { "name": "Tính khả thi", "maxScore": 25 },
-        { "name": "Hình ảnh minh họa", "maxScore": 15 }
+        {
+          "name": "Quan sát thực tế",
+          "maxScore": 30
+        },
+        {
+          "name": "Phân tích ánh sáng",
+          "maxScore": 30
+        },
+        {
+          "name": "Tính khả thi",
+          "maxScore": 25
+        },
+        {
+          "name": "Hình ảnh minh họa",
+          "maxScore": 15
+        }
       ],
       "createdBy": "usr-003"
     },
@@ -465,10 +745,22 @@
       "description": "Thiết kế studio làm việc và trưng bày trên địa hình dốc tại Đà Lạt, diện tích sàn không quá 120 m². Hạn chế san phẳng đất, ưu tiên kết cấu nhẹ và vật liệu địa phương.",
       "deadline": "2027-01-08T23:59:00+07:00",
       "criteria": [
-        { "name": "Hòa nhập địa hình", "maxScore": 30 },
-        { "name": "Không gian và công năng", "maxScore": 30 },
-        { "name": "Kết cấu vật liệu", "maxScore": 25 },
-        { "name": "Biểu diễn ý tưởng", "maxScore": 15 }
+        {
+          "name": "Hòa nhập địa hình",
+          "maxScore": 30
+        },
+        {
+          "name": "Không gian và công năng",
+          "maxScore": 30
+        },
+        {
+          "name": "Kết cấu vật liệu",
+          "maxScore": 25
+        },
+        {
+          "name": "Biểu diễn ý tưởng",
+          "maxScore": 15
+        }
       ],
       "createdBy": "usr-003"
     }
@@ -482,10 +774,26 @@
       "fileUrl": "assets/images/projects/ecological.svg",
       "note": "Em bố trí ba phòng ngủ quanh giếng trời và dành phần hiên phía nam làm bộ đệm nhiệt.",
       "criteriaScores": [
-        { "criterion": "Công năng và lưu thông", "score": 27, "comment": "Lưu thông rõ, phòng ông bà cần thêm đường thoát hiểm phụ." },
-        { "criterion": "Phản ứng với khí hậu", "score": 22, "comment": "Thông gió chéo tốt; bổ sung chiều cao mở cửa." },
-        { "criterion": "Ngôn ngữ kiến trúc", "score": 21, "comment": "Khối và mái có nhịp điệu, chi tiết hiên cần đơn giản hơn." },
-        { "criterion": "Kỹ năng trình bày", "score": 17, "comment": "Bản vẽ dễ đọc, cần bổ sung mặt cắt giếng trời." }
+        {
+          "criterion": "Công năng và lưu thông",
+          "score": 27,
+          "comment": "Lưu thông rõ, phòng ông bà cần thêm đường thoát hiểm phụ."
+        },
+        {
+          "criterion": "Phản ứng với khí hậu",
+          "score": 22,
+          "comment": "Thông gió chéo tốt; bổ sung chiều cao mở cửa."
+        },
+        {
+          "criterion": "Ngôn ngữ kiến trúc",
+          "score": 21,
+          "comment": "Khối và mái có nhịp điệu, chi tiết hiên cần đơn giản hơn."
+        },
+        {
+          "criterion": "Kỹ năng trình bày",
+          "score": 17,
+          "comment": "Bản vẽ dễ đọc, cần bổ sung mặt cắt giếng trời."
+        }
       ],
       "totalScore": 87,
       "feedback": "Phương án có cấu trúc không gian chặt chẽ. Rà soát lối thoát hiểm và chi tiết thoát nước mái trước bản vẽ tiếp theo.",
@@ -499,10 +807,26 @@
       "fileUrl": "assets/images/projects/modern.svg",
       "note": "Ý tưởng lấy từ dãy mái nhà của làng nghề gốm, kết hợp sân trưng bày giữa.",
       "criteriaScores": [
-        { "criterion": "Hiểu ngữ cảnh", "score": 26, "comment": "Có phân tích đường đi, cần làm rõ hơn nhịp sống buổi chợ." },
-        { "criterion": "Tổ chức không gian", "score": 25, "comment": "Dải hiên hoạt động tốt; phân cách xưởng và triển lãm cần rõ hơn." },
-        { "criterion": "Vật liệu phù hợp", "score": 17, "comment": "Bê tông và thép phù hợp, nên thử nghiệm thêm vật liệu địa phương." },
-        { "criterion": "Trình bày bản vẽ", "score": 16, "comment": "Thiếu bảng kích thước và chú thích chức năng." }
+        {
+          "criterion": "Hiểu ngữ cảnh",
+          "score": 26,
+          "comment": "Có phân tích đường đi, cần làm rõ hơn nhịp sống buổi chợ."
+        },
+        {
+          "criterion": "Tổ chức không gian",
+          "score": 25,
+          "comment": "Dải hiên hoạt động tốt; phân cách xưởng và triển lãm cần rõ hơn."
+        },
+        {
+          "criterion": "Vật liệu phù hợp",
+          "score": 17,
+          "comment": "Bê tông và thép phù hợp, nên thử nghiệm thêm vật liệu địa phương."
+        },
+        {
+          "criterion": "Trình bày bản vẽ",
+          "score": 16,
+          "comment": "Thiếu bảng kích thước và chú thích chức năng."
+        }
       ],
       "totalScore": 84,
       "feedback": "Ý tưởng dải hiên có tiềm năng. Cần bổ sung mối quan hệ giữa hoạt động sản xuất và công chúng.",
@@ -528,10 +852,26 @@
       "fileUrl": "assets/images/projects/dong-duong-detail.svg",
       "note": "Bản phân tích nhà vườn Hội An, tập trung vào hiên sâu và chiếu sáng gián tiếp.",
       "criteriaScores": [
-        { "criterion": "Quan sát thực tế", "score": 28, "comment": "Hình ảnh tốt, bổ sung số đo chiều cao cửa." },
-        { "criterion": "Phân tích ánh sáng", "score": 27, "comment": "Phân tích đúng hướng nắng chính." },
-        { "criterion": "Tính khả thi", "score": 22, "comment": "Giải pháp rèm trong có thể triển khai, cần chi phí bảo trì." },
-        { "criterion": "Hình ảnh minh họa", "score": 12, "comment": "Sơ đồ có chú thích đầy đủ." }
+        {
+          "criterion": "Quan sát thực tế",
+          "score": 28,
+          "comment": "Hình ảnh tốt, bổ sung số đo chiều cao cửa."
+        },
+        {
+          "criterion": "Phân tích ánh sáng",
+          "score": 27,
+          "comment": "Phân tích đúng hướng nắng chính."
+        },
+        {
+          "criterion": "Tính khả thi",
+          "score": 22,
+          "comment": "Giải pháp rèm trong có thể triển khai, cần chi phí bảo trì."
+        },
+        {
+          "criterion": "Hình ảnh minh họa",
+          "score": 12,
+          "comment": "Sơ đồ có chú thích đầy đủ."
+        }
       ],
       "totalScore": 89,
       "feedback": "Bài phân tích có quan sát tốt và giải pháp tôn trọng giá trị di sản.",
@@ -548,6 +888,328 @@
       "totalScore": 0,
       "feedback": "Chưa chấm điểm.",
       "status": "pending"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "crd-001",
+      "lessonId": "les-001",
+      "category": "Lịch sử và lý luận",
+      "front": "Kiến trúc là gì theo nghĩa rộng nhất?",
+      "back": "Kiến trúc là nghệ thuật và khoa học tổ chức không gian, hình khối và vật liệu để phục vụ nhu cầu sử dụng, thẩm mỹ và văn hóa của con người.",
+      "hint": "Gồm ba trụ: công năng – thẩm mỹ – kỹ thuật.",
+      "createdBy": "usr-003",
+      "status": "active"
+    },
+    {
+      "id": "crd-002",
+      "lessonId": "les-001",
+      "category": "Lịch sử và lý luận",
+      "front": "Ba nguyên tắc Vitruvius là gì?",
+      "back": "Firmitas (bền vững), Utilitas (tiện dụng), Venustas (đẹp đẽ).",
+      "hint": "Được xem là nền tảng lý luận kiến trúc phương Tây.",
+      "createdBy": "usr-003",
+      "status": "active"
+    },
+    {
+      "id": "crd-003",
+      "lessonId": "les-002",
+      "category": "Lịch sử và lý luận",
+      "front": "Khí hậu nhiệt đới gió mùa ảnh hưởng thế nào đến nhà ở?",
+      "back": "Ưu tiên thông gió tự nhiên, che nắng bằng mái đua/hiên, hạn chế bức xạ qua kính và dùng vật liệu có độ dẫn nhiệt thấp.",
+      "hint": "Nghĩ về hướng nhà, mái và cửa sổ.",
+      "createdBy": "usr-003",
+      "status": "active"
+    },
+    {
+      "id": "crd-004",
+      "lessonId": "les-006",
+      "category": "Tổ chức không gian",
+      "front": "Không gian chính và không gian phụ khác nhau thế nào?",
+      "back": "Không gian chính đáp ứng hoạt động cốt lõi (phòng khách, phòng ngủ); không gian phụ phục vụ kết nối và phụ trợ (hành lang, cầu thang, kho, vệ sinh).",
+      "hint": "Phân loại theo mức độ sử dụng.",
+      "createdBy": "usr-003",
+      "status": "active"
+    },
+    {
+      "id": "crd-005",
+      "lessonId": "les-006",
+      "category": "Tổ chức không gian",
+      "front": "Vì sao cần tối thiểu 15% cây xanh/giếng trời trong đồ án nhà ở?",
+      "back": "Đảm bảo thông gió, lấy sáng tự nhiên, giảm hiệu ứng đảo nhiệt và tạo chuyển tiếp thị giác giữa trong – ngoài.",
+      "hint": "Xem lại luật green trong core/rules.js.",
+      "createdBy": "usr-003",
+      "status": "active"
+    },
+    {
+      "id": "crd-006",
+      "lessonId": "les-006",
+      "category": "Tổ chức không gian",
+      "front": "Mật độ bố trí khối hợp lý nằm trong khoảng nào?",
+      "back": "Từ 30% đến 85% diện tích mặt bằng; dưới 30% là lãng phí, trên 85% gây thiếu sân vườn và khoảng đệm.",
+      "hint": "Đây là một trong mười luật của Trợ lý quy tắc.",
+      "createdBy": "usr-003",
+      "status": "active"
+    },
+    {
+      "id": "crd-007",
+      "lessonId": "les-005",
+      "category": "Bản vẽ kỹ thuật",
+      "front": "Mặt bằng cắt ở độ cao bao nhiêu và thể hiện những gì?",
+      "back": "Mặt bằng là hình chiếu đứng từ trên xuống, thường cắt ngang ở độ cao 1,2–1,5 m để thấy cửa đi, cửa sổ, tường và bố trí nội thất.",
+      "hint": "Cao hơn bệ cửa sổ, thấp hơn đầu cửa đi.",
+      "createdBy": "usr-003",
+      "status": "active"
+    },
+    {
+      "id": "crd-008",
+      "lessonId": "les-005",
+      "category": "Bản vẽ kỹ thuật",
+      "front": "Tỷ lệ bản vẽ 1:100 nghĩa là gì?",
+      "back": "1 đơn vị trên giấy tương ứng 100 đơn vị ngoài thực tế; 1 cm trên bản vẽ bằng 1 m công trình.",
+      "hint": "Chia kích thước thật cho mẫu số.",
+      "createdBy": "usr-003",
+      "status": "active"
+    },
+    {
+      "id": "crd-009",
+      "lessonId": "les-005",
+      "category": "Bản vẽ kỹ thuật",
+      "front": "Ba loại đường nét phổ biến trong bản vẽ kiến trúc?",
+      "back": "Đường nét đậm (đường cắt/viền ngoài), đường nét mảnh (đường thấy được), đường nét đứt (cạnh khuất hoặc trục).",
+      "hint": "Phân biệt theo độ dày và kiểu nét.",
+      "createdBy": "usr-003",
+      "status": "active"
+    },
+    {
+      "id": "crd-010",
+      "lessonId": "les-007",
+      "category": "Kết cấu và vật liệu",
+      "front": "Kết cấu chịu lực và kết cấu bao che khác nhau ra sao?",
+      "back": "Kết cấu chịu lực truyền tải trọng xuống nền (cột, dầm, sàn, tường chịu lực); kết cấu bao che chỉ ngăn cách môi trường (tường không chịu lực, vách, mái phủ).",
+      "hint": "Hỏi: bộ phận này có truyền tải trọng không?",
+      "createdBy": "usr-003",
+      "status": "active"
+    },
+    {
+      "id": "crd-011",
+      "lessonId": "les-007",
+      "category": "Kết cấu và vật liệu",
+      "front": "Vì sao kính low-E được ưu tiên cho nhà nhiệt đới?",
+      "back": "Lớp phủ phát xạ thấp phản xạ hồng ngoại, giảm nóng bức xạ vào mùa hè mà vẫn giữ được ánh sáng tự nhiên.",
+      "hint": "Xem thông số trong thư viện vật liệu (mat-003).",
+      "createdBy": "usr-003",
+      "status": "active"
+    },
+    {
+      "id": "crd-012",
+      "lessonId": "les-007",
+      "category": "Kết cấu và vật liệu",
+      "front": "Công dụng chính của giếng trời trong nhà ống?",
+      "back": "Đưa ánh sáng và gió vào sâu phần giữa của nhà ống, nơi các phòng không tiếp xúc trực tiếp với mặt đứng ngoài.",
+      "hint": "Nhà ống thường hẹp và sâu.",
+      "createdBy": "usr-003",
+      "status": "active"
+    }
+  ],
+  "quizAttempts": [
+    {
+      "id": "qza-001",
+      "userId": "usr-002",
+      "type": "quiz",
+      "lessonId": "les-006",
+      "score": 8,
+      "total": 10,
+      "answers": [
+        {
+          "cardId": "crd-004",
+          "selected": "Không gian chính đáp ứng hoạt động cốt lõi",
+          "correct": true
+        },
+        {
+          "cardId": "crd-005",
+          "selected": "15%",
+          "correct": true
+        }
+      ],
+      "createdAt": "2026-12-10T09:15:00.000Z",
+      "status": "completed"
+    },
+    {
+      "id": "qza-002",
+      "userId": "usr-002",
+      "type": "flashcard",
+      "lessonId": "les-005",
+      "score": 6,
+      "total": 6,
+      "answers": [],
+      "createdAt": "2026-12-12T14:20:00.000Z",
+      "status": "completed"
+    },
+    {
+      "id": "qza-003",
+      "userId": "usr-001",
+      "type": "quiz",
+      "lessonId": "les-001",
+      "score": 5,
+      "total": 8,
+      "answers": [],
+      "createdAt": "2026-12-14T10:00:00.000Z",
+      "status": "completed"
+    }
+  ],
+  "aiSuggestions": [
+    {
+      "id": "ais-001",
+      "userId": "usr-002",
+      "conceptId": "con-001",
+      "input": "Nhà vườn 3 thế hệ, ưu tiên cây xanh và phòng khách chung",
+      "validation": {
+        "ok": true,
+        "errors": []
+      },
+      "result": {
+        "blocks": [
+          {
+            "type": "living-room",
+            "label": "Phòng khách",
+            "x": 5,
+            "y": 5,
+            "w": 30,
+            "h": 25
+          },
+          {
+            "type": "bedroom",
+            "label": "Phòng ngủ",
+            "x": 40,
+            "y": 5,
+            "w": 25,
+            "h": 25
+          },
+          {
+            "type": "garden",
+            "label": "Sân vườn",
+            "x": 70,
+            "y": 5,
+            "w": 25,
+            "h": 45
+          },
+          {
+            "type": "corridor",
+            "label": "Hành lang",
+            "x": 5,
+            "y": 35,
+            "w": 60,
+            "h": 10
+          },
+          {
+            "type": "bedroom",
+            "label": "Phòng ngủ phụ",
+            "x": 5,
+            "y": 50,
+            "w": 30,
+            "h": 25
+          },
+          {
+            "type": "sky-well",
+            "label": "Giếng trời",
+            "x": 40,
+            "y": 50,
+            "w": 25,
+            "h": 25
+          }
+        ],
+        "metrics": {
+          "count": 6,
+          "area": 56.3,
+          "greenRatio": 35.7,
+          "pass": 9,
+          "warn": 1,
+          "fail": 0,
+          "ready": true
+        }
+      },
+      "explanation": "Bố trí phòng khách làm trung tâm, tách phòng ngủ hai thế hệ về hai cạnh, dành sân vườn và giếng trời chiếm 35,7% diện tích khối để đạt luật cây xanh ≥ 15%, hành lang nối các khối.",
+      "decision": "accepted",
+      "editedFields": [],
+      "createdAt": "2026-12-16T08:30:00.000Z"
+    },
+    {
+      "id": "ais-002",
+      "userId": "usr-002",
+      "conceptId": "con-005",
+      "input": "Nhà ống tối giản, cần lấy sáng giữa nhà",
+      "validation": {
+        "ok": true,
+        "errors": []
+      },
+      "result": {
+        "blocks": [
+          {
+            "type": "living-room",
+            "label": "Phòng khách",
+            "x": 5,
+            "y": 5,
+            "w": 40,
+            "h": 35
+          },
+          {
+            "type": "sky-well",
+            "label": "Giếng trời",
+            "x": 50,
+            "y": 5,
+            "w": 20,
+            "h": 35
+          },
+          {
+            "type": "bedroom",
+            "label": "Phòng ngủ",
+            "x": 75,
+            "y": 5,
+            "w": 20,
+            "h": 35
+          },
+          {
+            "type": "corridor",
+            "label": "Hành lang",
+            "x": 5,
+            "y": 45,
+            "w": 90,
+            "h": 10
+          },
+          {
+            "type": "garden",
+            "label": "Sân sau",
+            "x": 5,
+            "y": 60,
+            "w": 45,
+            "h": 30
+          },
+          {
+            "type": "bedroom",
+            "label": "Phòng làm việc",
+            "x": 55,
+            "y": 60,
+            "w": 40,
+            "h": 30
+          }
+        ],
+        "metrics": {
+          "count": 6,
+          "area": 65.5,
+          "greenRatio": 24.4,
+          "pass": 9,
+          "warn": 1,
+          "fail": 0,
+          "ready": true
+        }
+      },
+      "explanation": "Đặt giếng trời ở vị trí trung tâm nhà ống để bổ sung ánh sáng và thông gió; sân sau cân bằng tỉ lệ cây xanh.",
+      "decision": "edited",
+      "editedFields": [
+        "garden.w"
+      ],
+      "createdAt": "2026-12-18T15:45:00.000Z"
     }
   ]
 }
