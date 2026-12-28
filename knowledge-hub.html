@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#252b29">
+  <title>Trung tâm tri thức &amp; AI · ArchStudio</title>
+  <link rel="icon" href="assets/images/avatars/student.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/global.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/student.css">
+  <link rel="stylesheet" href="assets/css/knowledge-hub.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="assets/css/states.css">
+</head>
+<body data-sidebar="public" data-sidebar-title="Trung tâm tri thức">
+  <a class="skip-link" href="#main-content">Bỏ qua điều hướng</a>
+  <div class="page-shell">
+    <div data-layout="header"></div>
+
+    <div class="app-layout">
+      <div data-layout="sidebar"></div>
+
+      <main id="main-content" class="container page-main">
+        <div class="page-header">
+          <div class="page-header__content">
+            <span class="eyebrow">CSE122 · Trực quan hoá &amp; mở rộng AI</span>
+            <h1>Trung tâm tri thức &amp; thiết kế thông minh</h1>
+            <p>Sơ đồ liên kết bài giảng – công trình – vật liệu, flashcard ôn tập, mini-quiz, mô phỏng từng bước và trợ lý AI 7 bước trên cùng một nguồn dữ liệu <code>data/db.json</code>.</p>
+          </div>
+          <span id="hub-role" class="badge badge--role">Đang tải…</span>
+        </div>
+
+        <div id="hub-summary" class="hub-summary" aria-live="polite"></div>
+
+        <section class="hub-controls" aria-label="Điều hướng và tìm kiếm tri thức">
+          <div class="hub-tabs" role="tablist" aria-label="Chức năng học tập">
+            <button class="hub-tab is-active" type="button" role="tab" data-hub-tab="map" aria-selected="true">01 · Sơ đồ tri thức</button>
+            <button class="hub-tab" type="button" role="tab" data-hub-tab="flashcards" aria-selected="false">02 · Flashcard</button>
+            <button class="hub-tab" type="button" role="tab" data-hub-tab="quiz" aria-selected="false">03 · Mini-quiz</button>
+            <button class="hub-tab" type="button" role="tab" data-hub-tab="simulation" aria-selected="false">04 · Mô phỏng từng bước</button>
+            <button class="hub-tab" type="button" role="tab" data-hub-tab="ai" aria-selected="false">05 · Trợ lý AI</button>
+          </div>
+          <div class="hub-search-row">
+            <label class="lh-field lh-field--grow">
+              <span>Tìm kiếm thống nhất (bài giảng, thẻ, công trình, vật liệu, gợi ý AI)</span>
+              <input type="search" id="hub-search" placeholder="Nhập từ khoá…" autocomplete="off" />
+            </label>
+            <button class="button button--outline" type="button" id="hub-reload">Tải lại dữ liệu</button>
+          </div>
+        </section>
+
+        <div id="hub-search-results" class="hub-search-results" aria-live="polite" hidden></div>
+        <div id="hub-region" class="hub-region" aria-live="polite"></div>
+      </main>
+    </div>
+
+    <div data-layout="footer"></div>
+  </div>
+
+  <script type="module" src="assets/js/layout.js"></script>
+  <script type="module" src="assets/js/knowledge-hub.js"></script>
+</body>
+</html>

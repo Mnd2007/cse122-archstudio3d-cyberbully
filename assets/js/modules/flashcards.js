@@ -142,6 +142,10 @@ export function createFlashcardsView(host, { data, user, scope, onChange = () =>
   async function saveReview(active) {
     if (!active || state.knownIds.has(active.id)) return;
     state.knownIds.add(active.id);
+    if (user?.role === 'visitor') {
+      render();
+      return;
+    }
     try {
       await create('quizAttempts', {
         userId: user?.id || 'guest',

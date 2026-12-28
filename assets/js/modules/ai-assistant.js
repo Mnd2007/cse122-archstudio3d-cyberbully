@@ -220,7 +220,7 @@ export function createAiAssistant(host, { data, user, scope, onChange = () => {}
       <div class="ai-block">
         <span class="eyebrow">Bước 6 · Accept / Edit / Reject</span>
         <h3>Người dùng phê duyệt phương án</h3>
-        <p>Kết quả chỉ được ghi vào db.json sau khi bạn chọn chấp nhận, chỉnh sửa hoặc từ chối có lý do.</p>
+        <p>${user?.role === 'visitor' ? 'Tài khoản khách tham quan chỉ xem trước: đăng nhập sinh viên/giảng viên/quản trị để lưu kết quả vào db.json.' : 'Kết quả chỉ được ghi vào db.json sau khi bạn chọn chấp nhận, chỉnh sửa hoặc từ chối có lý do.'}</p>
         <label class="lh-field">
           <span>Lý do (bắt buộc nếu từ chối)</span>
           <input type="text" data-ai-reason value="${escapeHtml(state.rejectReason)}" maxlength="240" placeholder="Ví dụ: muốn thêm hiên trước nhà…" />
@@ -317,6 +317,11 @@ export function createAiAssistant(host, { data, user, scope, onChange = () => {}
 
   async function saveDecision(decision) {
     if (!state.result || state.saving) return;
+    if (user?.role === 'visitor') {
+      state.notice = 'Khách tham quan không có quyền ghi dữ liệu. Vui lòng đăng nhập tài khoản sinh viên, giảng viên hoặc quản trị.';
+      render();
+      return;
+    }
     if (decision === 'rejected' && !state.rejectReason.trim()) {
       state.notice = 'Vui lòng nhập lý do từ chối trước khi lưu.';
       render();

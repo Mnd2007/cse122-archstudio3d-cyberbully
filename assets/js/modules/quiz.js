@@ -152,6 +152,10 @@ export function createQuizView(host, { data, user, scope, onChange = () => {} } 
     state.score = state.questions.filter((question) => state.answers.get(question.cardId) === question.answer).length;
     state.submitted = true;
     render();
+    if (user?.role === 'visitor') {
+      console.info('[quiz] Khách tham quan không lưu lịch sử quiz.');
+      return;
+    }
     try {
       await create('quizAttempts', {
         userId: user?.id || 'guest',
