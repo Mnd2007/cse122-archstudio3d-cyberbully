@@ -22,6 +22,7 @@ Website được xây dựng hoàn toàn bằng **HTML5, CSS3 và JavaScript ES 
 - [Hướng dẫn sửa nhanh](#hướng-dẫn-sửa-nhanh)
 - [Bốn luồng kiểm thử nhanh](#bốn-luồng-kiểm-thử-nhanh)
 - [Kiểm tra và xử lý sự cố](#kiểm-tra-và-xử-lý-sự-cố)
+- [Trung tâm tri thức & AI (milestone archstudio-3d)](#trung-tâm-tri-thức--ai-milestone-archstudio-3d)
 - [Kết quả rà soát](#kết-quả-rà-soát)
 
 ## Chạy dự án với Live Server
@@ -532,6 +533,32 @@ Chỉ vật liệu `approved` được hiển thị. Kiểm tra trạng thái tr
 ### Muốn quay lại dữ liệu sạch
 
 Dùng nút Reset DB nếu chỉ muốn khôi phục bảy entity. Dùng đoạn mã xóa toàn bộ khoá ở phần [Chạy dự án với Live Server](#chạy-dự-án-với-live-server) nếu muốn xóa cả tiến độ và ghi chú.
+
+## Trung tâm tri thức & AI (milestone archstudio-3d)
+
+Mục tiêu: **Hệ thống chạy đầy đủ luồng nghiệp vụ CRUD, lọc/tìm kiếm và trực quan hóa kiến thức**, kèm tiện ích mở rộng AI trên nhánh `dev`.
+
+Trang `knowledge-hub.html` (có trong Navbar, Sidebar và lối tắt từ `student-dashboard.html`) phục vụ cả bốn vai trò với phân quyền rõ ràng: Khách tham quan xem trước và ôn tập không ghi dữ liệu; Sinh viên/Giảng viên/Quản trị viên thao tác CRUD đầy đủ.
+
+| Tab | Module JS | Chức năng |
+| --- | --- | --- |
+| 01 · Sơ đồ tri thức | `assets/js/modules/knowledge-map.js` | Sơ đồ SVG tương tác liên kết **Bài giảng → Công trình → Vật liệu**, hiển thị số flashcard và nhảy tới ôn tập theo bài |
+| 02 · Flashcard | `assets/js/modules/flashcards.js` | Lật thẻ, tìm kiếm, lọc chủ đề/bài giảng, xáo trộn, đánh dấu đã nhớ, CRUD thẻ và lưu tiến độ vào `quizAttempts` |
+| 03 · Mini-quiz | `assets/js/modules/quiz.js` | Sinh đề ngẫu nhiên từ flashcard, chấm điểm, giải thích từng câu, lưu lịch sử `quizAttempts` |
+| 04 · Mô phỏng từng bước | `assets/js/modules/step-simulation.js` | 6 bước dựng mặt bằng trên SVG với phát tự động, chỉ bước, tô khối vi phạm và đối chiếu 10 quy tắc `core/rules.js` |
+| 05 · Trợ lý AI | `assets/js/modules/ai-assistant.js` + `assets/js/core/ai-engine.js` | Luồng 7 bước **Input → Validation → Processing → Result → Explanation → Accept/Edit/Reject → Save** |
+
+### Luồng AI 7 bước
+
+1. **Input**: nhập mô tả công năng/bối cảnh hoặc chọn gợi ý mẫu, tuỳ chọn gắn vào một `concept`.
+2. **Validation**: kiểm tra độ dài 10–500 ký tự, chặn HTML/liên kết/mã thực thi, trích xuất yêu cầu (cây xanh, nhà ống, nhiều thế hệ, văn hoá…).
+3. **Processing**: chọn mẫu mặt bằng, sinh khối trong khung 0–100%, chạy `evaluatePlan()` để hiệu chỉnh tỉ lệ cây xanh.
+4. **Result**: xem sơ đồ SVG, chỉ số diện tích/phủ/cây xanh/pass-warn-fail và bảng khối có thể sửa trực tiếp.
+5. **Explanation**: giải thích bằng tiếng Việt kèm 10 quy tắc đối chiếu và trích dẫn bài giảng/vật liệu/ý tưởng trong `db.json`.
+6. **Accept / Edit / Reject**: chấp nhận, chỉnh sửa toạ độ/kích thước rồi áp dụng (tính lại quy tắc), hoặc từ chối kèm lý do.
+7. **Save**: ghi bản ghi vào `aiSuggestions`, cập nhật `concepts.<id>.blocks` khi được chấp nhận và ghi `auditLogs` thông qua `core/store.js`.
+
+Tầng truy vấn dùng chung `assets/js/modules/learning-data.js` cung cấp tìm kiếm không dấu, lọc đa trường, sắp xếp, phân trang và phân quyền theo bản ghi. Schema nâng lên **v5** với ba collection mới: `flashcards` (12 thẻ mẫu), `quizAttempts` (3 lượt mẫu), `aiSuggestions` (2 phương án mẫu).
 
 ## Kết quả rà soát
 
