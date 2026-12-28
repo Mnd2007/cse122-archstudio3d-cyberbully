@@ -391,9 +391,9 @@ export function createAiAssistant(host, { data, user, scope, onChange = () => {}
     render();
   }
 
-  scope.on(host, 'input', '[data-ai-input]', (event) => { state.input = event.target.value; });
-  scope.on(host, 'change', '[data-ai-concept]', (event) => { state.conceptId = event.target.value; });
-  scope.on(host, 'input', '[data-ai-reason]', (event) => { state.rejectReason = event.target.value; });
+  scope.delegate(host, 'input', '[data-ai-input]', (event) => { state.input = event.target.value; });
+  scope.delegate(host, 'change', '[data-ai-concept]', (event) => { state.conceptId = event.target.value; });
+  scope.delegate(host, 'input', '[data-ai-reason]', (event) => { state.rejectReason = event.target.value; });
   scope.delegate(host, 'click', '[data-ai-sample]', (_event, element) => {
     state.input = SAMPLE_PROMPTS[Number(element.dataset.aiSample)];
     state.phase = 1;

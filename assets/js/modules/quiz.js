@@ -134,8 +134,8 @@ export function createQuizView(host, { data, user, scope, onChange = () => {} } 
     render();
   }
 
-  scope.on(host, 'change', '[data-qz-category]', (event) => { state.category = event.target.value; });
-  scope.on(host, 'change', '[data-qz-limit]', (event) => { state.limit = Number(event.target.value); });
+  scope.delegate(host, 'change', '[data-qz-category]', (event) => { state.category = event.target.value; });
+  scope.delegate(host, 'change', '[data-qz-limit]', (event) => { state.limit = Number(event.target.value); });
   scope.delegate(host, 'click', '[data-qz-start]', start);
   scope.delegate(host, 'click', '[data-qz-reset]', () => {
     state.questions = [];
@@ -143,7 +143,7 @@ export function createQuizView(host, { data, user, scope, onChange = () => {} } 
     state.submitted = false;
     render();
   });
-  scope.on(host, 'change', '[data-qz-option]', (event) => {
+  scope.delegate(host, 'change', '[data-qz-option]', (event) => {
     state.answers.set(event.target.dataset.qzOption, event.target.value);
     render();
   });

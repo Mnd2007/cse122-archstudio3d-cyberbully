@@ -189,7 +189,7 @@ export function createFlashcardsView(host, { data, user, scope, onChange = () =>
     }
   }
 
-  scope.on(host, 'input', '[data-fc-search]', (event) => {
+  scope.delegate(host, 'input', '[data-fc-search]', (event) => {
     state.q = event.target.value;
     state.page = 1;
     state.index = 0;
@@ -200,14 +200,14 @@ export function createFlashcardsView(host, { data, user, scope, onChange = () =>
     input?.focus();
     input?.setSelectionRange(position, position);
   });
-  scope.on(host, 'change', '[data-fc-category]', (event) => {
+  scope.delegate(host, 'change', '[data-fc-category]', (event) => {
     state.category = event.target.value;
     state.page = 1;
     state.index = 0;
     state.flipped = false;
     render();
   });
-  scope.on(host, 'change', '[data-fc-lesson]', (event) => {
+  scope.delegate(host, 'change', '[data-fc-lesson]', (event) => {
     state.lessonId = event.target.value;
     state.page = 1;
     state.index = 0;
@@ -275,7 +275,7 @@ export function createFlashcardsView(host, { data, user, scope, onChange = () =>
       console.error('[flashcards] xoá thất bại:', error);
     }
   });
-  scope.on(host, 'submit', '[data-fc-form]', submitForm);
+  scope.delegate(host, 'submit', '[data-fc-form]', submitForm);
 
   render();
   return {

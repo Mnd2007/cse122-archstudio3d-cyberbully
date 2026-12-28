@@ -88,7 +88,7 @@ export function sidebarLinksFor(user, sidebarType = 'public') {
         ? [{ href: ROLE_DASHBOARDS[user.role], index: '01', label: 'Không gian của tôi', description: ROLE_LABELS[user.role] }]
         : []),
       ...VISITOR_SIDEBAR_LINKS.map((link, index) => ({ ...link, index: String(index + 2).padStart(2, '0') })),
-      { href: 'profile.html', index: '07', label: 'Hồ sơ cá nhân', description: 'Thông tin tài khoản' }
+      { href: 'profile.html', index: '06', label: 'Hồ sơ cá nhân', description: 'Thông tin tài khoản' }
     ];
   }
 
