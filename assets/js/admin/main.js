@@ -33,7 +33,10 @@ const ENTITY_LABELS = {
   concepts: 'Concept',
   materials: 'Vật liệu',
   assignments: 'Bài tập',
-  submissions: 'Bài nộp'
+  submissions: 'Bài nộp',
+  flashcards: 'Flashcard',
+  quizAttempts: 'Lượt quiz',
+  aiSuggestions: 'Gợi ý AI'
 };
 const EMPTY_MESSAGE = {
   title: 'Chưa có dữ liệu hệ thống',
@@ -113,7 +116,7 @@ let adminDataPromise = null;
 
 function loadAdminData() {
   if (!adminDataPromise) {
-    adminDataPromise = Promise.all(['users', 'lessons', 'projects', 'concepts', 'materials', 'assignments', 'submissions'].map((entity) => getAll(entity)))
+    adminDataPromise = Promise.all(Object.keys(ENTITY_LABELS).map((entity) => getAll(entity)))
       .then((records) => {
         database = Object.fromEntries(Object.keys(ENTITY_LABELS).map((key, index) => [key, records[index]]));
         return database;

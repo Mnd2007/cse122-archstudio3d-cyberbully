@@ -93,7 +93,10 @@ async function stats() {
     ['concepts', db.concepts.length],
     ['materials', db.materials.length],
     ['assignments', db.assignments.length],
-    ['submissions', db.submissions.length]
+    ['submissions', db.submissions.length],
+    ['flashcards', db.flashcards.length],
+    ['quizAttempts', db.quizAttempts.length],
+    ['aiSuggestions', db.aiSuggestions.length]
   ];
 }
 
