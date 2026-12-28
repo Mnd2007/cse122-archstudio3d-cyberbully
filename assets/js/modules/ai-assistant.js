@@ -285,13 +285,14 @@ export function createAiAssistant(host, { data, user, scope, onChange = () => {}
     host.innerHTML = `<div class="ai-workbench">${renderStepper()}${visible.join('')}${renderHistory()}</div>`;
   }
 
-  function startProcessing() {
+  function submitInput() {
     state.validation = validatePrompt(state.input);
-    if (!state.validation.ok) {
-      state.phase = 2;
-      render();
-      return;
-    }
+    state.phase = 2;
+    render();
+  }
+
+  function startProcessing() {
+    if (!state.validation?.ok) return;
     state.result = processPrompt(state.validation);
     state.explanation = explainResult(state.validation, state.result, data);
     state.processing = { steps: state.result.steps, done: 0 };
@@ -399,7 +400,7 @@ export function createAiAssistant(host, { data, user, scope, onChange = () => {}
     state.phase = 1;
     render();
   });
-  scope.delegate(host, 'click', '[data-ai-submit]', startProcessing);
+  scope.delegate(host, 'click', '[data-ai-submit]', submitInput);
   scope.delegate(host, 'click', '[data-ai-process]', startProcessing);
   scope.delegate(host, 'click', '[data-ai-phase]', (_event, element) => setPhase(element.dataset.aiPhase));
   scope.delegate(host, 'click', '[data-ai-decision]', (_event, element) => {
