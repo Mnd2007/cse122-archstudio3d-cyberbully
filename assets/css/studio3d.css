@@ -1,0 +1,7 @@
+/* Khung nhúng Studio 3D: app chạy trong iframe riêng để không xung đột CSS. */
+.studio3d-frame{display:block;width:100%;height:calc(100vh - var(--header-height) - 190px);min-height:560px;border:1px solid var(--color-border);border-radius:var(--radius-md);background:var(--surface);box-shadow:var(--shadow-sm)}
+.studio3d-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.studio3d-note{color:var(--color-text-muted);font-size:.9rem;margin:0}
+.studio3d-offline{display:none;padding:16px;border:1px dashed var(--color-border);border-radius:var(--radius-md);color:var(--color-text-muted);margin-bottom:14px}
+.studio3d-offline.is-visible{display:block}
+@media (max-width:760px){.studio3d-frame{height:80vh;min-height:520px}}

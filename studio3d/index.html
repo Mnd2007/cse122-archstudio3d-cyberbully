@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Studio Kiến Trúc 3D &amp; Dự Toán Vật Tư Thực Tế</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+
+
+  <!-- Reliable Three.js + OrbitControls CDN with automatic fallback -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <script>
+    (function ensureThreeLoaded() {
+      function loadScript(url, cb) {
+        var s = document.createElement('script');
+        s.src = url;
+        s.async = false;
+        if (cb) s.onload = cb;
+        document.head.appendChild(s);
+      }
+      if (typeof window.THREE === 'undefined') {
+        loadScript('https://unpkg.com/three@0.128.0/build/three.min.js', function () {
+          if (window.THREE && !window.THREE.OrbitControls) {
+            loadScript('https://unpkg.com/three@0.128.0/examples/js/controls/OrbitControls.js');
+          }
+        });
+      } else if (!window.THREE.OrbitControls) {
+        loadScript('https://unpkg.com/three@0.128.0/examples/js/controls/OrbitControls.js');
+      }
+    })();
+  </script>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-50 text-slate-900">
+
+  <!-- Non-blocking Toast Notification -->
+  <div id="toast-box" class="no-print fixed bottom-4 right-4 z-50 pointer-events-none opacity-0 translate-y-2 bg-slate-900 text-white text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-xl border border-slate-700 flex items-center gap-2.5">
+    <span class="w-2 h-2 rounded-full bg-amber-400 shrink-0"></span>
+    <span id="toast-text">Đã cập nhật thiết kế</span>
+  </div>
+
+  <!-- A/B/C Scenario Comparison Modal -->
+  <div id="compare-modal" class="no-print hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-5xl w-full max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="px-5 py-4 bg-slate-900 text-white flex items-center justify-between gap-3">
+        <div>
+          <h3 class="text-base sm:text-lg font-bold">So Sánh 3 Phương Án Thiết Kế &amp; Dự Toán (A / B / C)</h3>
+          <p class="text-xs text-slate-300">Lưu nhanh cấu hình hiện tại vào A, B hoặc C để đối chiếu diện tích, vật liệu, ngân sách khách và tổng chi phí.</p>
+        </div>
+        <button id="btn-close-compare" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 cursor-pointer">
+          Đóng
+        </button>
+      </div>
+      <div class="p-4 sm:p-5 overflow-y-auto custom-scroll flex-1 bg-slate-50">
+        <div class="flex flex-wrap items-center gap-2 mb-4">
+          <button type="button" data-save-slot="A" class="save-slot-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-teal-700 hover:bg-teal-600 text-white shadow-xs cursor-pointer">
+            + Lưu hiện tại vào Phương án A
+          </button>
+          <button type="button" data-save-slot="B" class="save-slot-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-amber-600 hover:bg-amber-500 text-white shadow-xs cursor-pointer">
+            + Lưu hiện tại vào Phương án B
+          </button>
+          <button type="button" data-save-slot="C" class="save-slot-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-white shadow-xs cursor-pointer">
+            + Lưu hiện tại vào Phương án C
+          </button>
+        </div>
+        <div id="compare-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Export Report Modal -->
+  <div id="report-modal" class="no-print hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-4xl w-full max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="px-5 py-4 bg-slate-900 text-white flex items-center justify-between gap-3">
+        <div>
+          <h3 class="text-base sm:text-lg font-bold">Hồ Sơ Báo Giá &amp; Bảng Dự Toán Chi Tiết</h3>
+          <p class="text-xs text-slate-300">Sẵn sàng gửi khách hàng, sao chép, in trực tiếp hoặc tải file .txt / .html.</p>
+        </div>
+        <button id="btn-close-report" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 cursor-pointer">
+          Đóng
+        </button>
+      </div>
+      <div class="p-4 sm:p-5 overflow-y-auto custom-scroll flex-1 bg-slate-50">
+        <pre id="report-preview-text" class="whitespace-pre-wrap font-mono text-xs bg-white p-4 rounded-xl border border-slate-200 text-slate-800 leading-relaxed"></pre>
+      </div>
+      <div class="px-5 py-3.5 bg-white border-t border-slate-200 flex flex-wrap items-center justify-end gap-2">
+        <button id="btn-copy-report" type="button" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-800 cursor-pointer">
+          Sao chép
+        </button>
+        <button id="btn-download-txt" type="button" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-teal-700 hover:bg-teal-600 text-white cursor-pointer">
+          Tải file (.txt)
+        </button>
+        <button id="btn-download-html" type="button" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-amber-600 hover:bg-amber-500 text-white cursor-pointer">
+          Tải hồ sơ (.html)
+        </button>
+        <button id="btn-print-report" type="button" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-slate-900 hover:bg-slate-800 text-white cursor-pointer">
+          In bảng dự toán
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOP DESIGNER STUDIO HEADER -->
+  <header class="no-print bg-slate-900 text-white border-b border-slate-800 shadow-sm">
+    <div class="max-w-[1720px] mx-auto px-3 sm:px-5 py-3 flex flex-col xl:flex-row xl:items-center xl:justify-between gap-2.5">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-teal-600/20 border border-teal-500/40 flex items-center justify-center text-teal-300 shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6" />
+          </svg>
+        </div>
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <h1 class="text-base sm:text-lg font-bold tracking-tight text-white">
+              Studio Kiến Trúc 3D &amp; Dự Toán Vật Tư Thực Tế
+            </h1>
+            <span class="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/30">
+              BIM &amp; BOQ Việt Nam
+            </span>
+          </div>
+          <p class="text-[11px] sm:text-xs text-slate-300">
+            Thiết kế 3D tương tác theo yêu cầu gia chủ · Bóc tách vật liệu chính, tạp dụng cụ thi công, nhân công &amp; báo giá chi tiết.
+          </p>
+        </div>
+      </div>
+
+      <!-- Quick Presets & Studio Actions -->
+      <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+        <div class="flex items-center gap-1.5 bg-slate-800/90 border border-slate-700 rounded-xl px-2.5 py-1.5">
+          <span class="text-[11px] font-semibold text-slate-300 hidden sm:inline">Mẫu nhanh:</span>
+          <select id="select-quick-preset" class="bg-transparent text-xs font-semibold text-amber-300 focus:outline-none cursor-pointer">
+            <option value="townhouse3" class="bg-slate-900 text-white" selected>Nhà phố 3 tầng hiện đại (5×16m)</option>
+            <option value="level4_jp" class="bg-slate-900 text-white">Nhà cấp 4 mái Nhật (8×14m)</option>
+            <option value="villa2_thai" class="bg-slate-900 text-white">Biệt thự mini 2 tầng mái Thái (9×12m)</option>
+            <option value="budget_tube" class="bg-slate-900 text-white">Nhà ống tối ưu ngân sách (4×14m)</option>
+          </select>
+        </div>
+
+        <button id="btn-open-compare" type="button" class="px-3 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-teal-300 border border-slate-700 transition cursor-pointer">
+          So sánh A / B / C
+        </button>
+
+        <button id="btn-open-report" type="button" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-amber-600 hover:bg-amber-500 text-white shadow-sm transition cursor-pointer">
+          Xuất báo cáo &amp; Bảng dự toán
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN SPLIT WORKSPACE -->
+  <main class="flex-1 max-w-[1720px] w-full mx-auto px-3 sm:px-5 py-3.5 grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+
+    <!-- LEFT / CENTER: INTERACTIVE 3D VIEWPORT & FLOATING HUD (7 cols on lg) -->
+    <section class="lg:col-span-7 flex flex-col gap-3 min-w-0">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-3 sm:p-4">
+        <!-- Top Camera & Slice Toolbar -->
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+          <div class="flex flex-wrap items-center gap-1">
+            <span class="text-[11px] font-bold text-slate-500 uppercase tracking-wider mr-1">Góc nhìn:</span>
+            <button type="button" data-cam="perspective" class="cam-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-teal-700 text-white transition cursor-pointer">
+              Phối cảnh tổng thể
+            </button>
+            <button type="button" data-cam="front" class="cam-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer">
+              Mặt tiền
+            </button>
+            <button type="button" data-cam="section" class="cam-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer">
+              Mặt cắt ngang
+            </button>
+            <button type="button" data-cam="top" class="cam-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer">
+              Nhìn từ trên
+            </button>
+            <button type="button" data-cam="interior" class="cam-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer">
+              Góc nội thất
+            </button>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <label for="select-floor-slice" class="text-xs font-semibold text-slate-600">Cắt tầng:</label>
+            <select id="select-floor-slice" class="rounded-lg border border-slate-300 bg-slate-50 px-2.5 py-1 text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-600">
+              <option value="all" selected>Tất cả các tầng</option>
+              <option value="1">Chỉ Tầng 1</option>
+              <option value="2">Tầng 1–2</option>
+              <option value="3">Tầng 1–3</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- 3D Canvas Container -->
+        <div id="viewport-3d" class="border border-slate-200 shadow-inner">
+          <!-- Top-Left Status & Live Summary Pill -->
+          <div class="absolute top-3 left-3 z-10 flex flex-wrap items-center gap-1.5 pointer-events-none">
+            <span id="webgl-status-pill" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-900/85 text-emerald-300 backdrop-blur-xs border border-slate-700 shadow-sm">
+              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+              <span>3D Sẵn sàng • WebGL</span>
+            </span>
+            <span id="hud-house-summary" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white/90 text-slate-800 backdrop-blur-xs border border-slate-200 shadow-sm">
+              5.0×16.0m · 3 tầng · Mái Nhật
+            </span>
+          </div>
+
+          <!-- Top-Right Quick Inspection Mode Toggles -->
+          <div class="absolute top-3 right-3 z-10 flex flex-wrap justify-end gap-1.5">
+            <button id="btn-toggle-xray" type="button" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-white/90 hover:bg-white text-slate-800 border border-slate-200 shadow-sm backdrop-blur-xs transition cursor-pointer">
+              Xuyên thấu (X-Ray)
+            </button>
+            <button id="btn-toggle-wireframe" type="button" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-white/90 hover:bg-white text-slate-800 border border-slate-200 shadow-sm backdrop-blur-xs transition cursor-pointer">
+              Khung dây
+            </button>
+            <button id="btn-toggle-scaffolding" type="button" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-amber-600 text-white border border-amber-500 shadow-sm transition cursor-pointer">
+              Giàn giáo: Bật
+            </button>
+            <button id="btn-toggle-interior" type="button" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-teal-700 text-white border border-teal-600 shadow-sm transition cursor-pointer">
+              Nội thất: Bật
+            </button>
+          </div>
+
+          <!-- Bottom-Left Floating Raycast Inspector Card -->
+          <div id="inspector-card" class="absolute bottom-3 left-3 z-10 max-w-xs sm:max-w-md bg-slate-900/92 backdrop-blur-md text-white p-3 rounded-xl border border-slate-700/90 shadow-xl text-xs">
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span id="insp-name" class="font-bold text-amber-300 truncate">Tổng thể công trình kiến trúc</span>
+              <span id="insp-tag" class="px-2 py-0.5 rounded bg-teal-900/90 border border-teal-700 text-[10px] font-semibold text-teal-200 shrink-0">
+                Nhấp cấu kiện 3D
+              </span>
+            </div>
+            <div class="grid grid-cols-2 gap-x-3 gap-y-0.5 text-[11px] text-slate-300 mb-1">
+              <div>Khối lượng: <strong id="insp-qty" class="text-white tabular-nums">--</strong></div>
+              <div>Chi phí trực tiếp: <strong id="insp-cost" class="text-amber-300 tabular-nums">--</strong></div>
+            </div>
+            <div id="insp-material" class="text-[11px] text-slate-300 leading-snug">
+              Di chuột để làm nổi bật &amp; nhấp vào móng, cột, sàn, tường, mặt tiền, cửa, mái, nội thất hoặc giàn giáo để kiểm tra bóc tách.
+            </div>
+          </div>
+
+          <!-- Bottom-Right Live Cost Mini Badge -->
+          <div class="hidden sm:flex flex-col items-end absolute bottom-3 right-3 z-10 bg-white/92 backdrop-blur-md px-3 py-2 rounded-xl border border-slate-200 shadow-lg pointer-events-none">
+            <span class="text-[10px] font-semibold text-slate-500 uppercase">Dự toán tổng hợp</span>
+            <span id="hud-total-cost" class="text-sm font-extrabold text-teal-800 tabular-nums">0 đ</span>
+          </div>
+
+          <!-- WebGL Fallback Overlay (SVG Isometric Architectural Diagram + Retry) -->
+          <div id="webgl-fallback" class="hidden absolute inset-0 z-20 bg-slate-900/95 text-white p-5 flex flex-col items-center justify-center text-center">
+            <svg class="w-36 h-28 mb-3 text-teal-300" viewBox="0 0 200 150" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="100,18 172,56 100,92 28,56" fill="#0f766e" fill-opacity="0.25" />
+              <polygon points="28,56 100,92 100,136 28,100" fill="#1e293b" />
+              <polygon points="172,56 100,92 100,136 172,100" fill="#334155" />
+              <line x1="64" y1="74" x2="64" y2="118" stroke="#fbbf24" />
+              <line x1="136" y1="74" x2="136" y2="118" stroke="#fbbf24" />
+            </svg>
+            <h3 id="fallback-title" class="text-sm sm:text-base font-bold text-amber-300 mb-1">Chế độ sơ đồ kỹ thuật 2.5D (WebGL tạm ngắt)</h3>
+            <p id="fallback-msg" class="text-xs text-slate-300 max-w-md mb-3 leading-relaxed">
+              Trình duyệt hiện tại chưa kích hoạt ngữ cảnh 3D WebGL. Toàn bộ tính năng thiết kế, chọn vật liệu và dự toán bên phải vẫn hoạt động chính xác 100%.
+            </p>
+            <button id="btn-retry-webgl" type="button" class="px-4 py-2 rounded-xl text-xs font-semibold bg-amber-600 hover:bg-amber-500 text-white transition cursor-pointer">
+              Thử khởi tạo lại 3D WebGL
+            </button>
+          </div>
+        </div>
+
+        <!-- Bottom Layer Visibility Toggles Bar -->
+        <div class="mt-2.5 pt-2.5 border-t border-slate-100 flex flex-wrap items-center gap-1.5">
+          <span class="text-[11px] font-bold text-slate-500 uppercase tracking-wider mr-1">Lớp hiển thị:</span>
+          <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200 text-xs font-medium text-slate-700 cursor-pointer select-none hover:bg-slate-100">
+            <input type="checkbox" data-layer="foundation" checked class="layer-chk rounded text-teal-700 cursor-pointer" />
+            <span>Móng</span>
+          </label>
+          <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200 text-xs font-medium text-slate-700 cursor-pointer select-none hover:bg-slate-100">
+            <input type="checkbox" data-layer="structure" checked class="layer-chk rounded text-teal-700 cursor-pointer" />
+            <span>Khung cột/dầm/sàn</span>
+          </label>
+          <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200 text-xs font-medium text-slate-700 cursor-pointer select-none hover:bg-slate-100">
+            <input type="checkbox" data-layer="walls" checked class="layer-chk rounded text-teal-700 cursor-pointer" />
+            <span>Tường xây</span>
+          </label>
+          <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200 text-xs font-medium text-slate-700 cursor-pointer select-none hover:bg-slate-100">
+            <input type="checkbox" data-layer="facade" checked class="layer-chk rounded text-teal-700 cursor-pointer" />
+            <span>Mặt tiền &amp; cửa</span>
+          </label>
+          <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200 text-xs font-medium text-slate-700 cursor-pointer select-none hover:bg-slate-100">
+            <input type="checkbox" data-layer="roof" checked class="layer-chk rounded text-teal-700 cursor-pointer" />
+            <span>Mái</span>
+          </label>
+          <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200 text-xs font-medium text-slate-700 cursor-pointer select-none hover:bg-slate-100">
+            <input type="checkbox" data-layer="interior" checked class="layer-chk rounded text-teal-700 cursor-pointer" />
+            <span>Nội thất</span>
+          </label>
+          <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200 text-xs font-medium text-slate-700 cursor-pointer select-none hover:bg-slate-100">
+            <input type="checkbox" data-layer="scaffolding" checked class="layer-chk rounded text-teal-700 cursor-pointer" />
+            <span>Giàn giáo/Vật tư phụ</span>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT: 4 ORGANIZED DESIGNER & ESTIMATOR TABS (5 cols on lg) -->
+    <aside class="lg:col-span-5 flex flex-col gap-3 min-w-0">
+      <!-- Persistent Live Budget & Total Strip -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-3.5">
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <div>
+            <span class="text-[11px] font-semibold text-slate-500">Tổng dự toán công trình</span>
+            <div id="top-grand-total" class="text-xl sm:text-2xl font-extrabold text-slate-900 tabular-nums tracking-tight">
+              0 đ
+            </div>
+          </div>
+          <div class="text-right">
+            <span class="text-[11px] font-semibold text-slate-500 block">Đơn giá / m² sàn XD</span>
+            <span id="top-cost-per-m2" class="text-sm font-bold text-teal-700 tabular-nums">0 đ/m²</span>
+            <span id="top-total-area" class="block text-[11px] text-slate-500 tabular-nums">0.0 m² quy đổi</span>
+          </div>
+        </div>
+
+        <!-- Live Client Budget Alignment Bar -->
+        <div id="budget-meter-box" class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <span id="budget-status-label" class="font-bold text-emerald-900">Đạt ngân sách mục tiêu</span>
+            <span id="budget-ratio-text" class="font-bold text-emerald-800 tabular-nums">0% ngân sách</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-white/80 overflow-hidden border border-black/5 mb-1">
+            <div id="budget-progress-bar" class="h-full bg-emerald-600 transition-all duration-300" style="width: 75%"></div>
+          </div>
+          <p id="budget-architect-tip" class="text-[11px] text-emerald-900 leading-snug">
+            Gợi ý KTS: Phương án hiện tại cân đối tốt giữa kết cấu bền vững và ngân sách gia chủ.
+          </p>
+        </div>
+      </div>
+
+      <!-- 4 Navigation Tabs -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200/90 overflow-hidden flex flex-col">
+        <div class="grid grid-cols-4 border-b border-slate-200 bg-slate-100/80 p-1 gap-1">
+          <button type="button" data-tab="tab-brief" class="studio-tab-btn py-2 px-1.5 rounded-xl text-[11px] sm:text-xs font-bold bg-white text-teal-800 shadow-xs transition cursor-pointer text-center leading-tight">
+            1. Yêu Cầu &amp; Kiến Trúc
+          </button>
+          <button type="button" data-tab="tab-materials" class="studio-tab-btn py-2 px-1.5 rounded-xl text-[11px] sm:text-xs font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer text-center leading-tight">
+            2. Vật Liệu Chính
+          </button>
+          <button type="button" data-tab="tab-sundries" class="studio-tab-btn py-2 px-1.5 rounded-xl text-[11px] sm:text-xs font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer text-center leading-tight">
+            3. Tạp Dụng Cụ
+          </button>
+          <button type="button" data-tab="tab-boq" class="studio-tab-btn py-2 px-1.5 rounded-xl text-[11px] sm:text-xs font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer text-center leading-tight">
+            4. Bảng Dự Toán
+          </button>
+        </div>
+
+        <!-- TAB 1: CLIENT BRIEF & GEOMETRY -->
+        <div id="tab-brief" class="studio-tab-panel p-4 space-y-4 max-h-[calc(100vh-295px)] min-h-[460px] overflow-y-auto custom-scroll">
+          <!-- Client Brief Section -->
+          <div class="p-3.5 rounded-xl bg-amber-50/60 border border-amber-200/80 space-y-3">
+            <div class="flex items-center justify-between">
+              <h2 class="text-xs font-extrabold uppercase tracking-wider text-amber-900">Hồ sơ yêu cầu khách hàng</h2>
+              <span class="text-[11px] font-semibold text-amber-700">Tư vấn KTS</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div>
+                <label for="brief-client" class="block text-[11px] font-semibold text-slate-700 mb-1">Tên khách hàng / Dự án</label>
+                <input id="brief-client" type="text" value="Gia đình Anh Hoàng — Nhà phố 3 tầng" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-600" />
+              </div>
+              <div>
+                <label for="brief-budget" class="block text-[11px] font-semibold text-slate-700 mb-1">Ngân sách mục tiêu (VNĐ)</label>
+                <input id="brief-budget" type="number" min="200000000" step="50000000" value="2200000000" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-bold text-slate-900 tabular-nums focus:outline-none focus:ring-2 focus:ring-teal-600" />
+              </div>
+              <div>
+                <label for="brief-style" class="block text-[11px] font-semibold text-slate-700 mb-1">Phong cách kiến trúc</label>
+                <select id="brief-style" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-600">
+                  <option value="Hiện đại" selected>Hiện đại</option>
+                  <option value="Tối giản">Tối giản</option>
+                  <option value="Tân cổ điển">Tân cổ điển</option>
+                  <option value="Mái Nhật">Mái Nhật</option>
+                </select>
+              </div>
+              <div>
+                <label for="brief-purpose" class="block text-[11px] font-semibold text-slate-700 mb-1">Mục đích sử dụng</label>
+                <select id="brief-purpose" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-600">
+                  <option value="Gia đình 4 người" selected>Gia đình 4 người</option>
+                  <option value="Kinh doanh tầng 1">Kinh doanh tầng 1</option>
+                  <option value="Nghỉ dưỡng">Nghỉ dưỡng</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <span class="block text-[11px] font-semibold text-slate-700 mb-1.5">Yêu cầu đặc biệt của gia chủ:</span>
+              <div class="grid grid-cols-2 gap-1.5 text-xs">
+                <label class="inline-flex items-center gap-1.5 bg-white px-2.5 py-1.5 rounded-lg border border-slate-200 cursor-pointer">
+                  <input id="req-heat" type="checkbox" checked class="rounded text-teal-700" />
+                  <span>Chống nóng mái</span>
+                </label>
+                <label class="inline-flex items-center gap-1.5 bg-white px-2.5 py-1.5 rounded-lg border border-slate-200 cursor-pointer">
+                  <input id="req-sound" type="checkbox" checked class="rounded text-teal-700" />
+                  <span>Cách âm cửa kính</span>
+                </label>
+                <label class="inline-flex items-center gap-1.5 bg-white px-2.5 py-1.5 rounded-lg border border-slate-200 cursor-pointer">
+                  <input id="req-garden" type="checkbox" class="rounded text-teal-700" />
+                  <span>Sân vườn tiểu cảnh</span>
+                </label>
+                <label class="inline-flex items-center gap-1.5 bg-white px-2.5 py-1.5 rounded-lg border border-slate-200 cursor-pointer">
+                  <input id="req-rough-opt" type="checkbox" class="rounded text-teal-700" />
+                  <span>Tối ưu chi phí thô</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Architectural Geometry & Structure -->
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
+            <h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-800">Kích thước hình khối &amp; Kết cấu</h2>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <div class="flex justify-between text-xs mb-1">
+                  <label for="geo-width" class="font-semibold text-slate-700">Chiều rộng mặt tiền</label>
+                  <span id="lbl-geo-width" class="font-bold text-teal-800 tabular-nums">5.0 m</span>
+                </div>
+                <input id="geo-width" type="range" min="3.5" max="16" step="0.5" value="5" class="w-full accent-teal-700 cursor-pointer" />
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs mb-1">
+                  <label for="geo-depth" class="font-semibold text-slate-700">Chiều dài nhà</label>
+                  <span id="lbl-geo-depth" class="font-bold text-teal-800 tabular-nums">16.0 m</span>
+                </div>
+                <input id="geo-depth" type="range" min="8" max="28" step="0.5" value="16" class="w-full accent-teal-700 cursor-pointer" />
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs mb-1">
+                  <label for="geo-floors" class="font-semibold text-slate-700">Số tầng xây dựng</label>
+                  <span id="lbl-geo-floors" class="font-bold text-teal-800 tabular-nums">3 tầng</span>
+                </div>
+                <input id="geo-floors" type="range" min="1" max="4" step="1" value="3" class="w-full accent-teal-700 cursor-pointer" />
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs mb-1">
+                  <label for="geo-floor-height" class="font-semibold text-slate-700">Chiều cao mỗi tầng</label>
+                  <span id="lbl-geo-floor-height" class="font-bold text-teal-800 tabular-nums">3.4 m</span>
+                </div>
+                <input id="geo-floor-height" type="range" min="3.0" max="4.2" step="0.1" value="3.4" class="w-full accent-teal-700 cursor-pointer" />
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs mb-1">
+                  <label for="geo-yard" class="font-semibold text-slate-700">Sân trước / sau</label>
+                  <span id="lbl-geo-yard" class="font-bold text-teal-800 tabular-nums">18 m²</span>
+                </div>
+                <input id="geo-yard" type="range" min="0" max="80" step="2" value="18" class="w-full accent-teal-700 cursor-pointer" />
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs mb-1">
+                  <label for="geo-balcony" class="font-semibold text-slate-700">Độ vươn ban công</label>
+                  <span id="lbl-geo-balcony" class="font-bold text-teal-800 tabular-nums">1.2 m</span>
+                </div>
+                <input id="geo-balcony" type="range" min="0" max="2.0" step="0.1" value="1.2" class="w-full accent-teal-700 cursor-pointer" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+              <div>
+                <label for="geo-foundation" class="block text-[11px] font-semibold text-slate-700 mb-1">Loại móng kết cấu</label>
+                <select id="geo-foundation" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-600">
+                  <option value="don">Móng đơn (30% DT sàn)</option>
+                  <option value="bang">Móng băng (50% DT sàn)</option>
+                  <option value="coc" selected>Móng cọc BTCT (70% DT sàn)</option>
+                </select>
+              </div>
+              <div>
+                <label for="geo-roof" class="block text-[11px] font-semibold text-slate-700 mb-1">Kiểu mái kiến trúc</label>
+                <select id="geo-roof" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-600">
+                  <option value="flat">Mái bằng BTCT (50% DT)</option>
+                  <option value="japanese" selected>Mái Nhật (65% DT)</option>
+                  <option value="thai">Mái Thái (70% DT)</option>
+                  <option value="metal">Mái tôn cách nhiệt (35% DT)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Room Layout Configurator -->
+          <div class="p-3.5 rounded-xl bg-teal-50/50 border border-teal-200/80 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h2 class="text-xs font-extrabold uppercase tracking-wider text-teal-900">Bố trí công năng phòng (3D &amp; Bóc tách cửa/WC)</h2>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-xs">
+              <div>
+                <label for="room-bedrooms" class="block text-[11px] font-semibold text-slate-700 mb-1">Số phòng ngủ</label>
+                <input id="room-bedrooms" type="number" min="1" max="8" value="3" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 font-bold text-slate-900" />
+              </div>
+              <div>
+                <label for="room-wc" class="block text-[11px] font-semibold text-slate-700 mb-1">Số phòng WC</label>
+                <input id="room-wc" type="number" min="1" max="8" value="3" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 font-bold text-slate-900" />
+              </div>
+              <div class="col-span-2 sm:col-span-1 flex flex-col justify-center gap-1 pt-1">
+                <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                  <input id="room-living" type="checkbox" checked class="rounded text-teal-700" />
+                  <span>Phòng khách</span>
+                </label>
+                <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                  <input id="room-kitchen" type="checkbox" checked class="rounded text-teal-700" />
+                  <span>Bếp + Ăn</span>
+                </label>
+                <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                  <input id="room-worship" type="checkbox" checked class="rounded text-teal-700" />
+                  <span>P.Thờ / Sân phơi</span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: MULTI-MATERIAL VARIANTS -->
+        <div id="tab-materials" class="studio-tab-panel hidden p-4 space-y-3 max-h-[calc(100vh-295px)] min-h-[460px] overflow-y-auto custom-scroll">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-800">Chủng loại vật liệu chính (9 nhóm)</h2>
+              <p class="text-[11px] text-slate-500">Thay đổi chủng loại sẽ cập nhật đơn giá gốc, hệ số kỹ thuật và màu sắc vật liệu trên mô hình 3D.</p>
+            </div>
+          </div>
+          <div id="materials-variant-list" class="space-y-2.5">
+            <!-- Populated dynamically by JS -->
+          </div>
+        </div>
+
+        <!-- TAB 3: SUNDRIES, HARDWARE & WORK TOOLS -->
+        <div id="tab-sundries" class="studio-tab-panel hidden p-4 space-y-3 max-h-[calc(100vh-295px)] min-h-[460px] overflow-y-auto custom-scroll">
+          <div class="flex flex-wrap items-center justify-between gap-2 bg-indigo-50 border border-indigo-200 rounded-xl p-3">
+            <div>
+              <h2 class="text-xs font-extrabold uppercase tracking-wider text-indigo-950">Tạp dụng cụ, vật tư phụ &amp; thiết bị thi công</h2>
+              <p class="text-[11px] text-indigo-800">Định mức tự tính theo diện tích &amp; số tầng; cho phép chỉnh SL, hạng chất lượng &amp; đơn giá.</p>
+            </div>
+            <div class="text-right">
+              <span class="block text-[10px] font-semibold text-indigo-700">Tổng nhóm tạp dụng cụ</span>
+              <span id="sundries-tab-total" class="text-sm font-extrabold text-indigo-950 tabular-nums">0 đ</span>
+            </div>
+          </div>
+          <div id="sundries-catalog-container" class="space-y-4">
+            <!-- Populated dynamically by JS -->
+          </div>
+        </div>
+
+        <!-- TAB 4: DETAILED BOQ, LABOR & CHART -->
+        <div id="tab-boq" class="studio-tab-panel hidden p-4 space-y-3.5 max-h-[calc(100vh-295px)] min-h-[460px] overflow-y-auto custom-scroll">
+          <!-- 4 KPI Cards -->
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            <div class="p-2.5 rounded-xl bg-amber-50 border border-amber-200">
+              <span class="text-[11px] font-semibold text-amber-900">Phần thô + Vật tư phụ</span>
+              <div id="kpi-rough-sundries" class="text-sm font-extrabold text-slate-900 tabular-nums mt-0.5">0 đ</div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-teal-50 border border-teal-200">
+              <span class="text-[11px] font-semibold text-teal-900">Hoàn thiện + M&amp;E</span>
+              <div id="kpi-finish-mep" class="text-sm font-extrabold text-slate-900 tabular-nums mt-0.5">0 đ</div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-indigo-50 border border-indigo-200">
+              <span class="text-[11px] font-semibold text-indigo-900">Tạp dụng cụ &amp; Dụng cụ</span>
+              <div id="kpi-sundries-only" class="text-sm font-extrabold text-slate-900 tabular-nums mt-0.5">0 đ</div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200">
+              <span class="text-[11px] font-semibold text-emerald-900">Nhân công &amp; Vận chuyển</span>
+              <div id="kpi-labor-logistics" class="text-sm font-extrabold text-slate-900 tabular-nums mt-0.5">0 đ</div>
+            </div>
+          </div>
+
+          <!-- Labor, Logistics & Wastage Controls -->
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5 text-xs">
+            <div class="font-bold text-slate-800">Đơn giá nhân công, đường vận chuyển &amp; hao hụt</div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label for="inp-labor-rough" class="block text-[11px] font-semibold text-slate-600 mb-0.5">NC phần thô (đ/m²)</label>
+                <input id="inp-labor-rough" type="number" min="0" step="50000" value="1150000" class="w-full rounded-lg border border-slate-300 bg-white px-2 py-1 font-semibold tabular-nums" />
+              </div>
+              <div>
+                <label for="inp-labor-finish" class="block text-[11px] font-semibold text-slate-600 mb-0.5">NC hoàn thiện (đ/m²)</label>
+                <input id="inp-labor-finish" type="number" min="0" step="50000" value="650000" class="w-full rounded-lg border border-slate-300 bg-white px-2 py-1 font-semibold tabular-nums" />
+              </div>
+              <div>
+                <label for="sel-logistics" class="block text-[11px] font-semibold text-slate-600 mb-0.5">Đường vận chuyển vật tư</label>
+                <select id="sel-logistics" class="w-full rounded-lg border border-slate-300 bg-white px-2 py-1 font-semibold">
+                  <option value="1.0" selected>Mặt tiền rộng (1.00x)</option>
+                  <option value="1.08">Ngõ nhỏ xe ba gác (1.08x)</option>
+                  <option value="1.15">Hẻm sâu tăng bo (1.15x)</option>
+                </select>
+              </div>
+              <div>
+                <label for="inp-wastage" class="block text-[11px] font-semibold text-slate-600 mb-0.5">Hao hụt vật tư (%)</label>
+                <input id="inp-wastage" type="number" min="0" max="20" step="0.5" value="5.5" class="w-full rounded-lg border border-slate-300 bg-white px-2 py-1 font-semibold tabular-nums" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Native HTML5 Canvas Doughnut Chart -->
+          <div class="p-3 rounded-xl bg-white border border-slate-200 flex flex-col sm:flex-row items-center gap-3">
+            <canvas id="cost-chart-canvas" width="160" height="160" class="shrink-0"></canvas>
+            <div id="chart-legend" class="flex-1 w-full space-y-1.5 text-xs">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+          <!-- Category Filter Buttons -->
+          <div class="flex flex-wrap gap-1">
+            <button type="button" data-boq-filter="all" class="boq-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-900 text-white cursor-pointer">Tất cả</button>
+            <button type="button" data-boq-filter="rough" class="boq-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-100 text-slate-700 cursor-pointer">Phần thô</button>
+            <button type="button" data-boq-filter="finish" class="boq-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-100 text-slate-700 cursor-pointer">Hoàn thiện</button>
+            <button type="button" data-boq-filter="sundries" class="boq-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-100 text-slate-700 cursor-pointer">Tạp dụng cụ</button>
+            <button type="button" data-boq-filter="labor" class="boq-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-100 text-slate-700 cursor-pointer">Nhân công</button>
+          </div>
+
+          <!-- Interactive BOQ Table -->
+          <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse min-w-[560px] text-xs">
+              <thead class="bg-slate-100 text-[10px] font-extrabold uppercase text-slate-600 border-b border-slate-200">
+                <tr>
+                  <th class="py-2 px-2.5">Hạng mục &amp; Chủng loại</th>
+                  <th class="py-2 px-1.5 text-right">KL</th>
+                  <th class="py-2 px-1.5 text-center">ĐVT</th>
+                  <th class="py-2 px-1.5 text-right">Hao hụt</th>
+                  <th class="py-2 px-2 text-right">Đơn giá (đ)</th>
+                  <th class="py-2 px-2.5 text-right">Thành tiền</th>
+                </tr>
+              </thead>
+              <tbody id="boq-table-body" class="divide-y divide-slate-100">
+                <!-- Populated dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+    <script src="script.js" defer></script>
+
+</body>
+</html>
