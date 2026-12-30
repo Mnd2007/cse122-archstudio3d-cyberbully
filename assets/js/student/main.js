@@ -102,7 +102,10 @@ const progressController = createViewStateController(progressRegion, {
       <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${percent}" aria-label="Tiến độ bài học">
         <span style="width:${percent}%"></span>
       </div>
-      <a class="button button--outline button--small" href="student-lesson-view.html">Tiếp tục học bài</a>
+      <div class="student-progress-card__actions">
+        <a class="button button--outline button--small" href="student-lesson-view.html">Tiếp tục học bài</a>
+        <a class="button button--primary button--small" href="student-review.html">Ôn tập ngay</a>
+      </div>
     `;
     progressRegion.removeAttribute('aria-busy');
   },

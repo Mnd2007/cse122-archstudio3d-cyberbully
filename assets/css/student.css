@@ -1,6 +1,6 @@
 .student-quick-links {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 0.85rem;
   margin-bottom: 1.5rem;
 }
@@ -1707,5 +1707,348 @@ body.lightbox-open {
 
   .pending-grade {
     align-items: flex-start;
+  }
+}
+
+
+/* ============================================================
+   QUIZ SAU BÀI HỌC & QUIZ TỔNG ÔN — student-lesson-view.html
+   ============================================================ */
+
+.flashcard-section {
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.chapter-quiz-section {
+  margin-top: 2.25rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--color-border);
+}
+
+/* Panel */
+.cq-panel {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-paper);
+  padding: 1.5rem;
+}
+
+.cq-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.cq-title {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 500;
+  margin: 0.2rem 0 0.4rem;
+}
+
+.cq-intro {
+  margin: 0;
+  color: var(--color-charcoal-soft);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.cq-prev {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.45rem;
+  flex-shrink: 0;
+  font-size: 0.85rem;
+  color: var(--color-charcoal-soft);
+}
+
+.cq-redo,
+.cq-submit {
+  cursor: pointer;
+}
+
+.cq-redo {
+  padding: 0.3rem 0.8rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-paper);
+  font-size: 0.8rem;
+  transition: border-color var(--transition);
+}
+
+.cq-redo:hover { border-color: var(--color-terracotta); }
+
+/* Questions */
+.cq-questions { display: grid; gap: 1rem; }
+
+.cq-question {
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-paper-alt, #f8f5f0);
+  display: grid;
+  gap: 0.75rem;
+}
+
+.cq-q-text { margin: 0; font-size: 0.92rem; font-weight: 500; line-height: 1.5; }
+
+.cq-q-tag {
+  display: inline-block;
+  margin-right: 0.45rem;
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+  background: var(--color-terracotta-light);
+  color: var(--color-terracotta-dark);
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  vertical-align: middle;
+}
+
+.cq-choices { display: grid; gap: 0.45rem; }
+
+.cq-choice {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  width: 100%;
+  padding: 0.55rem 0.9rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-paper);
+  cursor: pointer;
+  font-size: 0.875rem;
+  text-align: left;
+  transition: border-color var(--transition), background var(--transition);
+}
+
+.cq-choice:hover:not(:disabled) {
+  border-color: var(--color-terracotta);
+  background: var(--color-paper-alt, #f8f5f0);
+}
+
+.cq-choice.is-selected { border-color: var(--color-terracotta); background: var(--color-terracotta-light); font-weight: 600; }
+.cq-choice.is-correct { border-color: var(--color-sage); background: #e8f0eb; }
+.cq-choice.is-wrong { border-color: var(--color-terracotta); background: #f9ece8; }
+.cq-choice:disabled { cursor: default; opacity: 0.95; }
+
+.cq-choice__letter {
+  min-width: 1.5rem;
+  height: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--color-border);
+  font-size: 0.72rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+/* Explanation */
+.cq-explain {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.7rem 0.85rem;
+  border-radius: var(--radius-sm);
+  background: var(--color-concrete-light);
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: var(--color-charcoal-soft);
+}
+
+.cq-explain[hidden] { display: none; }
+.cq-explain__icon { font-weight: 700; color: var(--color-terracotta-dark); }
+
+/* Progress / result */
+.cq-progress-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  margin-top: 1.25rem;
+  padding: 0.75rem 0.9rem;
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-paper-alt, #f8f5f0);
+}
+
+.cq-answered-count { font-size: 0.85rem; font-weight: 600; color: var(--color-charcoal); }
+.cq-hint { font-size: 0.8rem; color: var(--color-charcoal-soft); }
+
+.cq-result { margin-top: 1.25rem; }
+
+.cq-result__box {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  padding: 0.9rem 1rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+  font-size: 0.86rem;
+}
+
+.cq-result__box .cq-redo { margin-left: auto; }
+
+.cq-result__box strong { font-family: var(--font-display); font-size: 1.15rem; }
+
+.cq-result__box.is-pass { border-color: var(--color-sage); background: #e8f0eb; color: #2d6b3e; }
+.cq-result__box.is-fail { border-color: var(--color-terracotta); background: #f9ece8; color: var(--color-terracotta-dark); }
+
+@media (max-width: 600px) {
+  .cq-panel { padding: 1rem; }
+  .cq-header { flex-direction: column; }
+  .cq-prev { align-items: flex-start; }
+  .cq-progress-bar { flex-direction: column; align-items: flex-start; }
+}
+
+.student-progress-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+/* ============================================================
+   TRANG ÔN TẬP — student-review.html
+   ============================================================ */
+
+.review-section {
+  margin-bottom: 3rem;
+}
+
+.review-final-section {
+  margin-bottom: 0;
+}
+
+.review-section__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.review-section__head .eyebrow {
+  margin-bottom: 0.35rem;
+}
+
+.review-section__head h2 {
+  margin: 0 0 0.4rem;
+  font-size: clamp(1.35rem, 2.5vw, 1.8rem);
+}
+
+.review-section__head p {
+  margin: 0;
+  max-width: 66ch;
+  color: var(--color-charcoal-soft);
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+
+.review-chapter-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.85rem;
+  margin-bottom: 1.5rem;
+}
+
+.review-chapter-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.8rem;
+  width: 100%;
+  padding: 0.95rem 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-paper);
+  color: var(--color-charcoal);
+  cursor: pointer;
+  text-align: left;
+  transition: border-color var(--transition), box-shadow var(--transition), transform var(--transition);
+}
+
+.review-chapter-card:hover {
+  transform: translateY(-1px);
+  border-color: var(--color-terracotta);
+  box-shadow: var(--shadow-sm);
+}
+
+.review-chapter-card.is-active {
+  border-color: var(--color-terracotta);
+  background: var(--color-terracotta-light);
+}
+
+.review-chapter-card__index {
+  flex-shrink: 0;
+  width: 2rem;
+  height: 2rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--color-concrete-light);
+  color: var(--color-terracotta-dark);
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.review-chapter-card.is-active .review-chapter-card__index {
+  background: var(--color-terracotta);
+  color: #fff;
+}
+
+.review-chapter-card__body {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 0.18rem;
+}
+
+.review-chapter-card__body .eyebrow {
+  margin: 0;
+  font-size: 0.64rem;
+}
+
+.review-chapter-card__body strong {
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+.review-chapter-card__meta {
+  color: var(--color-text-muted);
+  font-size: 0.72rem;
+}
+
+.review-chapter-card.is-done .review-chapter-card__meta {
+  color: var(--color-success);
+  font-weight: 600;
+}
+
+.review-quiz-mount {
+  scroll-margin-top: 5.5rem;
+}
+
+.review-quiz-mount:empty {
+  display: none;
+}
+
+.review-final-section .review-section__head {
+  margin-bottom: 1rem;
+}
+
+@media (max-width: 720px) {
+  .review-section__head {
+    flex-direction: column;
+  }
+
+  .review-chapter-list {
+    grid-template-columns: 1fr;
   }
 }
