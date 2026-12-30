@@ -1,6 +1,6 @@
 // Hằng số miền dữ liệu: tên collection, phiên bản schema và cấu hình hệ thống mặc định.
 
-export const SCHEMA_VERSION = 5;
+export const SCHEMA_VERSION = 4;
 
 export const CRUD_ENTITIES = Object.freeze([
   'users',
@@ -9,10 +9,7 @@ export const CRUD_ENTITIES = Object.freeze([
   'concepts',
   'materials',
   'assignments',
-  'submissions',
-  'flashcards',
-  'quizAttempts',
-  'aiSuggestions'
+  'submissions'
 ]);
 
 export const COLLECTIONS = Object.freeze([...CRUD_ENTITIES, 'auditLogs']);
@@ -37,8 +34,5 @@ export const ID_PREFIXES = Object.freeze({
   concepts: 'con',
   materials: 'mat',
   assignments: 'asg',
-  submissions: 'sub',
-  flashcards: 'crd',
-  quizAttempts: 'qza',
-  aiSuggestions: 'ais'
+  submissions: 'sub'
 });

@@ -1,7 +1,7 @@
 // SOURCE OF TRUTH cho dữ liệu miền: nạp seed, giữ state trong bộ nhớ, debounce ghi
 // localStorage, migration theo version và thông báo cho UI qua subscribe().
 
-import { CRUD_ENTITIES, ID_PREFIXES, MAX_AUDIT_ENTRIES, SCHEMA_VERSION } from './constants.js';
+import { COLLECTIONS, CRUD_ENTITIES, ID_PREFIXES, MAX_AUDIT_ENTRIES, SCHEMA_VERSION } from './constants.js';
 import { mergeCollections, mergeOnSeedInto } from './merge.js';
 import { readStored, writeStored } from './storage.js';
 import { coerceDatabase, validateDatabase, validateRecord } from './schema.js';
@@ -91,6 +91,9 @@ async function migrate(stored) {
     const merged = mergeCollections(stored.db, seed);
     merged.meta = { ...seed.meta, ...stored.db.meta, schemaVersion: SCHEMA_VERSION };
     merged.systemConfig = { ...seed.systemConfig, ...stored.db.systemConfig };
+    Object.keys(merged).forEach((key) => {
+      if (!COLLECTIONS.includes(key)) delete merged[key];
+    });
     persist(markUpdated(merged));
 
     return {

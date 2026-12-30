@@ -106,10 +106,7 @@ export function coerceDatabase(input) {
     concepts: [],
     materials: [],
     assignments: [],
-    submissions: [],
-    flashcards: [],
-    quizAttempts: [],
-    aiSuggestions: []
+    submissions: []
   };
 
   if (Array.isArray(source.auditLogs)) {

@@ -33,10 +33,7 @@ const ENTITY_LABELS = {
   concepts: 'Concept',
   materials: 'Vật liệu',
   assignments: 'Bài tập',
-  submissions: 'Bài nộp',
-  flashcards: 'Flashcard',
-  quizAttempts: 'Lượt quiz',
-  aiSuggestions: 'Gợi ý AI'
+  submissions: 'Bài nộp'
 };
 const EMPTY_MESSAGE = {
   title: 'Chưa có dữ liệu hệ thống',
