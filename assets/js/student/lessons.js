@@ -5,6 +5,7 @@ import { createViewStateController } from '../ui/view-state.js';
 import { renderEmpty, renderError, renderSkeleton } from '../ui.js';
 import { getLessonProgress, setLessonCompleted } from './storage.js';
 import { escapeHtml, getQueryParam } from '../utils.js';
+import { mountChapterQuiz } from '../modules/lesson-quiz.js';
 
 const user = await requireRole('student');
 const list = document.querySelector('#lesson-list');
@@ -172,6 +173,7 @@ function renderLessonDetail() {
           <div class="lesson-extra__body">${body}</div>
         </details>`
       : body}
+    <section id="chapter-quiz-mount" class="chapter-quiz-section" aria-label="Quiz ôn tập chương" aria-live="polite"></section>
     <div class="lesson-navigation">
       <button class="button button--outline" type="button" data-lesson-nav="previous" ${previous ? '' : 'disabled'}>← Bài trước</button>
       <span>Bài ${index + 1} / ${lessons.length}</span>
@@ -179,6 +181,9 @@ function renderLessonDetail() {
     </div>
   `;
   detail.removeAttribute('aria-busy');
+
+  const quizMount = detail.querySelector('#chapter-quiz-mount');
+  if (quizMount) mountChapterQuiz(quizMount, lesson, user.id || 'guest');
 }
 
 function setViewerFullscreen(active) {
