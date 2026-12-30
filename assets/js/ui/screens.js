@@ -1,4 +1,4 @@
-// Registry 17 màn hình có vùng dữ liệu dùng cho viewState + Evidence Drawer checklist.
+// Registry 18 màn hình có vùng dữ liệu dùng cho viewState + Evidence Drawer checklist.
 
 export const VIEW_STATES = ['normal', 'loading', 'empty', 'error'];
 
@@ -55,6 +55,16 @@ export const SCREENS = [
     regions: [
       { id: 'lesson-list', label: 'Danh sách bài giảng' },
       { id: 'lesson-detail', label: 'Chi tiết bài giảng' }
+    ]
+  },
+  {
+    file: 'student-review.html',
+    role: 'student',
+    title: 'Ôn tập',
+    regions: [
+      { id: 'review-chapter-list', label: 'Danh sách chương ôn tập' },
+      { id: 'review-chapter-mount', label: 'Quiz theo chương' },
+      { id: 'review-final-mount', label: 'Quiz tổng ôn' }
     ]
   },
   {

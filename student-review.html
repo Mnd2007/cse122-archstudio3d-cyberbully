@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#252b29">
+  <title>Ôn tập · ArchStudio</title>
+  <link rel="icon" href="assets/images/avatars/student.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/global.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/student.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="assets/css/states.css">
+</head>
+<body data-sidebar="student" data-sidebar-title="Không gian học tập">
+  <a class="skip-link" href="#main-content">Bỏ qua điều hướng</a>
+  <div class="page-shell">
+    <div data-layout="header"></div>
+
+    <div class="app-layout">
+      <div data-layout="sidebar"></div>
+
+      <main id="main-content" class="container page-main">
+        <div class="page-header">
+          <div class="page-header__content">
+            <span class="eyebrow">CSE122 · Ôn tập</span>
+            <h1>Ôn tập &amp; kiểm tra</h1>
+            <p>Luyện tập theo từng chương với ngân hàng câu hỏi trắc nghiệm, sau đó làm bài tổng ôn 100 câu tổ hợp toàn bộ nội dung. Kết quả được lưu theo tài khoản trên thiết bị này.</p>
+          </div>
+          <span id="review-summary-badge" class="badge badge--sage">Đang tải tiến độ…</span>
+        </div>
+
+        <section class="review-section" aria-labelledby="chapter-review-title">
+          <div class="review-section__head">
+            <div>
+              <span class="eyebrow">Theo chương</span>
+              <h2 id="chapter-review-title">Quiz ôn tập 7 chương</h2>
+              <p>Chọn một chương để làm bộ câu hỏi riêng. Hệ thống chấm ngay sau mỗi câu, hiện giải thích đáp án và lưu kết quả để bạn làm lại bất cứ lúc nào.</p>
+            </div>
+            <a class="button button--outline button--small" href="student-lesson-view.html">Xem lại bài học</a>
+          </div>
+          <div id="review-chapter-list" class="review-chapter-list" aria-live="polite">
+            <p class="state-loading">Đang tải danh sách chương…</p>
+          </div>
+          <div id="review-chapter-mount" class="review-quiz-mount" aria-live="polite">
+            <p class="state-loading">Đang tải quiz chương…</p>
+          </div>
+        </section>
+
+        <section id="final-review-section" class="flashcard-section review-section review-final-section" aria-labelledby="final-review-title">
+          <div class="review-section__head">
+            <div>
+              <span class="eyebrow">Tổng ôn kiểm tra</span>
+              <h2 id="final-review-title">Đề tổng hợp 100 câu</h2>
+              <p>Đề trắc nghiệm tổ hợp kiến thức cả 7 chương, phân bổ đều nội dung và đan xen câu hỏi giữa các chương để kiểm tra toàn diện trước bài thi.</p>
+            </div>
+          </div>
+          <div id="review-final-mount" aria-live="polite">
+            <p class="state-loading">Đang tải quiz tổng ôn…</p>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div data-layout="footer"></div>
+  </div>
+
+  <script type="module" src="assets/js/layout.js"></script>
+  <script type="module" src="assets/js/student/review.js"></script>
+</body>
+</html>
