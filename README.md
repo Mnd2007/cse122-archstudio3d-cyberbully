@@ -29,6 +29,7 @@ Archstudio giải quyết bài toán đó bằng **một không gian web duy nh�
 |---|---|
 | Bốn vai trò, bốn không gian | Khách, Sinh viên, Giảng viên, Admin có sidebar, dashboard, quyền truy cập riêng. |
 | Học theo công trình | Bài giảng tham chiếu công trình mẫu; công trình gắn vật liệu; vật liệu gắn hotspot mặt cắt. |
+| Quiz ôn tập | Ngân hàng câu hỏi theo từng chương, quiz tổng ôn 100 câu, chấm ngay, giải thích đáp án và lưu kết quả theo tài khoản. |
 | Concept Studio | Phác thảo mặt bằng SVG theo lưới, kéo–thả, đổi kích thước và **Trợ lý quy tắc 10 luật**. |
 | Chấm đồ án có cấu trúc | Thang điểm theo tiêu chí, tổng điểm tự tính, nhận xét và **pin chú thích** trên mặt bằng. |
 | Studio 3D & dự toán | Mô hình nhà 3D, tách tầng, X-ray, khung giàn giáo, so sánh 3 phương án A/B/C, bảng dự toán vật tư. |
@@ -64,6 +65,7 @@ archstudio-3d/
 │
 ├── student-dashboard.html          # Sinh viên · Tổng quan học tập (S01)
 ├── student-lesson-view.html        # Sinh viên · Học bài giảng (S02)
+├── student-review.html             # Sinh viên · Ôn tập quiz theo chương & tổng ôn
 ├── student-project-gallery.html    # Sinh viên · Gallery công trình (S03)
 ├── student-concept-studio.html     # Sinh viên · Concept Studio (S04)
 ├── student-assignment-do.html      # Sinh viên · Bài tập & nộp bài (S05)
@@ -164,9 +166,13 @@ archstudio-3d/
 │       │   ├── verification.js     # Nạp tầng kiểm chứng
 │       │   └── toast.js            # Toast layer
 │       │
+│       ├── modules/                # Tính năng dùng chung
+│       │   ├── lesson-quiz.js      # Chấm quiz ngay, lưu kết quả localStorage
+│       │   └── quiz-bank/          # Ngân hàng câu hỏi 7 chương + quiz tổng ôn 100 câu
+│       │
 │       ├── visitor/                # course.js, projects.js, materials.js
-│       ├── student/                # main.js, lessons.js, gallery.js, concept-studio.js,
-│       │                           # assignments.js, storage.js
+│       ├── student/                # main.js, lessons.js, review.js, lesson-flashcard.js,
+│       │                           # gallery.js, concept-studio.js, assignments.js, storage.js
 │       ├── teacher/                # main.js, lessons-manage.js, projects-manage.js,
 │       │                           # assignments-build.js, review.js, project-drawing.js
 │       ├── admin/                  # main.js, users-manage.js, materials-manage.js
@@ -178,8 +184,7 @@ archstudio-3d/
 ├── docs/
 │   ├── project-proposal.md         # Đề xuất dự án (đặt vấn đề, phạm vi, kiến trúc)
 │   ├── team-assignment.md          # Phân công & quy ước làm việc nhóm
-│   ├── screen-list.md              # Kiểm kê toàn bộ màn hình/modal/trạng thái
-│   └── ai-usage-report.md          # Báo cáo minh bạch sử dụng AI & kiểm chứng
+│   └── screen-list.md              # Kiểm kê toàn bộ màn hình/modal/trạng thái
 │
 └── design/
     └── figma-link.txt              # Placeholder link thiết kế + danh sách frame
@@ -261,7 +266,7 @@ Chi tiết phân công theo giai đoạn và quy ước Git xem tại [docs/team
 
 | Hạng mục | Đường dẫn |
 |---|---|
-| **GitHub Repository** | <https://github.com/Mnd2007/cse122-archstudio3d-cyberbully> *(PR #1: <https://github.com/Mnd2007/cse122-archstudio3d-cyberbully/pull/1>)* |
+| **GitHub Repository** | <https://github.com/Mnd2007/cse122-archstudio3d-cyberbully> |
 | **Figma Design** | <https://www.figma.com/design/UX7LfjvwPFbe0W7r7UCE58/ArchStudio---CSE122---Cyberbully?node-id=5-8305&t=YM72XPeNgY9ZT447-0> |
 | **Live Demo** | `[Chưa triển khai — dán URL GitHub Pages / Vercel / Netlify tại đây]` |
 
@@ -272,7 +277,6 @@ Chi tiết phân công theo giai đoạn và quy ước Git xem tại [docs/team
 | [docs/project-proposal.md](docs/project-proposal.md) | Đặt vấn đề, mục tiêu, phạm vi In-scope/Out-of-scope, 4 nhóm người dùng, luồng nghiệp vụ, kiến trúc công nghệ và mô hình dữ liệu. |
 | [docs/team-assignment.md](docs/team-assignment.md) | Phân công 5 giai đoạn, quy ước nhánh `main`/`dev`, quy tắc commit và cấu trúc thư mục. |
 | [docs/screen-list.md](docs/screen-list.md) | Bảng kiểm kê đầy đủ 25 đơn vị màn hình (24 trang + 1 ứng dụng 3D) và 16 thành phần modal/drawer/trạng thái, chia theo 4 vai trò. |
-| [docs/ai-usage-report.md](docs/ai-usage-report.md) | Báo cáo sử dụng công cụ AI, prompt chính, phần AI hỗ trợ, phần nhóm tự sửa và cách kiểm chứng. |
 | [design/figma-link.txt](design/figma-link.txt) | Link Figma/Canva và danh sách frame thiết kế tương ứng từng mã màn hình. |
 
 ---
