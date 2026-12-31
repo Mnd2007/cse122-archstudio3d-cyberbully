@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="title">
+  <title id="title">Chi tiết lam chắn nắng nhà văn hóa hiện đại</title>
+  <rect width="1200" height="800" fill="#ede9df"/>
+  <rect x="0" y="0" width="1200" height="500" fill="#cbd7d3"/>
+  <path d="M40 650L1200 510V800H0Z" fill="#bfc0b9"/>
+  <rect x="110" y="175" width="980" height="490" fill="#f7f3ea"/>
+  <rect x="175" y="230" width="850" height="435" fill="#8ca096"/>
+  <path d="M250 230V665M375 230V665M500 230V665M625 230V665M750 230V665M875 230V665M1000 230V665" stroke="#343936" stroke-width="28"/>
+  <path d="M150 180L1150 180V230H150Z" fill="#343936"/>
+  <path d="M40 665L1120 665L1200 800H0Z" fill="#d9b48f"/>
+  <path d="M75 480H285V665H75Z" fill="#ad8060"/>
+  <path d="M1050 665L1170 600V800H1030Z" fill="#82917c"/>
+  <circle cx="1140" cy="540" r="70" fill="#7f9077"/>
+</svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="title">
+  <title id="title">Chi tiết ban công gỗ và cảnh quan sinh thái</title>
+  <rect width="1200" height="800" fill="#e3e8e0"/>
+  <rect x="0" y="0" width="1200" height="390" fill="#cbd7d3"/>
+  <path d="M0 575L1200 500V800H0Z" fill="#9dab93"/>
+  <rect x="85" y="130" width="1030" height="470" fill="#ad8060"/>
+  <path d="M60 150L255 50L1140 75L1110 135L255 120Z" fill="#343936"/>
+  <rect x="160" y="195" width="380" height="275" fill="#394542"/>
+  <path d="M215 195V470M350 195V470M485 195V470" stroke="#ad8060" stroke-width="15"/>
+  <rect x="650" y="195" width="360" height="275" fill="#8ca096"/>
+  <path d="M650 290H1010M830 195V470" stroke="#f7f3ea" stroke-width="13"/>
+  <path d="M100 470H1110V550H100Z" fill="#c8c2b8"/>
+  <path d="M120 550V800M290 550V800M460 550V800M630 550V800M800 550V800M970 550V800M1110 550V800" stroke="#ad8060" stroke-width="18"/>
+  <path d="M70 555H1140" stroke="#ad8060" stroke-width="22"/>
+  <circle cx="1150" cy="635" r="80" fill="#738769"/>
+  <circle cx="65" cy="655" r="75" fill="#82917c"/>
+</svg>

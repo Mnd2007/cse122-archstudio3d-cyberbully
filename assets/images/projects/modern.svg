@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="title">
+  <title id="title">Phối cảnh hiện đại nhà văn hóa Tân Lập</title>
+  <rect width="1200" height="800" fill="#dbe2df"/>
+  <circle cx="175" cy="165" r="80" fill="#e4c08c" opacity=".7"/>
+  <path d="M0 615L1200 570V800H0Z" fill="#bfc0b9"/>
+  <path d="M150 330L515 235L1040 330L665 430Z" fill="#ece8df"/>
+  <path d="M150 330V635L665 720V430Z" fill="#c8c2b8"/>
+  <path d="M665 430L1040 330V625L665 720Z" fill="#f7f3ea"/>
+  <path d="M515 235V520L665 430V430Z" fill="#aeb6b4"/>
+  <rect x="190" y="365" width="440" height="240" fill="#3c4645"/>
+  <path d="M245 365V605M330 365V605M415 365V605M500 365V605M585 365V605" stroke="#c8c2b8" stroke-width="10"/>
+  <rect x="710" y="475" width="280" height="205" fill="#879d97"/>
+  <path d="M785 475V680M850 475V680M915 475V680" stroke="#f7f3ea" stroke-width="12"/>
+  <path d="M95 635L1110 625L1200 800H0Z" fill="#d8b48f"/>
+  <path d="M1010 620L1150 545V800H1010Z" fill="#82917c"/>
+  <circle cx="1080" cy="520" r="100" fill="#7f9077"/>
+  <path d="M1080 585V800" stroke="#665b4b" stroke-width="18"/>
+  <path d="M560 255L650 224V505L560 535Z" fill="#b56d52"/>
+</svg>
