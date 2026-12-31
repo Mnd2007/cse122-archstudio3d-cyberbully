@@ -4,6 +4,10 @@
 
 > Đồ án môn học **CSE122 – Phát triển ứng dụng Web**. Mã nhóm: `cyberbully`. Tên thư mục kỹ thuật và tiền tố dữ liệu mẫu vẫn dùng nhãn nội bộ `ArchStudio`.
 
+**🌐 Chạy thử trực tuyến (GitHub Pages):** <https://mnd2007.github.io/cse122-archstudio3d-cyberbully/>
+
+**📦 Mã nguồn:** <https://github.com/Mnd2007/cse122-archstudio3d-cyberbully> (nhánh tích hợp `dev`)
+
 ---
 
 ## 1. Giới thiệu tổng quan
